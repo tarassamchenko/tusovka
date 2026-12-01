@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e8462f">
 <title>Тусовка — игры для компании</title>
@@ -13,7 +13,10 @@
    IDEA: a deck of oversized playing cards on a red card-table
    COLOUR and TYPE: tomato table, cream cards, ink #1d1420, yolk accent; Rubik 900/600 */
 :root{color-scheme:light dark;--bg:light-dark(#e8462f,#24090d);--bg2:light-dark(#c92f1d,#3b1016);--card:#fff7ea;--ink:#1d1420;--on:#fff;--acc:#ffcf3a;--acc2:#ffb21a;--soft:light-dark(rgba(255,255,255,.17),rgba(255,255,255,.08));--line:rgba(255,255,255,.22);--good:#2fd17a}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;
   background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.25),transparent 60%),radial-gradient(90% 60% at 50% 110%,var(--bg2),transparent 70%),repeating-linear-gradient(45deg,rgba(0,0,0,.03) 0 2px,transparent 2px 9px);background-attachment:fixed}
@@ -163,6 +166,24 @@ button{font-family:inherit}
 .conf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;animation:rise .3s both;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* swipe card */
+.swzone{position:relative;margin:4px 0}
+.word.sw{touch-action:none;cursor:grab;will-change:transform;margin:0}
+.word.sw::before,.word.sw::after{position:absolute;left:0;right:0;text-align:center;font:900 15px Rubik,system-ui,sans-serif;opacity:0;transition:opacity .15s}
+.word.sw::before{content:'УГАДАЛ ✓';top:10px;color:#138046}.word.sw::after{content:'ПРОПУСК ✗';bottom:10px;color:#b3261e}
+.word.sw.up{box-shadow:0 0 0 4px var(--good),0 20px 30px rgba(0,0,0,.2)}.word.sw.up::before{opacity:1}.word.sw.up .cb{opacity:0}
+.word.sw.down{box-shadow:0 0 0 4px #b3261e,0 20px 30px rgba(0,0,0,.2)}.word.sw.down::after{opacity:1}
+.swh{display:flex;justify-content:space-between;gap:8px;font:700 12.5px Rubik,system-ui,sans-serif;opacity:.8;margin:10px 4px 0}
+/* pause */
+.pauseov{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 30%,#3a2c45,#140e18);display:flex;flex-direction:column;justify-content:center;padding:24px max(20px,calc(50vw - 240px));text-align:center;animation:rise .25s both}
+.pauseov .pz{font-size:64px;margin-bottom:6px}
+/* alias last word & results */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.tbtn{min-height:58px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:800 16px/1.15 Rubik,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 -6px 0 var(--c),0 4px 0 rgba(0,0,0,.15);padding:8px 10px}
+.tbtn:active{transform:scale(.96)}
+.li.res em{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:50%}
+.li.res.good em{background:var(--good);color:#fff}.li.res.bad em{background:#b3261e;color:#fff}.li.res.bad span{opacity:.75}
 </style>
 </head>
 <body>
@@ -368,6 +389,27 @@ const BANK = { spy: SPY_CATS, alias: ALIAS_CATS, croc: CROC_CATS, und: UND_CATS,
 const TEAM_NAMES = L('Весёлые ёжики|Быстрые ламы|Дикие бобры|Ленивые панды|Танцующие кактусы|Злые утки|Сонные коалы|Хитрые лисы|Летучие пельмени|Космические котики|Бешеные огурцы|Бравые хомяки|Неудержимые тапки|Гордые пингвины|Шальные креветки|Отважные булочки|Пушистые терминаторы|Мятные носороги|Сладкие тигры|Тайные еноты|Громкие улитки|Сочные арбузы|Летающие тапки|Капитаны Очевидность');
 const TEAM_COLORS = ['#ff5a45', '#3a8bff', '#2fd17a', '#ffb31a', '#a65bff', '#ff4fa3'];
 const MAF_ROLES = { maf: ['Мафия', 'Ночью вместе с другими мафиози выбирай жертву. Днём притворяйся мирным.'], doc: ['Доктор', 'Каждую ночь можешь спасти одного игрока (не одного и того же две ночи подряд).'], det: ['Комиссар', 'Каждую ночь проверяй одного игрока — мафия он или нет.'], civ: ['Мирный житель', 'Днём вычисляй мафию и голосуй. Ночью просто нажимай любое имя.'] };
+// ---------------- extra words (v3)
+const more = (arr, s) => arr.push(...L(s));
+more(A_EASY, 'карандаш|ручка|тетрадь|линейка|глобус|школа|учитель|доска|мел|звонок|каникулы|подарок|праздник|день рождения|воздушный шар|клоун|фокусник|мяч|скакалка|качели|горка|песочница|ведро|лопата|грабли|забор|дом|крыша|труба|подвал|чердак|лестница|балкон|сад|огород|дача|баня|колодец|корова|лошадь|собака|кошка|мышь|хомяк|попугай|аквариум|рыбка|черепаха|ёж|белка|медведь|волк|лиса|заяц|сова|муравей|пчела|бабочка|паук|комар|муха|улитка|червяк|лягушка|змея|крокодил|слон|обезьяна|лев|тигр|зебра|верблюд|дельфин|кит|акула|осьминог|краб|медуза|ракушка|якорь|корабль|лодка|парус|весло|пристань|пляжный зонт|шезлонг|солнечные очки|купальник|ласты|маска|трубка|песок|волна|пальма|кокос|ананас|манго|киви|груша|слива|вишня|черешня|клубника|малина|смородина|крыжовник|тыква|кабачок|баклажан|капуста|свёкла|редиска|горох|кукуруза|подсолнух|ромашка|роза|тюльпан|одуванчик|кленовый лист|жёлудь|шишка|берёза|дуб|ель|пень|муравейник|гнездо|скворечник|снежинка|сосулька|сугроб|санки|лыжи|коньки|каток|варежки|шарф|шапка|валенки|пуховик|зонт|сапоги|кеды|тапочки|пижама|халат|галстук|пиджак|платье|юбка|джинсы|футболка|свитер|пуговица|молния|карман|ремень|сумка|кошка на крыше|телевизор|пульт|микроволновка|стиральная машина|утюг|фен|лампа|розетка|батарейка|фонарик|свечка|спички|зажигалка|ковёр|шкаф|полка|стол|стул|табуретка|кресло|люстра|картина|фотография|рамка|календарь|часы|будильник|телефон|наушники|планшет|клавиатура|мышка|принтер|флешка|зарядка|пароль|интернет|сайт|игра|мультик|сказка|книжка|журнал|газета|письмо|конверт|марка|почта|посылка|курьер|пицца|бургер|макароны|суп|каша|блин|пирожок|бутерброд|сосиска|котлета|пельмень|вареник|салат|компот|кисель|морс|лимонад|газировка|жвачка|леденец|зефир|мармелад|пирожное|вафля|пончик|кекс|булочка|батон|сухарик|чипсы|попкорн|орешки');
+more(A_HARD, 'аллергия|амбиции|анекдот|аргумент|архитектура|астрология|атмосфера|баланс|бестселлер|биография|блокбастер|бриллиант|вандализм|вдохновитель|вежливость|версия|вирус|витамин|влияние|воображение|восхищение|гармония|гастроли|гений|генетика|гостеприимство|грация|гуманность|дебют|деградация|деликатес|демонстрация|диагноз|дизайн|динамика|диплом|дипломатия|дисциплина|доверие|достоинство|дружба|духовность|жадность|забота|загадка|законопослушный|зависимость|заговор|зарплата|зрелище|идеал|иллюзия|имидж|инвестиция|инициатива|интрига|ирония|искренность|кампания|капитализм|карьера|катастрофа|квалификация|классика|коалиция|коллекция|комплимент|конкуренция|конспирация|контраст|концепция|кошмар|креативность|кризис|критика|культура|легенда|лень|лидер|логика|любопытство|магия|маркетинг|медитация|мемуарист|милосердие|миф|мода|монополия|мораль|музыкальность|наивность|национальность|независимость|нервы|нонсенс|обаяние|обида|оптимизм|оригинальность|паника|парадокс|паранойя|патриотизм|первенство|переговоры|подсознание|позитив|политика|порядочность|практика|предательство|предрассудок|престиж|приватность|принцип|приоритет|прогресс|пропаганда|протест|психология|пунктуальность|равнодушие|реальность|революция|рекорд|релакс|репетиция|рецепт|риск|романтика|ностальгия по лету|самолюбие|свобода|сенсация|сострадание|справедливость|стабильность|стратегия|стресс|судьба|талант|творчество|теория|терпимость|толерантность|трагедия|тщеславие|уважение|удача|уникальность|уют|фантазия|фанатизм|феномен|фортуна|хаос|характер|хитрость|цивилизация|честность|чудо|щедрость|экология|экономия|экспедиция|экстрим|элегантность|энергия|энтузиазм|эрудиция|этикет|юбилей');
+more(A_EN, 'apple|banana|bread|butter|cheese|egg|fish|juice|milk|potato|rice|salt|sugar|tea|tomato|chocolate|cake|candy|sandwich|soup|cat|dog|bird|bear|cow|duck|frog|lion|mouse|rabbit|sheep|snake|whale|zebra|eagle|shark|turtle|penguin|giraffe|kangaroo|bed|chair|table|door|floor|wall|lamp|clock|book|pen|pencil|bag|box|cup|plate|spoon|fork|knife|bottle|glass|car|bus|bike|plane|ship|boat|truck|taxi|road|street|city|country|map|ticket|passport|hotel|beach|mountain|river|lake|sea|sky|sun|rain|cloud|wind|storm|ice|hot|cold|big|small|fast|slow|angry|sad|tired|hungry|funny|scary|beautiful|ugly|rich|poor|young|old|king|princess|wizard|witch|monster|hero|superhero|baby|mother|father|brother|sister|grandma|teacher|student|nurse|farmer|cook|singer|dancer|driver|pilot|soldier|football|basketball|tennis|swimming|running|jumping|sleeping|eating|drinking|reading|writing|singing|dancing|laughing|crying|shopping|cooking|cleaning|homework|holiday|christmas|halloween|gift|balloon|candle|party|music|movie|song|game|toy|doll|ball|kite|puzzle|smartphone|laptop|keyboard|internet|password|selfie|hashtag|influencer|weekend');
+more(W_FILMS, 'Человек-муравей|Стражи Галактики|Чёрная пантера|Капитан Марвел|Тор: Рагнарёк|Веном|Аквамен|Чудо-женщина|Лига справедливости|Отряд самоубийц|Хоббит|Пираты|Хроники Нарнии|Перси Джексон|Дивергент|Бегущий в лабиринте|Пятая волна|Голодные игры|Гарри Поттер и философский камень|Фантастические твари|Мумия|Годзилла|Кинг-Конг|Чужой|Хищник|Робокоп|Пятый элемент|Люди в чёрном|День независимости|Армагеддон|2012|Послезавтра|Титаник 2|Анчартед|Тёмный рыцарь|Матрица: Перезагрузка|Джон Уик|Крепкий орешек|Неудержимые|Перевозчик|Такси|Пункт назначения|Мальчишник в Вегасе|Мы — Миллеры|Маска|Брюс Всемогущий|Эйс Вентура|Один дома 2|Кевин|Шоу Трумана|Остров|Аватар: Путь воды|Красотка|Дьявол носит Prada|Блондинка в законе|Дневник памяти|Сумерки. Сага|1+1|Жизнь Пи|Гринч|Чарли и шоколадная фабрика|Алиса в Стране чудес|Малефисента|Круэлла|Красавица и чудовище|Русалочка|Мулан|Моана|Энканто|Головоломка 2|Вверх|Валл-И|Рататуй|Суперсемейка|Как приручить дракона|Гадкий я|Миньоны|Хороший динозавр|Мегамозг|Монстры на каникулах|Тайная жизнь домашних животных|Зверопой|Секретная служба Санта-Клауса|Ёлки|Горько!|Холоп|Т-34|Лёд|Притяжение|Движение вверх|Легенда №17|Экипаж|Девятаев|Сердце пармы|Чебурашка|Майор Гром|Бременские музыканты|Сказка о царе Салтане|Морозко|Джентльмены удачи|Операция «Ы»|Служебный роман|Москва слезам не верит|Афоня|Любовь и голуби|Собачье сердце|Мастер и Маргарита|Тайны следствия|Шерлок Холмс и доктор Ватсон|Счастливы вместе|Папины дочки|Воронины|Кухня|Отель Элеон|Физрук|Полицейский с Рублёвки|Сверхъестественное|Теория большого взрыва|Как я встретил вашу маму|Офис|Бумажный дом|Ходячие мертвецы|Чёрное зеркало|Мандалорец|Пингвин|Дом дракона|Ведьмак|Король и шут|Эпидемия|Триггер|Беспринципные|Пищеблок');
+more(A_PHRASES, 'сидеть на шее|водой не разольёшь|гусь свинье не товарищ|за словом в карман не лезет|как курица лапой|как по маслу|лезть в бутылку|мастер на все руки|намылить шею|на скорую руку|наломать дров|не лыком шит|ни в зуб ногой|обвести вокруг пальца|палец о палец не ударить|переливать из пустого в порожнее|пруд пруди|рукой подать|с иголочки|с пустыми руками|сломя голову|собаку съел|спустя рукава|стреляный воробей|точить лясы|у чёрта на куличках|хлопот полон рот|чёрная овца|шито белыми нитками|язык без костей|бросать слова на ветер|витать в облаках|выносить сор из избы|глаза на лоб полезли|держать язык за зубами|души не чаять|зарубить на носу|играть на нервах|как с гуся вода|кровь с молоком|ловить ворон|махнуть рукой|на всех парах|не видеть дальше своего носа|носить на руках|остаться у разбитого корыта|плясать под чужую дудку|поставить на уши|прикусить язык|разводить руками|сгорать от стыда|семи пядей во лбу|сидеть сложа руки|сквозь землю провалиться|слёзы лить|тёртый калач|уши вянут|филькина грамота|хоть кол на голове теши|час от часу не легче|чесать затылок|в ногах правды нет|волков бояться — в лес не ходить|дарёному коню в зубы не смотрят|делу время — потехе час|за двумя зайцами погонишься — ни одного не поймаешь|лучше синица в руках, чем журавль в небе|не всё коту масленица|не имей сто рублей, а имей сто друзей|один в поле не воин|повторение — мать учения|после драки кулаками не машут|старый друг лучше новых двух|ученье — свет, а неученье — тьма|чем бы дитя ни тешилось|что посеешь, то и пожнёшь|яблоко от яблони недалеко падает|в гостях хорошо, а дома лучше|глаза боятся, а руки делают|друзья познаются в беде|мал золотник, да дорог|на вкус и цвет товарищей нет|не откладывай на завтра|под лежачий камень вода не течёт|худой мир лучше доброй ссоры|кто рано встаёт, тому бог подаёт|аппетит приходит во время еды|всё хорошо, что хорошо кончается|слово не воробей|москва не сразу строилась|цыплят по осени считают');
+more(W_MEMES, 'Кот с огурцом|Котик плачет|Grumpy Cat|Nyan Cat|Pepe the Frog|Trollface|Forever Alone|Me Gusta|Это норма|Я сделяль|Кринжатина|Кот-Рахманинов|Танцующий енот|Поющий кот|Бобр|Гусь «Га-га»|Утка с ножом|Злой бобёр|Обезьяна думает|Монки пап|Doomer|Bloomer|Wojak|Чед|Вирджин против Чада|Хомяк-бизнесмен|Хомяк|Тапалка|Купил гараж|Ты чё такой серьёзный|Какой ты милый|Можно мне латте|Кофе для Шлёпы|Шлёпа и Флоппа|Зелёный слоник|Кот Мурзик|Майонез — это инструмент?|Кот Гарфилд|Это провал|Ну всё, пошёл я|Вселенная Марвел|Дядя Рома|Кот-повар|Танос щёлкнул|Бабушка-хакер|Гигачад-кот|Сыр-косичка|Не баг, а фича|Работает — не трогай|Ок, бумер|Скибиди|Галочка|Стонкс|Не стонкс|Это фиаско|Я тебя запомнил|Когда дал списать|Как же хочется в отпуск|Помогите, я в шоке|Кот в пакете|Спанч Боб в шоке|Мистер Крабс|Патрик с палкой|Пингвин танцует|Тупой ёжик|Танцующие гробовщики|Coffin Dance|Барбенгеймер|Ракета-кот|Бамбук-панда|Мопс в пледе|Зверь в рюкзаке|Котик с ложкой|Злой кот в окне|Капибара в шапке|Ок, Гугл|Привет, Алиса|Где мои вещи|Двойная радуга|Овсянка, сэр|А можно потише|Ватафак|Внатуре|Ну, погнали');
+more(A_SLANG, 'чил|вайбик|фейспалм|стримить|залипон|эщкере|ауф|бомбит|гамать|катка|задонатить|закинуть сторис|лайкнуть|скринить|сторисы|комменты|твит|влог|хайпануть|забанить|кикнуть|заспамить|рофлить|кринжануть|пранкануть|агрить|флексер|тянка|кун|сенпай|вайфу|анимешник|геймер|задрот|тру|фейк|олд|олдскул|зумер|бумер|миллениал|пикми-герл|сойбой|хайпбист|шмот|шмотки|лук|аутфит|фэшн|изи-катка|го в доту|го гулять|пруфы|инфа сотка|кэп|капец|жиза|норм|топ|имба-шмот|оверпрайс|рил|фр|вайбово|лоу-кост|чекнуть|скинуть голосовое|в личку|в директ|репостнуть|подписаться|отписаться|реакция|челлендж|тренд|мем|мемасик|стикерпак|кружочек');
+more(W_FOOD, 'цезарь|греческий салат|винегрет|солянка|уха|рассольник|лагман|манты|чебурек|беляш|самса|кулебяка|расстегай|ватрушка|пирожок с капустой|хачапури по-аджарски|долма|чахохбили|харчо|пхали|сациви|паэлья|ризотто|равиоли|ньокки|брускетта|фокачча|кальцоне|гаспачо|буйабес|рататуй|киш|эклер|макарон|профитроли|штрудель|чизбургер|бигмак|сэндвич|кесадилья|гуакамоле|начос|фахитос|чили кон карне|хумус|шакшука|кускус|баклава|рахат-лукум|халва|пахлава|мочи|онигири|темпура|удон|кимчи|пибимпап|димсамы|утка по-пекински|спринг-ролл|карри|наан|тандури|пончики-донатсы|вафли с мороженым|смузи|молочный коктейль|бабл-ти|матча|латте|капучино|эспрессо|глинтвейн|компот|квас|айран|тархун|газировка|энергетик|сгущёнка|варенье|джем|арахисовая паста|нутелла|сырок|творожок|йогурт|кефир|ряженка|сметана|сливки|масло|маргарин|майонез|горчица|хрен|аджика|соевый соус|васаби|имбирь|корица|ваниль|перец чили');
+more(W_ANIMALS, 'антилопа|бизон|буйвол|гепард|гиена|горностай|дикобраз|ехидна|кабан|капибара|куница|лемур|леопард|лось|мангуст|мартышка|муравьед|норка|носуха|оцелот|панда красная|песец|пума|рысь|соболь|сурок|тапир|утконос|хорёк|шиншилла|ягуар|як|альбатрос|аист|ворона|воробей|голубь|грач|журавль|зимородок|канарейка|колибри|лебедь|пеликан|снегирь|синица|соловей|сорока|стриж|тукан|цапля|чайка|ястреб|анаконда|варан|игуана|кобра|питон|саламандра|тритон|геккон|ящерица|морской конёк|скат|сом|щука|окунь|карась|лосось|форель|пиранья|рыба-клоун|рыба-фугу|кальмар|каракатица|креветка|устрица|мидия|ёж морской|скорпион|богомол|стрекоза|кузнечик|сверчок|жук-олень|божья коровка|гусеница|моль|оса|шмель|клещ|сороконожка');
+more(W_PROFS, 'архитектор|астроном|бармен-миксолог|блогер-путешественник|ведущий праздников|видеооператор|водолаз|вожатый|геолог|гид|гинеколог|грузчик|дальнобойщик|депутат|дирижёр|диспетчер|дояр|звукорежиссёр|зоолог|инженер|кардиолог|каскадёр|кинолог|кондитер|копирайтер|космический турист|крупье|лётчик-испытатель|логопед|маникюрша|маркетолог|машинист|менеджер|мерчендайзер|метеоролог|механик|модельер|монтажёр|нотариус|окулист|оператор колл-центра|охранник|палеонтолог|пекарь|переводчик|пианист|плотник|повар-сушист|пожарный-спасатель|портной|посол|продюсер|программист-тестировщик|прокурор|психиатр|режиссёр|риелтор|садовод|секретарь|сиделка|сомелье|стилист|страховой агент|стюард|сыщик|таксист|тату-мастер|тестировщик|травматолог|уборщица|уролог|философ|финансист|флорист|фокусник-иллюзионист|хореограф|часовщик|шахтёр|швея|шеф-повар|штукатур|экономист|эндокринолог|юрист-адвокат|ювелир');
+more(W_CELEBS, 'Анджелина Джоли|Джулия Робертс|Николь Кидман|Скарлетт Йоханссон|Эмма Уотсон|Дэниел Рэдклифф|Роберт Дауни-младший|Крис Хемсворт|Том Холланд|Хью Джекман|Джейсон Стэйтем|Сильвестр Сталлоне|Арнольд Шварценеггер|Брюс Уиллис|Джим Керри|Адам Сэндлер|Бен Стиллер|Морган Фримен|Леди Гага|Шакира|Дженнифер Лопес|Бритни Спирс|Селена Гомес|Майли Сайрус|Эд Ширан|Бруно Марс|The Weeknd|Ким Чен Ын|Королева Елизавета|Барак Обама|Дональд Трамп|Пеле|Марадона|Майкл Джордан|Усэйн Болт|Мохаммед Али|Майк Тайсон|Хабиб Нурмагомедов|Конор Макгрегор|Серена Уильямс|Шарапова|Овечкин|Месси на ЧМ|Неймар|Мбаппе|Холанд|Галкин|Ургант|Дудь|Литвин|Егор Крид|Клава Кока|Баста|Земфира|Цой|Высоцкий|Гагарин в космосе|Леонардо да Винчи|Ван Гог|Исаак Ньютон|Никола Тесла|Чарльз Дарвин|Фрида Кало|Коко Шанель|Уолт Дисней|Джеки Кеннеди|Пабло Эскобар|Аль Капоне|Шерлок Холмс');
+more(W_BRANDS, 'Microsoft|Windows|Android|iPhone|AirPods|MacBook|Huawei|Xiaomi|Sony|LG|Philips|Bosch|Dyson|Canon|Nikon|GoPro|Intel|Nvidia|Snapchat|Facebook|WhatsApp|Twitter|Pinterest|Twitch|Discord|Zoom|Skype|ChatGPT|Wikipedia|eBay|AliExpress|Wildberries|Ozon|Burger King|Subway|Domino\'s|Pizza Hut|Dunkin\'|Baskin-Robbins|Fanta|Sprite|Lipton|Nestlé|Danone|Milka|Snickers|Twix|Bounty|Mars|KitKat|Haribo|Lay\'s|Doritos|Oreo|Toblerone|Ferrero Rocher|Raffaello|Skittles|Tic Tac|Mentos|Colgate|Gillette|Nivea|L\'Oréal|Chanel|Dior|Prada|Versace|Armani|Calvin Klein|Levi\'s|Tommy Hilfiger|Lacoste|New Balance|Converse|Vans|Reebok|Under Armour|Audi|Volkswagen|Toyota|Honda|Porsche|Bentley|Rolls-Royce|Lada|Harley-Davidson|Boeing|Airbus|Emirates|Shell|Visa|Mastercard|PayPal|Booking|Uber Eats');
+more(W_GAMES, 'Tetris 99|Pac-Man|Space Invaders|Street Fighter|Tekken|Need for Speed|Gran Turismo|Forza|Mario Kart|Super Smash Bros|Animal Crossing|Splatoon|Kirby|Donkey Kong|Metroid|Halo|Gears of War|God of War|The Last of Us|Uncharted|Spider-Man|Horizon|Ghost of Tsushima|Bloodborne|Dark Souls|Sekiro|Diablo|StarCraft|Warcraft|Heroes of Might and Magic|Civilization|Age of Empires|SimCity|Cities: Skylines|Fallout|Mass Effect|BioShock|Far Cry|Watch Dogs|Hitman|Tomb Raider|Prince of Persia|Max Payne|Mafia|Saints Row|Sleeping Dogs|Dead Space|Silent Hill|Outlast|Amnesia|Phasmophobia|Lethal Company|Garry\'s Mod|Rust|DayZ|Escape from Tarkov|Apex Legends|Warzone|Battlefield|Rainbow Six|Team Fortress 2|Left 4 Dead|Counter-Strike 2|Standoff 2|Free Fire|Mobile Legends|Candy Crush|Clash of Clans|Hay Day|Temple Run|Doodle Jump|Cut the Rope|Talking Tom|Geometry Dash|Flappy Bird|Slither.io|Agar.io|Wordle|Шахматы онлайн|Морской бой|Монополия|Uno|Дженга|Твистер|Каркассон|Мафия|Имаджинариум');
+more(W_PLACES, 'Венеция|Флоренция|Милан|Неаполь|Сицилия|Мадрид|Лиссабон|Порту|Ибица|Мальорка|Канары|Ницца|Монако|Вена|Будапешт|Варшава|Краков|Рига|Таллин|Вильнюс|Хельсинки|Стокгольм|Копенгаген|Осло|Рейкьявик|Дублин|Эдинбург|Брюссель|Женева|Цюрих|Мюнхен|Афины|Санторини|Крит|Дубровник|Черногория|Анталья|Каппадокия|Тбилиси|Батуми|Ереван|Баку|Алматы|Ташкент|Самарканд|Тель-Авив|Иерусалим|Каир|Марракеш|Кейптаун|Занзибар|Сейшелы|Маврикий|Шри-Ланка|Гоа|Непал|Тибет|Пекин|Шанхай|Гонконг|Бангкок|Пхукет|Вьетнам|Камбоджа|Филиппины|Сидней|Новая Зеландия|Лос-Анджелес|Сан-Франциско|Майами|Чикаго|Лас-Вегас|Гранд-Каньон|Йеллоустон|Торонто|Ванкувер|Мехико|Канкун|Куба|Ямайка|Буэнос-Айрес|Патагония|Галапагосы|Остров Пасхи|Камчатка|Мурманск|Калининград|Сочи|Казань|Питер');
+more(W_SPORT, 'водное поло|гандбол|хоккей на траве|кикбоксинг|муай-тай|ММА|сумо|вольная борьба|самбо|тхэквондо|айкидо|кунг-фу|джиу-джитсу|спортивная ходьба|прыжки в длину|прыжки в высоту|прыжки с шестом|метание копья|толкание ядра|бег с препятствиями|триатлон|пятиборье|академическая гребля|каякинг|виндсёрфинг|кайтсёрфинг|вейкборд|парусный спорт|водные лыжи|фристайл|слалом|прыжки с трамплина|бобслей|санный спорт|скелетон|шорт-трек|конькобежный спорт|акробатика|батут|художественная гимнастика|пилон-дэнс|брейк-данс|зумба|пилатес|бодибилдинг|пауэрлифтинг|скейт|BMX|маунтинбайк|мотокросс|ралли|картинг|дрифт|пейнтбол|лазертаг|страйкбол|крикет|лакросс|петанк|сквош|падел|пинг-понг|городки|лапта|чирлидинг|арм-спорт|подводная охота|альпинизм|бейсджампинг|банджи-джампинг|зорбинг');
+more(W_FILMS18, 'Однажды в Америке|Таксист|Бешеные псы|Омерзительная восьмёрка|Достучаться до небес|Сонная лощина|Константин|Город грехов|Хеллбой|Пятница, 13-е|Хэллоуин|Кошмар на улице Вязов|Техасская резня бензопилой|Звонок|Проклятие|Синистер|Реинкарнация|Прочь|Мы|Тихое место|Птичий короб|28 дней спустя|Зомбилэнд|Добро пожаловать в Зомбилэнд|Ночь живых мертвецов|Рассвет мертвецов|Шон живьём|Судная ночь|Голодные игры: Сойка|Солт|Особо опасен|Хардкор|Неудержимые|Рэмбо|Коммандо|Хищник|Чужие|Робокоп|Вспомнить всё|Основной инстинкт|Красотка|Девять с половиной недель|Шоугёлз|Стриптиз|Супер Майк|Сексуальная жизнь студенток|Секс по дружбе|Без обязательств|Друзья с привилегиями|Пятьдесят оттенков темнее|365 дней|После|Порочные игры|Хочу как ты|Очень плохие девчонки|Предложение|Плохая училка|Девичник в Вегасе|Мальчишник: Часть II|Супер-перцы|Ананасовый экспресс|Это конец|Борат|Диктатор|Грязный дедушка|Третий лишний|Соседи. На тропе войны|Мы — Миллеры|Беги без оглядки|Убойные каникулы');
+more(A_PARTY18, 'шот текилы|лайм и соль|бармен-флиртун|пьяный тамада|утренний кофе с похмелья|рассол|аспирин|гидратация|афтепати|бутылка шампанского|мартини|виски с колой|апероль|самбука|бренди|ром|сангрия|пина колада|кровавая Мэри|Лонг-Айленд|пивной понг|игра «Я никогда не»|правда или действие|бутылочка на вечеринке|медляк|танцпол|фейсконтроль|дресс-код|вип-зона|кальянщик|такси в 5 утра|потерянный телефон|чужая куртка|чужая квартира|соседи стучат|полиция на вечеринке|пьяный звонок|пьяное сообщение|признание в любви|поцелуй на спор|краш на вечеринке|флирт с барменом|подкат|номер телефона на салфетке|романтика на одну ночь|горячий парень|горячая девушка|ревность|бывший на вечеринке|медовуха|баня с друзьями|голый пляж|ночное купание|красное бельё|пижама в цветочек|наручники с мехом|ролевые игры|клубничка');
+// dedupe all category lists
+Object.values(BANK).forEach(cs => cs.forEach(c => { if (Array.isArray(c.items)) { const seen = new Set(); c.items = c.items.filter(x => { const k = (Array.isArray(x) ? x.join('/') : x).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); } }));
 
 // ================================================================ ICONS (64x64, each with its own gradient ids)
 const tile = (id, a, b, body) => `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}h" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#${id})"/>${body}<rect x="2" y="2" width="60" height="60" rx="17" fill="url(#${id}h)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.3" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="1.5"/></svg>`;
@@ -597,7 +639,11 @@ function startSpy() {
   else if (twist === 'onlyone') cards = n.map((_, i) => i === order[0] ? card(word) : spyCard());
   S.spy = { word, cat, keys, cards, twist, crossed: new Set(), first: pick(n) };
   S.deal = { i: 0, cards, open: false, seen: false, after: 'spyRun' };
-  S.view = 'deal'; render();
+  S.view = 'deal'; let lastTap = 0;
+document.addEventListener('touchend', e => { const now = Date.now(); if (now - lastTap < 350 && !e.target.closest('input,textarea')) { e.preventDefault(); const el = e.target.closest('button,#card'); if (el && !el.closest('.sw')) el.click(); } lastTap = now; }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+['gesturestart', 'gesturechange'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+render();
 }
 VIEWS.spyRun = () => {
   const T = S.timer, P = S.spy;
@@ -619,6 +665,23 @@ VIEWS.spyEnd = () => {
   } else res = `<div class="stage" style="flex:0">${ICONS.spy.replace('<svg', '<svg width="120" height="120"')}</div><button class="btn" data-reveal>Показать ответ</button><button class="btn ghost" data-go="spyRun">Вернуться к таймеру</button>`;
   app.innerHTML = `${top('Шпион', 'setup')}<h2>${P.reveal ? 'Ответ' : 'Кто шпион?'}</h2>${P.reveal ? '' : '<p class="muted">Договоритесь голосованием, потом откройте ответ.</p>'}${res}`;
 };
+// ---- pause & swipe helpers
+const pauseBtn = () => `<button class="ib" data-pause aria-label="Пауза"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>`;
+function topP(title) { return `<div class="top"><button class="ib" data-go="setup" aria-label="Назад"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="t">${title}</div>${pauseBtn()}</div>`; }
+const paused = () => S.timer && !S.timer.run;
+const pauseOv = () => paused() ? `<div class="pauseov"><div class="pz">⏸</div><h2>Пауза</h2><p class="muted">Слово скрыто, таймер стоит</p><button class="btn" data-pause>Продолжить</button><button class="btn ghost" data-go="setup">Выйти из игры</button></div>` : '';
+function swipeable(el, onUp, onDown) {
+  if (!el) return; let y0 = null, dy = 0, id = null;
+  const set = (y, t) => { el.style.transition = t || 'none'; el.style.transform = `translateY(${y}px) rotate(${y / 40}deg)`; el.classList.toggle('up', y < -40); el.classList.toggle('down', y > 40); };
+  el.addEventListener('pointerdown', e => { if (paused()) return; y0 = e.clientY; dy = 0; id = e.pointerId; el.setPointerCapture(id); });
+  el.addEventListener('pointermove', e => { if (y0 == null || e.pointerId !== id) return; dy = e.clientY - y0; set(dy); });
+  const end = () => { if (y0 == null) return; y0 = null; const th = Math.min(90, innerHeight * 0.1);
+    if (dy < -th) { set(-innerHeight, 'transform .22s ease-in'); setTimeout(onUp, 160); }
+    else if (dy > th) { set(innerHeight, 'transform .22s ease-in'); setTimeout(onDown, 160); }
+    else set(0, 'transform .25s cubic-bezier(.2,.9,.3,1.4)'); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+const swipeHint = '<div class="swh"><span>↑ свайп вверх — угадал</span><span>↓ вниз — пропуск</span></div>';
 // ---- alias (teams)
 function startAlias() {
   S.al = { teams: S.opt.teams.map((name, i) => ({ name: name.trim() || 'Команда ' + (i + 1), c: TEAM_COLORS[i], score: 0, turns: 0 })), t: 0, round: 1, log: [] };
@@ -634,16 +697,26 @@ VIEWS.aliasTurn = () => {
 };
 VIEWS.aliasPlay = () => {
   const A = S.al, T = S.timer, tm = A.teams[A.t];
-  app.innerHTML = `${top(esc(tm.name), 'setup')}<div class="row" style="align-items:center"><div>${ring(T.left, T.total)}</div><div style="text-align:right"><div class="small muted">Угадано</div><b class="big">${A.log.filter(x => x.ok).length}</b></div></div>
+  app.innerHTML = `${topP(esc(tm.name))}<div class="row" style="align-items:center"><div>${ring(T.left, T.total)}</div><div style="text-align:right"><div class="small muted">Угадано</div><b class="big">${A.log.filter(x => x.ok).length}</b></div></div>
+  <div class="swzone"><div class="word sw" id="sw">${cbadge(A.cur.c)}<div class="w" style="${fit(A.cur.w, 50, 320)}">${esc(A.cur.w)}</div></div></div>${swipeHint}
+  <div class="row"><button class="btn no" data-al="0">↓ Пропуск</button><button class="btn ok" data-al="1">↑ Угадал</button></div>${pauseOv()}`;
+  swipeable(document.getElementById('sw'), () => aliasMark(true), () => aliasMark(false));
+};
+function aliasMark(ok) { const A = S.al; if (S.view !== 'aliasPlay' || paused()) return; A.log.push({ w: A.cur.w, ok }); A.cur = draw(A, 'deck'); beep(ok ? 1200 : 420, 0.07); render(); }
+VIEWS.aliasLast = () => {
+  const A = S.al;
+  app.innerHTML = `${top('Элиас', 'setup')}<div class="banner surprise"><div class="k">⏰ Время вышло!</div><div class="w" style="font-size:26px">Общее слово</div><p>Последнее слово могут угадать <b>все команды</b>. Кто первый — тому очко.</p></div>
   <div class="word">${cbadge(A.cur.c)}<div class="w" style="${fit(A.cur.w, 50, 320)}">${esc(A.cur.w)}</div></div>
-  <div class="row"><button class="btn no" data-al="0">Пропуск</button><button class="btn ok" data-al="1">Угадал ✓</button></div>`;
+  <div class="lbl">Кто угадал?</div><div class="tgrid">${A.teams.map((t, i) => `<button class="tbtn" style="--c:${t.c}" data-last="${i}">${esc(t.name)}</button>`).join('')}</div>
+  <button class="btn ghost" data-last="-1">Никто не угадал</button>`;
 };
 VIEWS.aliasRes = () => {
   const A = S.al, tm = A.teams[A.t];
-  const pts = A.log.reduce((s, x) => s + (x.ok ? 1 : -S.opt.pen), 0);
-  app.innerHTML = `${top('Элиас', 'setup')}<h2>Время вышло!</h2><p class="muted">Можно исправить: нажми на слово, чтобы поменять ответ.</p>
-  <div class="list">${A.log.map((x, i) => `<button class="li ${x.ok ? 'good' : ''}" data-fix="${i}"><span>${esc(x.w)}</span><em>${x.ok ? '+1' : S.opt.pen ? '−1' : '0'}</em></button>`).join('') || '<p class="muted">Ни одного слова.</p>'}</div>
-  <div class="banner" style="--c:${tm.c}"><div class="k">${esc(tm.name)} получает</div><div class="w">${pts > 0 ? '+' : ''}${pts}</div></div><button class="btn" data-al-done>Записать очки</button>`;
+  const pts = A.log.reduce((s, x) => s + (x.ok ? 1 : -S.opt.pen), 0) + (A.last === A.t ? 1 : 0);
+  app.innerHTML = `${top('Элиас', 'setup')}<h2>Итоги хода</h2><p class="muted small">Проверьте ответы: нажми на слово, чтобы поменять ✓ на ✗ и наоборот.</p>
+  <div class="list">${A.log.map((x, i) => `<button class="li res ${x.ok ? 'good' : 'bad'}" data-fix="${i}"><span>${esc(x.w)}</span><em>${x.ok ? '✓' : '✗'}</em></button>`).join('') || '<p class="muted">Ни одного слова.</p>'}</div>
+  <div class="panel"><div class="small muted">Общее слово: <b>${esc(A.lastW)}</b></div><div class="chips">${A.teams.map((t, i) => `<button class="chip ${A.last === i ? 'on' : ''}" style="--c:${t.c}" data-last2="${i}">${esc(t.name)}</button>`).join('')}<button class="chip ${A.last === -1 ? 'on' : ''}" data-last2="-1">Никто</button></div></div>
+  <div class="banner" style="--c:${tm.c}"><div class="k">${esc(tm.name)} получает</div><div class="w">${pts > 0 ? '+' : ''}${pts}</div>${A.last >= 0 && A.last !== A.t ? `<p>и +1 команде «${esc(A.teams[A.last].name)}» за общее слово</p>` : ''}</div><button class="btn" data-al-done>Записать очки</button>`;
 };
 VIEWS.aliasWin = () => {
   const A = S.al, best = A.teams.slice().sort((a, b) => b.score - a.score)[0];
@@ -660,9 +733,9 @@ VIEWS.crocTurn = () => {
 };
 VIEWS.crocPlay = () => {
   const T = S.timer, n = names(), who = n[S.cr.i % n.length];
-  app.innerHTML = `${top('Крокодил', 'setup')}${ring(T.left, T.total)}<div class="word">${cbadge(S.cr.cur.c)}<div class="small muted">Покажи без слов</div><div class="w" style="${fit(S.cr.cur.w, 50, 320)}">${esc(S.cr.cur.w)}</div></div>
+  app.innerHTML = `${topP('Крокодил')}${ring(T.left, T.total)}<div class="word">${cbadge(S.cr.cur.c)}<div class="small muted">Покажи без слов</div><div class="w" style="${fit(S.cr.cur.w, 50, 320)}">${esc(S.cr.cur.w)}</div></div>
   <div class="lbl">Кто угадал?</div><div class="chips">${n.filter(x => x !== who).map(x => `<button class="chip" data-guess="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-  <div class="row"><button class="btn no" data-croc-skip>Другое слово</button><button class="btn ghost" data-croc-none>Никто</button></div>`;
+  <div class="row"><button class="btn no" data-croc-skip>Другое слово</button><button class="btn ghost" data-croc-none>Никто</button></div>${pauseOv()}`;
 };
 // ---- undercover
 function startUnd() {
@@ -764,19 +837,22 @@ VIEWS.tod = () => {
 function startBomb() { S.bm = { lives: Object.fromEntries(names().map(x => [x, S.opt.lives])), state: 'ready', task: null }; S.view = 'bomb'; render(); }
 function bombTask() { const m = S.opt.mode === 2 ? (Math.random() < 0.5 ? 0 : 1) : S.opt.mode; return m === 0 ? { k: 'Слово со слогом', w: pick(SYL).toUpperCase() } : { k: 'Тема', w: pick(BOMB_TOPICS) }; }
 function bombStart() {
-  const B = S.bm; B.state = 'tick'; B.task = bombTask(); const dur = 12000 + Math.random() * 30000, t0 = Date.now();
-  const step = () => { if (S.view !== 'bomb' || B.state !== 'tick') return; const el = Date.now() - t0;
-    if (el >= dur) { B.state = 'boom'; beep(120, 0.9); beep(80, 1.2); try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {} render(); return; }
-    const r = el / dur; beep(r > 0.75 ? 1400 : 1000, 0.04); const card = document.getElementById('bombc'); if (card) { card.classList.remove('tk'); void card.offsetWidth; card.classList.add('tk'); }
-    setTimeout(step, 900 - r * 650); };
-  render(); step();
+  const B = S.bm; B.state = 'tick'; B.paused = false; B.task = bombTask(); B.dur = 12000 + Math.random() * 30000; B.el = 0; B.last = Date.now();
+  render(); bombStep();
+}
+function bombStep() {
+  const B = S.bm; clearTimeout(B.to); if (S.view !== 'bomb' || B.state !== 'tick' || B.paused) return;
+  const now = Date.now(); B.el += now - B.last; B.last = now;
+  if (B.el >= B.dur) { B.state = 'boom'; beep(120, 0.9); beep(80, 1.2); try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {} render(); return; }
+  const r = B.el / B.dur; beep(r > 0.75 ? 1400 : 1000, 0.04); const card = document.getElementById('bombc'); if (card) { card.classList.remove('tk'); void card.offsetWidth; card.classList.add('tk'); }
+  B.to = setTimeout(bombStep, 900 - r * 650);
 }
 VIEWS.bomb = () => {
   const B = S.bm, alive = Object.entries(B.lives).filter(([, v]) => v > 0);
   const lives = `<div class="panel">${Object.entries(B.lives).map(([k, v]) => `<div class="mini"><span style="${v ? '' : 'opacity:.4;text-decoration:line-through'}">${esc(k)}</span><span>${'❤️'.repeat(v) || '💀'}</span></div>`).join('')}</div>`;
   if (alive.length <= 1) { app.innerHTML = `${top('Бомба', 'setup')}<div class="banner win"><div class="k">Выжил последним</div><div class="w">${alive.length ? esc(alive[0][0]) : 'Никто'}</div></div>${lives}<div class="dock"><button class="btn" data-start>Ещё раз</button><button class="btn ghost" data-go="home">К играм</button></div>`; confetti(); return; }
   if (B.state === 'ready') { app.innerHTML = `${top('Бомба', 'setup')}<div class="stage">${ICONS.bomb.replace('<svg', '<svg width="140" height="140" class="wobble"')}<h2 style="text-align:center">Кто начинает — берёт телефон</h2><p class="muted" style="text-align:center">Назови слово и передай соседу. Не задерживай бомбу!</p></div>${lives}<button class="btn" data-bomb-go>💣 Запустить бомбу</button>`; return; }
-  if (B.state === 'tick') { app.innerHTML = `${top('Бомба', 'setup')}<div class="stage"><div class="word tk" id="bombc"><div class="small" style="opacity:.6">${B.task.k}</div><div class="w">${esc(B.task.w)}</div></div><p class="hint">Слово — и передай дальше! Повторять нельзя.</p></div>`; return; }
+  if (B.state === 'tick') { app.innerHTML = `<div class="top"><button class="ib" data-go="setup" aria-label="Назад">←</button><div class="t">Бомба</div><button class="ib" data-bpause aria-label="Пауза">⏸</button></div>${B.paused ? `<div class="pauseov"><div class="pz">💣</div><h2>Бомба на паузе</h2><p class="muted">Таймер остановлен</p><button class="btn" data-bpause>Продолжить</button><button class="btn ghost" data-go="setup">Выйти из игры</button></div>` : ''}<div class="stage"><div class="word tk" id="bombc"><div class="small" style="opacity:.6">${B.task.k}</div><div class="w">${esc(B.task.w)}</div></div><p class="hint">Слово — и передай дальше! Повторять нельзя.</p></div>`; return; }
   app.innerHTML = `${top('Бомба', 'setup')}<div class="banner boom"><div class="w">БУМ!</div><p>У кого взорвалось?</p></div>
   <div class="chips">${alive.map(([k]) => `<button class="chip" data-boom="${esc(k)}">${esc(k)}</button>`).join('')}</div>${lives}`;
 };
@@ -790,10 +866,12 @@ VIEWS.headTurn = () => {
 VIEWS.headPlay = () => {
   const H = S.hd, T = S.timer;
   if (H.wait > 0) { app.innerHTML = `${top('Кто я?', 'setup')}<div class="stage"><div class="count">${H.wait}</div><p>Прикладывай ко лбу!</p></div>`; return; }
-  app.innerHTML = `${top('Кто я?', 'setup')}<div class="row" style="align-items:center">${ring(T.left, T.total)}<div style="text-align:right"><div class="small muted">Угадано</div><b class="big">${H.log.filter(x => x.ok).length}</b></div></div>
-  <div class="word" style="min-height:46vh">${cbadge(H.cur.c)}<div class="w" style="${fit(H.cur.w, 58, 320)}">${esc(H.cur.w)}</div></div>
-  <div class="row"><button class="btn no" data-hd="0">Пропуск</button><button class="btn ok" data-hd="1">Угадал ✓</button></div>`;
+  app.innerHTML = `${topP('Кто я?')}<div class="row" style="align-items:center">${ring(T.left, T.total)}<div style="text-align:right"><div class="small muted">Угадано</div><b class="big">${H.log.filter(x => x.ok).length}</b></div></div>
+  <div class="swzone"><div class="word sw" id="sw" style="min-height:42vh">${cbadge(H.cur.c)}<div class="w" style="${fit(H.cur.w, 58, 320)}">${esc(H.cur.w)}</div></div></div>${swipeHint}
+  <div class="row"><button class="btn no" data-hd="0">↓ Пропуск</button><button class="btn ok" data-hd="1">↑ Угадал</button></div>${pauseOv()}`;
+  swipeable(document.getElementById('sw'), () => headMark(true), () => headMark(false));
 };
+function headMark(ok) { const H = S.hd; if (S.view !== 'headPlay' || paused()) return; H.log.push({ ok }); H.cur = draw(H, 'deck'); beep(ok ? 1200 : 500, 0.08); render(); }
 // ---- who of us
 function startWhous() { S.wu = { stars: Object.fromEntries(names().map(x => [x, 0])), phase: 'q' }; S.wu.cur = draw(S.wu, 'deck'); S.view = 'whous'; render(); }
 VIEWS.whous = () => {
@@ -848,16 +926,18 @@ app.addEventListener('click', e => {
     if (D.i >= names().length) { S.view = D.after; if (D.after === 'spyRun') startTimer(S.opt.min * 60, () => { S.view = 'spyEnd'; render(); }); }
     return render();
   }
-  if ('pause' in d) { const T = S.timer; if (T.run) { T.run = false; T.rest = T.end - Date.now(); } else { T.run = true; T.end = Date.now() + T.rest; } return render(); }
+  if ('pause' in d) { const T = S.timer; if (!T) return; if (T.run) { T.run = false; T.rest = T.end - Date.now(); } else { T.run = true; T.end = Date.now() + T.rest; } beep(600, 0.06); return render(); }
   if (d.loc) { const s = S.spy.crossed; s.has(d.loc) ? s.delete(d.loc) : s.add(d.loc); b.classList.toggle('x'); return; }
   if ('reveal' in d) { S.spy.reveal = true; if (S.spy.twist) confetti(); return render(); }
   // alias
-  if ('aliasGo' in d) { const A = S.al; A.log = []; A.cur = draw(A, 'deck'); beep(990, 0.12); S.view = 'aliasPlay'; startTimer(S.opt.sec, () => { S.view = 'aliasRes'; render(); }); return render(); }
-  if (d.al) { const A = S.al; A.log.push({ w: A.cur.w, ok: d.al === '1' }); A.cur = draw(A, 'deck'); beep(d.al === '1' ? 1200 : 420, 0.07); return render(); }
+  if ('aliasGo' in d) { const A = S.al; A.log = []; A.cur = draw(A, 'deck'); beep(990, 0.12); S.view = 'aliasPlay'; startTimer(S.opt.sec, () => { const A = S.al; A.lastW = A.cur.w; A.last = -1; S.view = 'aliasLast'; render(); }); return render(); }
+  if (d.last) { const A = S.al; A.last = +d.last; A.cur = draw(A, 'deck'); S.view = 'aliasRes'; return render(); }
+  if (d.last2) { S.al.last = +d.last2; return render(); }
+  if (d.al) { aliasMark(d.al === '1'); return; }
   if (d.fix) { const x = S.al.log[+d.fix]; x.ok = !x.ok; return render(); }
   if ('alDone' in d) {
     const A = S.al, tm = A.teams[A.t];
-    tm.score += A.log.reduce((s, x) => s + (x.ok ? 1 : -S.opt.pen), 0); tm.turns++;
+    tm.score += A.log.reduce((s, x) => s + (x.ok ? 1 : -S.opt.pen), 0); tm.turns++; if (A.last >= 0) A.teams[A.last].score++; A.last = -1;
     A.t++;
     if (A.t >= A.teams.length) { A.t = 0; A.round++; const top2 = A.teams.map(t => t.score).sort((a, b) => b - a);
       if (top2[0] >= S.opt.goal && top2[0] !== top2[1]) { S.view = 'aliasWin'; render(); confetti(); return; } }
@@ -880,11 +960,12 @@ app.addEventListener('click', e => {
   if ('mnight' in d) { S.view = 'mafNight'; return render(); }
   // bomb
   if ('bombGo' in d) { bombStart(); return; }
+  if ('bpause' in d) { const B = S.bm; B.paused = !B.paused; if (!B.paused) { B.last = Date.now(); render(); bombStep(); } else { clearTimeout(B.to); render(); } return; }
   if (d.boom) { S.bm.lives[d.boom]--; S.bm.state = 'ready'; return render(); }
   // head
   if ('headGo' in d) { const H = S.hd; H.log = []; H.cur = draw(H, 'deck'); H.wait = 3; S.view = 'headPlay'; render(); beep(700, 0.12);
     const cd = setInterval(() => { if (S.view !== 'headPlay') { clearInterval(cd); return; } H.wait--; beep(H.wait ? 700 : 1100, 0.12); if (H.wait <= 0) { clearInterval(cd); startTimer(S.opt.sec, () => { const n = names(); S.hd.score[n[S.hd.i % n.length]] += S.hd.log.filter(x => x.ok).length; S.hd.i++; S.view = 'headTurn'; render(); }); } render(); }, 1000); return; }
-  if (d.hd) { const H = S.hd; H.log.push({ ok: d.hd === '1' }); H.cur = draw(H, 'deck'); beep(d.hd === '1' ? 1200 : 500, 0.08); return render(); }
+  if (d.hd) { headMark(d.hd === '1'); return; }
   // who of us
   if ('wuCount' in d) { const W = S.wu; W.phase = 'count'; W.n = 3; render(); beep(700, 0.1); const iv = setInterval(() => { W.n--; beep(W.n ? 700 : 1200, W.n ? 0.1 : 0.3); render(); if (W.n <= 0) { clearInterval(iv); setTimeout(() => { W.phase = 'vote'; render(); }, 1300); } }, 800); return; }
   if (d.star !== undefined) { const W = S.wu; if (d.star) W.stars[d.star]++; W.cur = draw(W, 'deck'); W.phase = 'q'; return render(); }
