@@ -38,7 +38,7 @@ button{font-family:inherit}
 /* game picker: four cards fanned */
 .games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
 .g{position:relative;border:0;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;padding:14px 14px 16px;min-height:168px;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.2),0 14px 24px rgba(0,0,0,.18);display:flex;flex-direction:column}
-.g:nth-child(1){transform:rotate(-2deg)}.g:nth-child(2){transform:rotate(1.5deg)}.g:nth-child(3){transform:rotate(1deg)}.g:nth-child(4){transform:rotate(-1.5deg)}.g:nth-child(5){transform:rotate(1.2deg)}.g:nth-child(6){transform:rotate(-1deg)}
+.g:nth-child(1){transform:rotate(-2deg)}.g:nth-child(2){transform:rotate(1.5deg)}.g:nth-child(3){transform:rotate(1deg)}.g:nth-child(4){transform:rotate(-1.5deg)}.g:nth-child(5){transform:rotate(1.2deg)}.g:nth-child(6){transform:rotate(-1deg)}.g:nth-child(7){transform:rotate(1.6deg)}.g:nth-child(8){transform:rotate(-1.2deg)}.g:nth-child(9){transform:rotate(.8deg)}.g:nth-child(10){transform:rotate(-1.8deg)}
 .g:active{transform:scale(.97)}
 .g svg{width:54px;height:54px;margin-bottom:auto}
 .g b{font:900 21px/1.05 Rubik,system-ui,sans-serif;margin-top:10px}.g span{font-size:13px;opacity:.75;margin-top:4px}
@@ -67,6 +67,7 @@ button{font-family:inherit}
 .front .w{font:900 clamp(30px,9vw,42px)/1.05 Rubik,system-ui,sans-serif;margin:10px 0;text-wrap:balance;overflow-wrap:anywhere}
 .front .r{font:600 17px Rubik,system-ui,sans-serif;opacity:.8}
 .front.spy{background:#1d1420;color:var(--acc)}
+.tk{animation:shake .18s}@keyframes shake{30%{transform:scale(1.04) rotate(-1.5deg)}60%{transform:scale(.98) rotate(1.5deg)}}
 .pip{position:absolute;font:900 22px Rubik,system-ui,sans-serif;opacity:.85}.pip.a{top:14px;left:18px}.pip.b{bottom:14px;right:18px;transform:rotate(180deg)}
 .hint{font:700 15px Rubik,system-ui,sans-serif;opacity:.9;margin-top:16px;text-align:center}
 /* word card for alias / croc */
@@ -152,6 +153,27 @@ const DARE = ['Изобрази курицу, которая снесла яйц
 const MAF_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1d1420"/><path d="M14 30h36l-4-12c-1-3-4-4-7-3l-7 2-7-2c-3-1-6 0-7 3z" fill="#e5452f"/><rect x="10" y="28" width="44" height="5" rx="2.5" fill="#fff"/><path d="M20 42c4-3 8-3 12 0 4-3 8-3 12 0" stroke="#ffcf3a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 const TOD_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff6e6"/><rect x="10" y="16" width="20" height="30" rx="5" fill="#1f6fe0"/><rect x="34" y="16" width="20" height="30" rx="5" fill="#e5452f"/><text x="20" y="37" font-size="16" font-weight="900" text-anchor="middle" fill="#fff">П</text><text x="44" y="37" font-size="16" font-weight="900" text-anchor="middle" fill="#fff">Д</text></svg>';
 const MAF_ROLES = { maf: ['Мафия', 'Ночью вместе с другими мафиози выбирай жертву. Днём притворяйся мирным.'], doc: ['Доктор', 'Каждую ночь выбирай, кого спасти. Можно лечить себя, но не две ночи подряд.'], det: ['Комиссар', 'Каждую ночь проверяй одного игрока: мафия он или нет.'], civ: ['Мирный житель', 'Ночью спишь. Днём вычисляй мафию и голосуй.'] };
+const WHOUS = ['Кто из нас скорее всего станет миллионером?','Кто опоздает на собственную свадьбу?','Кто первым выживет в зомби-апокалипсисе?','Кто громче всех храпит?','Кто скорее всего станет знаменитым?','Кто съест чужую еду из холодильника?','Кто первым уснёт на вечеринке?',
+ 'Кто скорее всего потеряет телефон сегодня?','Кто лучше всех врёт?','Кто будет отвечать на сообщение три дня?','Кто плачет на мультиках?','Кто переедет жить в другую страну?','Кто скорее всего заведёт 5 котов?','Кто знает все сплетни?','Кто станет президентом?',
+ 'Кто дольше всех собирается?','Кто первым напишет бывшему?','Кто выиграл бы в «Последнего героя»?','Кто скорее всего заблудится в ТЦ?','Кто тайно смотрит реалити-шоу?','Кто сделает тату на спор?','Кто лучше всех готовит?','Кто устроит драку в очереди?',
+ 'Кто будет самым строгим родителем?','Кто первым побежит, если увидит паука?','Кто может уговорить кого угодно?','Кто потратит зарплату за один день?','Кто станет блогером-миллионником?','Кто чаще всех говорит «я на диете»?','Кто забудет про день рождения друга?',
+ 'Кто самый лучший друг здесь?','Кто скорее всего станет шпионом?','Кто выйдет замуж/женится первым?','Кто попадёт в полицию по глупости?','Кто полетит в космос?','Кто проспит самолёт?','Кто танцует лучше всех?','Кто будет жить до 100 лет?','Кто купит самую странную вещь в интернете?','Кто спасёт всех в трудной ситуации?'];
+const NEVER = ['Я никогда не засыпал(а) в транспорте и не проезжал(а) свою остановку','Я никогда не пел(а) в караоке','Я никогда не прыгал(а) с парашютом','Я никогда не терял(а) телефон','Я никогда не врал(а), что болею, чтобы не идти на учёбу или работу','Я никогда не ел(а) суши',
+ 'Я никогда не летал(а) на самолёте','Я никогда не падал(а) на ровном месте при людях','Я никогда не отправлял(а) сообщение не тому человеку','Я никогда не смотрел(а) сериал за одну ночь','Я никогда не ломал(а) кость','Я никогда не был(а) на концерте','Я никогда не красил(а) волосы в яркий цвет',
+ 'Я никогда не забывал(а) имя человека прямо во время разговора','Я никогда не плакал(а) в кино','Я никогда не катался(ась) на лошади','Я никогда не получал(а) штраф','Я никогда не готовил(а) ужин для кого-то на свидании','Я никогда не стоял(а) в очереди больше часа',
+ 'Я никогда не делал(а) вид, что разговариваю по телефону, чтобы избежать встречи','Я никогда не переписывался(ась) до утра','Я никогда не ел(а) что-то с пола по правилу 5 секунд','Я никогда не участвовал(а) в соревнованиях','Я никогда не выигрывал(а) в лотерею','Я никогда не видел(а) море',
+ 'Я никогда не ночевал(а) в палатке','Я никогда не разбивал(а) экран телефона','Я никогда не танцевал(а) на столе','Я никогда не стригся(лась) сам(а)','Я никогда не говорил(а) «я уже выхожу», ещё лёжа в кровати','Я никогда не влюблялся(ась) с первого взгляда',
+ 'Я никогда не терялся(ась) в чужом городе','Я никогда не смеялся(ась) в неподходящий момент','Я никогда не ел(а) целую пиццу в одиночку','Я никогда не играл(а) в видеоигры всю ночь','Я никогда не гладил(а) змею','Я никогда не выступал(а) на сцене','Я никогда не ходил(а) в школу в разных носках'];
+const WHOAMI = ['Гарри Поттер','Шрек','Губка Боб','Человек-паук','Бэтмен','Чебурашка','Винни-Пух','Дед Мороз','Золушка','Пикачу','Микки Маус','Шерлок Холмс','Капитан Джек Воробей','Дарт Вейдер','Йода','Симба','Эльза','Малефисента','Кот в сапогах','Буратино',
+ 'Карлсон','Колобок','Баба-Яга','Кощей Бессмертный','Змей Горыныч','Илья Муромец','Шрек','Фиона','Осёл из Шрека','Халк','Тор','Железный человек','Джокер','Супермен','Чудо-женщина','Маша из «Маши и Медведя»','Смешарик Крош','Нюша','Лунтик','Фиксик',
+ 'Покахонтас','Русалочка','Пиноккио','Кот Леопольд','Волк из «Ну, погоди!»','Крокодил Гена','Старик Хоттабыч','Незнайка','Доктор Айболит','Мойдодыр','Робин Гуд','Король Артур','Наполеон','Клеопатра','Робинзон Крузо','Мюнхгаузен','Тарзан','Маугли','Гринч','Рапунцель',
+ 'жираф','пингвин','кенгуру','ленивец','осьминог','единорог','динозавр','акула','панда','хамелеон','космонавт','пожарный','хирург','пират','ниндзя','вампир','робот','инопланетянин','русалка','зомби'];
+const SYL = ['ка','по','ст','ра','ми','ло','то','ма','ри','ко','на','сто','пра','ле','ве','за','де','бо','гу','ти','ор','ан','ск','ол','ар','ин','ус','ок','ен','ат'];
+const CATS = ['Город','Животное','Еда','Профессия','Страна','Имя','То, что есть в холодильнике','Марка машины','Фильм или мультфильм','Вид спорта','Предмет в школе','Цвет','Овощ или фрукт','Предмет одежды','Музыкальный инструмент','Река или море','Персонаж мультфильма','То, что бывает круглым','Бренд','Блюдо русской кухни'];
+const WHO_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f6fe0"/><circle cx="22" cy="26" r="7" fill="#fff6e6"/><circle cx="42" cy="26" r="7" fill="#fff6e6"/><path d="M10 50c2-10 22-10 24 0zM30 50c2-10 22-10 24 0z" fill="#fff6e6"/><path d="M32 8l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#ffcf3a"/></svg>';
+const BOMB_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffcf3a"/><circle cx="29" cy="37" r="16" fill="#1d1420"/><path d="M38 24l6-7" stroke="#1d1420" stroke-width="4" stroke-linecap="round"/><path d="M46 14l3-4M49 18l5-1M44 10l0-4" stroke="#e5452f" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="32" r="4" fill="#fff" opacity=".5"/></svg>';
+const NEV_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2fd17a"/><path d="M20 46V24a3 3 0 0 1 6 0v12M26 34V18a3 3 0 0 1 6 0v16M32 34V20a3 3 0 0 1 6 0v14M38 34v-8a3 3 0 0 1 6 0v14c0 6-5 10-11 10h-3c-5 0-8-2-10-6" fill="#fff6e6" stroke="#1d1420" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const HEAD_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e5452f"/><circle cx="32" cy="38" r="14" fill="#fff6e6"/><rect x="20" y="10" width="24" height="16" rx="3" fill="#1d1420"/><text x="32" y="23" font-size="12" font-weight="900" text-anchor="middle" fill="#ffcf3a">?</text><circle cx="27" cy="38" r="2" fill="#1d1420"/><circle cx="37" cy="38" r="2" fill="#1d1420"/></svg>';
 const SPY_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1d1420"/><path d="M12 30c6-14 34-14 40 0z" fill="#e5452f"/><rect x="8" y="28" width="48" height="6" rx="3" fill="#1d1420"/><circle cx="24" cy="42" r="6" fill="#ffcf3a"/><circle cx="40" cy="42" r="6" fill="#ffcf3a"/><path d="M30 42h4" stroke="#ffcf3a" stroke-width="3"/></svg>';
 const ALI_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffcf3a"/><path d="M14 22h26a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6H26l-8 7v-7h-4a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6z" fill="#1d1420"/><circle cx="20" cy="31" r="2.5" fill="#fff"/><circle cx="27" cy="31" r="2.5" fill="#fff"/><circle cx="34" cy="31" r="2.5" fill="#fff"/><path d="M44 14l4-6M50 20l7-3M47 17l5-5" stroke="#e5452f" stroke-width="3" stroke-linecap="round"/></svg>';
 const CRO_IMG = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2fd17a"/><path d="M8 38c10-14 40-16 50-6-6 6-16 10-30 10-8 0-14-1-20-4z" fill="#14713e"/><path d="M14 36l4 4 4-4 4 4 4-4 4 4 4-4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="40" cy="28" r="4" fill="#fff"/><circle cx="41" cy="28" r="2" fill="#1d1420"/></svg>';
@@ -173,17 +195,25 @@ let actx = null;
 function beep(f = 880, d = 0.15) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(0.25, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + d); o.start(); o.stop(actx.currentTime + d); } catch (e) {} }
 const GAMES = {
   spy: { n: 'Шпион', d: 'Все знают место. Кроме одного.', img: SPY_IMG, min: 3, tag: '3–10' },
-  alias: { n: 'Элиас', d: 'Объясни слово, не называя его.', img: ALI_IMG, min: 2, tag: '2–10' },
+  alias: { n: 'Элиас', d: 'Командная игра: объясни слово своим.', img: ALI_IMG, min: 4, tag: '4–10' },
   croc: { n: 'Крокодил', d: 'Покажи слово без звука.', img: CRO_IMG, min: 2, tag: '2–10' },
   und: { n: 'Чужое слово', d: 'У одного слово чуть другое.', img: UND_IMG, min: 3, tag: '3–10' },
   maf: { n: 'Мафия', d: 'Без ведущего: телефон сам ведёт игру.', img: MAF_IMG, min: 4, tag: '4–10' },
-  tod: { n: 'Правда или действие', d: 'Ответь честно или выполни задание.', img: TOD_IMG, min: 2, tag: '2–10' }
+  tod: { n: 'Правда или действие', d: 'Ответь честно или выполни задание.', img: TOD_IMG, min: 2, tag: '2–10' },
+  bomb: { n: 'Бомба', d: 'Назови слово и передай, пока не рвануло.', img: BOMB_IMG, min: 2, tag: '2–10' },
+  head: { n: 'Кто я?', d: 'Телефон на лоб — угадай, кто ты.', img: HEAD_IMG, min: 2, tag: '2–10' },
+  whous: { n: 'Кто из нас?', d: 'На счёт три все показывают пальцем.', img: WHO_IMG, min: 3, tag: '3–10' },
+  never: { n: 'Я никогда не…', d: 'Сделал — загибай палец.', img: NEV_IMG, min: 2, tag: '2–10' }
 };
 const RULES = {
   spy: ['Каждый по очереди смотрит свою карту: там место и роль. У шпиона — «Ты шпион».', 'Игроки задают друг другу вопросы о месте, не называя его прямо.', 'Шпион пытается понять, где все находятся, и не выдать себя.', 'Когда время выйдет или кто-то готов — голосуйте, кто шпион. Шпион может в любой момент назвать место и выиграть, если угадал.'],
-  alias: ['Игроки делятся на 2 команды. Ведущий команды объясняет слова словами, но без однокоренных.', 'Угадали — «Угадал», не получается — «Пропуск» (минус очко, если включено).', 'Раунд длится заданное время, потом телефон переходит другой команде.', 'Побеждает команда, первой набравшая нужные очки.'],
+  alias: ['Игроки делятся на команды (2–4), минимум по 2 человека. Распредели людей сам или нажми «Перемешать».', 'Объясняющий объясняет слова своей команде, не называя их и без однокоренных.', 'Угадали — «Угадал», не получается — «Пропуск» (минус очко, если включено).', 'Раунд длится заданное время, потом телефон переходит другой команде.', 'Побеждает команда, первой набравшая нужные очки.'],
   croc: ['Показывающий видит слово и изображает его жестами — без звуков и букв.', 'Кто угадал — получает очко, показавший тоже получает очко.', 'Дальше показывает следующий игрок.', 'Играйте до нужного счёта или сколько хотите.'],
   maf: ['Телефон раздаёт роли: мафия, доктор, комиссар и мирные. Ведущий не нужен.', 'Ночью телефон идёт по кругу. Каждый открывает свой экран и делает ход: мафия выбирает жертву, доктор — кого спасти, комиссар — кого проверить, мирные просто нажимают любое имя, чтобы никто не догадался по поведению.', 'Утром телефон объявляет, что случилось ночью. Днём все спорят и голосуют, кого посадить.', 'Мирные выигрывают, когда вся мафия поймана. Мафия — когда её столько же, сколько остальных.'],
+  bomb: ['Телефон показывает слог или тему и тикает. Когда бомба взорвётся — неизвестно.', 'Держащий телефон называет слово со слогом (или из темы) и передаёт телефон соседу. Повторять слова нельзя.', 'У кого бомба взорвалась — теряет жизнь. Без жизней — выбывает.', 'Последний выживший побеждает.'],
+  head: ['Игрок прикладывает телефон экраном наружу ко лбу — он не видит слово, остальные видят.', 'Он задаёт вопросы «Я человек?», «Я из мультика?», остальные отвечают только «да» или «нет» и могут подсказывать жестами.', 'Угадал — остальные жмут «Угадал», не идёт — «Пропуск».', 'За раунд считаются угаданные слова, потом телефон переходит к следующему.'],
+  whous: ['Читается вопрос «Кто из нас скорее всего…».', 'На счёт «три» все одновременно показывают пальцем на одного игрока.', 'У кого больше всех пальцев — получает звезду (отметьте его).', 'Можно обсуждать, почему именно он :)'],
+  never: ['Читается фраза «Я никогда не…».', 'Кто это ДЕЛАЛ — загибает палец (отметьте их в приложении).', 'У каждого 5 пальцев. Загнул все — выбыл.', 'Последний с пальцами побеждает. Никого не заставляйте рассказывать подробности — но можно :)'],
   tod: ['Игроки ходят по очереди.', 'Выбери «Правду» — честно ответь на вопрос, или «Действие» — выполни задание.', 'Отказался — получаешь штрафное задание от остальных.', 'Можно играть сколько угодно.'],
   und: ['Все получают одно и то же слово, а «чужак» — похожее, но другое. Никто не знает, кто чужак (даже он сам).', 'По кругу каждый называет одну ассоциацию к своему слову — не слишком явную.', 'После круга все голосуют и выбывает один игрок. Приложение покажет, кем он был.', 'Мирные выигрывают, если выгнали всех чужаков. Чужаки — если их осталось столько же, сколько мирных.']
 };
@@ -211,6 +241,12 @@ function render() {
   if (v === 'mafDay') return mafDay();
   if (v === 'mafEnd') return mafEnd();
   if (v === 'tod') return todView();
+  if (v === 'aliasTeams') return aliasTeams();
+  if (v === 'bomb') return bombView();
+  if (v === 'headTurn') return headTurn();
+  if (v === 'headPlay') return headPlay();
+  if (v === 'whous') return whousView();
+  if (v === 'never') return neverView();
 }
 function home() {
   const n = names();
@@ -235,12 +271,16 @@ function setupView() {
   const g = GAMES[S.game], n = names().length, O = S.opt;
   let body = '';
   if (S.game === 'spy') body = `<div class="lbl">Шпионов</div>${chips('spies', [[1, '1'], [2, '2']], O.spies)}<div class="lbl">Время на обсуждение</div>${chips('min', [[5, '5 мин'], [7, '7 мин'], [10, '10 мин']], O.min)}`;
-  if (S.game === 'alias') body = `<div class="lbl">Время раунда</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[20, '20'], [30, '30'], [50, '50']], O.goal)}<div class="lbl">Пропуск слова</div>${chips('pen', [[0, 'Бесплатно'], [1, '−1 очко']], O.pen)}`;
+  if (S.game === 'alias') body = `<div class="lbl">Команд</div>${chips('teams', [[2, '2'], [3, '3'], [4, '4']], O.teams)}<div class="lbl">Время раунда</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[20, '20'], [30, '30'], [50, '50']], O.goal)}<div class="lbl">Пропуск слова</div>${chips('pen', [[0, 'Бесплатно'], [1, '−1 очко']], O.pen)}`;
   if (S.game === 'croc') body = `<div class="lbl">Время на показ</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[5, '5'], [10, '10'], [15, '15']], O.goal)}`;
   if (S.game === 'und') body = `<div class="lbl">Чужаков</div>${chips('spies', [[1, '1'], [2, '2']], O.spies)}<div class="lbl">Мистер Белый (без слова)</div>${chips('white', [[0, 'Нет'], [1, 'Да']], O.white)}`;
   if (S.game === 'maf') body = `<div class="lbl">Мафиози</div>${chips('maf', [[0, 'Авто'], [1, '1'], [2, '2'], [3, '3']], O.maf)}<div class="lbl">Доктор</div>${chips('doc', [[1, 'Есть'], [0, 'Нет']], O.doc)}<div class="lbl">Комиссар</div>${chips('det', [[1, 'Есть'], [0, 'Нет']], O.det)}<div class="lbl">Показывать роль казнённого днём</div>${chips('show', [[1, 'Да'], [0, 'Нет']], O.show)}`;
   if (S.game === 'tod') body = `<div class="lbl">Задания</div>${chips('mode', [[0, 'Всё вперемешку'], [1, 'Только правда'], [2, 'Только действия']], O.mode)}`;
-  const ok = n >= g.min && (S.game !== 'und' || n > O.spies * 2 + O.white) && (S.game !== 'spy' || n > O.spies * 2);
+  if (S.game === 'bomb') body = `<div class="lbl">Задание</div>${chips('mode', [[0, 'Слог'], [1, 'Тема'], [2, 'Вперемешку']], O.mode)}<div class="lbl">Жизней</div>${chips('lives', [[1, '1'], [2, '2'], [3, '3']], O.lives)}`;
+  if (S.game === 'head') body = `<div class="lbl">Время на игрока</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}`;
+  if (S.game === 'never') body = `<div class="lbl">Пальцев у каждого</div>${chips('lives', [[3, '3'], [5, '5'], [10, '10']], O.lives)}`;
+  if (S.game === 'alias' && n < O.teams * 2) body += `<p class="panel small">Для ${O.teams} команд нужно минимум ${O.teams * 2} игроков.</p>`;
+  const ok = n >= g.min && !(S.game === 'alias' && n < O.teams * 2) && (S.game !== 'und' || n > O.spies * 2 + O.white) && (S.game !== 'spy' || n > O.spies * 2);
   app.innerHTML = `${top(g.n)}<h2>${g.n}</h2><p class="muted">${g.d}</p>
   <button class="btn ghost" data-go="players">Игроки: ${names().map(esc).join(', ')}</button>${body}
   ${ok ? '' : `<p class="panel small">${n < g.min ? `Нужно минимум ${g.min} игрока.` : 'Слишком мало игроков для такого числа чужаков — уменьши их число или добавь людей.'}</p>`}
@@ -288,13 +328,20 @@ function spyEnd() {
     : `<button class="btn" data-reveal>Показать шпиона и место</button><button class="btn ghost" data-go="spyRun">Вернуться к таймеру</button>`}`;
 }
 // ---- alias
+const TEAMN = ['Красные', 'Синие', 'Зелёные', 'Жёлтые'], TEAMC = ['#ff5a45', '#3a8bff', '#2fd17a', '#ffcf3a'];
 function startAlias() {
-  const n = shuffle(names());
-  const teams = n.length < 4 ? [{ name: 'Все вместе', who: n, score: 0 }] : [{ name: 'Команда 1', who: n.filter((_, i) => i % 2 === 0), score: 0 }, { name: 'Команда 2', who: n.filter((_, i) => i % 2 === 1), score: 0 }];
-  S.al = { teams, t: 0, idx: teams.map(() => 0), deck: shuffle(ALIAS), log: [], round: 1 };
-  S.view = 'aliasTurn'; render();
+  const n = shuffle(names()), k = S.opt.teams;
+  S.al = { teams: TEAMN.slice(0, k).map((name, i) => ({ name, c: TEAMC[i], who: n.filter((_, j) => j % k === i), score: 0 })), t: 0, idx: Array(k).fill(0), deck: shuffle(ALIAS), log: [] };
+  S.view = 'aliasTeams'; render();
 }
-function scoreRow(teams, cur) { return `<div class="score">${teams.map((t, i) => `<div class="sc ${i === cur ? 'cur' : ''}"><span class="small">${esc(t.name)}</span><b>${t.score}</b></div>`).join('')}</div>`; }
+function aliasTeams() {
+  const A = S.al, ok = A.teams.every(t => t.who.length >= 2);
+  app.innerHTML = `${top('Элиас · команды', 'setup')}<h2>Команды</h2><p class="muted small">Нажми на игрока, чтобы перевести его в следующую команду.</p>
+  ${A.teams.map((t, ti) => `<div class="panel" style="border-left:8px solid ${t.c}"><div class="mini"><b>${esc(t.name)}</b><span>${t.who.length} чел.</span></div><div class="chips">${t.who.map(w => `<button class="chip on" data-move="${ti}" data-who="${esc(w)}">${esc(w)}</button>`).join('') || '<span class="small muted">пусто</span>'}</div></div>`).join('')}
+  ${ok ? '' : '<p class="panel small">В каждой команде должно быть минимум 2 игрока.</p>'}
+  <div class="row"><button class="btn ghost" data-start>Перемешать</button><button class="btn" data-go="aliasTurn" ${ok ? '' : 'disabled'}>Играть!</button></div>`;
+}
+function scoreRow(teams, cur) { return `<div class="score">${teams.map((t, i) => `<div class="sc ${i === cur ? 'cur' : ''}" style="border-top:6px solid ${t.c || '#fff'}"><span class="small">${esc(t.name)}</span><b>${t.score}</b></div>`).join('')}</div>`; }
 function aliasTurn() {
   const A = S.al, tm = A.teams[A.t], who = tm.who[A.idx[A.t] % tm.who.length];
   app.innerHTML = `${top('Элиас', 'setup')}${scoreRow(A.teams, A.t)}<div class="stage"><p class="muted">Ход: ${esc(tm.name)} · до ${S.opt.goal}</p>
@@ -430,6 +477,60 @@ function todView() {
     <div class="row"><button class="btn no" data-tod="${T.card.kind}">Другое</button><button class="btn" data-todnext>Готово, следующий</button></div>`
   : `<div class="stage"><div class="row" style="width:100%">${m !== 2 ? `<button class="btn" style="min-height:160px;background:#fff6e6;font-size:26px" data-tod="t">Правда</button>` : ''}${m !== 1 ? `<button class="btn" style="min-height:160px;background:#1d1420;color:#ffcf3a;font-size:26px" data-tod="d">Действие</button>` : ''}</div></div>`}`;
 }
+// ---- bomb
+function startBomb() { const n = names(); S.bm = { lives: Object.fromEntries(n.map(x => [x, S.opt.lives])), state: 'ready', task: null }; S.view = 'bomb'; render(); }
+function bombTask() { const m = S.opt.mode === 2 ? (Math.random() < 0.5 ? 0 : 1) : S.opt.mode; return m === 0 ? { k: 'Слово со слогом', w: pick(SYL).toUpperCase() } : { k: 'Тема', w: pick(CATS) }; }
+let bombT = null;
+function bombStart() {
+  const B = S.bm; B.state = 'tick'; B.task = bombTask(); const dur = 12000 + Math.random() * 30000, t0 = Date.now(); B.dur = dur;
+  const step = () => { if (S.view !== 'bomb' || B.state !== 'tick') return; const el = Date.now() - t0;
+    if (el >= dur) { B.state = 'boom'; beep(120, 0.9); beep(80, 1.2); try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {} render(); return; }
+    const r = el / dur; beep(r > 0.75 ? 1400 : 1000, 0.04); const card = document.getElementById('bombc'); if (card) { card.classList.remove('tk'); void card.offsetWidth; card.classList.add('tk'); }
+    bombT = setTimeout(step, 900 - r * 650); };
+  render(); step();
+}
+function bombView() {
+  const B = S.bm, alive = Object.entries(B.lives).filter(([, v]) => v > 0);
+  const lives = `<div class="panel">${Object.entries(B.lives).map(([k, v]) => `<div class="mini"><span style="${v ? '' : 'opacity:.4;text-decoration:line-through'}">${esc(k)}</span><span>${'♥'.repeat(v) || '—'}</span></div>`).join('')}</div>`;
+  if (alive.length <= 1) { app.innerHTML = `${top('Бомба', 'setup')}<div class="banner"><div class="k">Выжил последним</div><div class="w">${alive.length ? esc(alive[0][0]) : 'Никто'}</div></div>${lives}<button class="btn" data-start>Ещё раз</button><button class="btn ghost" data-go="home">К играм</button>`; return; }
+  if (B.state === 'ready') { app.innerHTML = `${top('Бомба', 'setup')}<div class="stage">${BOMB_IMG.replace('<svg', '<svg width="150" height="150"')}<h2 style="text-align:center">Кто начинает — берёт телефон</h2><p class="muted" style="text-align:center">Назови слово и передай соседу. Не задерживай бомбу!</p></div>${lives}<button class="btn" data-bomb-go>Запустить бомбу</button>`; return; }
+  if (B.state === 'tick') { app.innerHTML = `${top('Бомба', 'setup')}<div class="stage"><div class="word tk" id="bombc"><div class="small" style="opacity:.6">${B.task.k}</div><div class="w">${esc(B.task.w)}</div></div><p class="hint">Слово — и передай дальше! Повторять нельзя.</p></div>`; return; }
+  app.innerHTML = `${top('Бомба', 'setup')}<div class="banner" style="background:#1d1420;color:#ffcf3a"><div class="w" style="font-size:64px">БУМ!</div><p>У кого взорвалось?</p></div>
+  <div class="chips">${alive.map(([k]) => `<button class="chip" data-boom="${esc(k)}">${esc(k)}</button>`).join('')}</div>${lives}`;
+}
+// ---- who am I (forehead)
+function startHead() { const n = names(); S.hd = { i: 0, score: Object.fromEntries(n.map(x => [x, 0])), deck: shuffle(WHOAMI), log: [] }; S.view = 'headTurn'; render(); }
+function headTurn() {
+  const H = S.hd, n = names(), who = n[H.i % n.length];
+  app.innerHTML = `${top('Кто я?', 'setup')}<h2 style="text-align:center">Угадывает ${esc(who)}</h2><p class="muted" style="text-align:center">${esc(who)}, приложи телефон ко лбу экраном к остальным. Остальные — жмите кнопки и отвечайте «да» или «нет».</p>
+  <div class="panel">${Object.entries(H.score).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="mini"><span>${esc(k)}</span><b>${v}</b></div>`).join('')}</div><button class="btn" data-head-go>Старт (через 3 секунды)</button>`;
+}
+function headPlay() {
+  const H = S.hd, T = S.timer;
+  if (H.wait > 0) { app.innerHTML = `<div class="stage"><div class="w" style="font:900 120px Rubik,system-ui,sans-serif">${H.wait}</div><p>Прикладывай ко лбу!</p></div>`; return; }
+  app.innerHTML = `<div class="row" style="align-items:center">${ring(T.left, T.total)}<div style="text-align:right"><div class="small muted">Угадано</div><b style="font:900 40px Rubik,system-ui,sans-serif">${H.log.filter(x => x.ok).length}</b></div></div>
+  <div class="word" style="min-height:46vh"><div class="w" style="font-size:clamp(34px,11vw,56px)">${esc(H.word)}</div></div>
+  <div class="row"><button class="btn no" data-hd="0">Пропуск</button><button class="btn ok" data-hd="1">Угадал</button></div>`;
+}
+// ---- who of us
+function startWhous() { S.wu = { deck: shuffle(WHOUS), q: null, stars: Object.fromEntries(names().map(x => [x, 0])), phase: 'q' }; S.wu.q = S.wu.deck.pop(); S.view = 'whous'; render(); }
+function whousView() {
+  const W = S.wu;
+  const board = `<div class="panel">${Object.entries(W.stars).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="mini"><span>${esc(k)}</span><span>${'★'.repeat(v) || '·'}</span></div>`).join('')}</div>`;
+  if (W.phase === 'count') { app.innerHTML = `<div class="stage"><div class="w" style="font:900 140px Rubik,system-ui,sans-serif">${W.n || ''}</div>${W.n ? '' : '<h1 style="text-align:center">ПОКАЗЫВАЙТЕ!</h1>'}</div>`; return; }
+  app.innerHTML = `${top('Кто из нас?', 'setup')}<div class="word"><div class="w" style="font-size:clamp(24px,7vw,34px);line-height:1.15">${esc(W.q)}</div></div>
+  ${W.phase === 'q' ? `<button class="btn" data-wu-count>3… 2… 1… показываем!</button>` : `<div class="lbl">На кого больше всего показали? Дай звезду</div><div class="chips">${names().map(x => `<button class="chip" data-star="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="btn ghost" data-star="">Ничья — следующий вопрос</button>`}${board}`;
+}
+// ---- never have I ever
+function startNever() { S.nv = { deck: shuffle(NEVER), fingers: Object.fromEntries(names().map(x => [x, S.opt.lives])), sel: new Set() }; S.nv.q = S.nv.deck.pop(); S.view = 'never'; render(); }
+function neverView() {
+  const V = S.nv, alive = Object.entries(V.fingers).filter(([, v]) => v > 0);
+  if (alive.length <= 1 || !V.q) { app.innerHTML = `${top('Я никогда не…', 'setup')}<div class="banner"><div class="k">${alive.length === 1 ? 'Самый невинный' : 'Игра окончена'}</div><div class="w">${alive.length === 1 ? esc(alive[0][0]) : 'Фразы кончились'}</div></div><button class="btn" data-start>Ещё раз</button><button class="btn ghost" data-go="home">К играм</button>`; return; }
+  app.innerHTML = `${top('Я никогда не…', 'setup')}<div class="word"><div class="w" style="font-size:clamp(22px,6.5vw,30px);line-height:1.2">${esc(V.q)}</div></div>
+  <div class="lbl">Кто это делал? Отметь и загните палец</div>
+  <div class="list">${Object.entries(V.fingers).map(([k, v]) => `<button class="li ${v ? '' : 'out'}" data-nv="${esc(k)}" ${v ? '' : 'disabled'} style="${V.sel.has(k) ? 'background:#fff;color:#1d1420' : ''}"><span>${esc(k)}</span><em>пальцев: ${v}</em></button>`).join('')}</div>
+  <button class="btn" data-nv-next>Следующая фраза</button>`;
+}
 // ---------------------------------------------------------------- timer
 function ringSvg(frac) { const C = 2 * Math.PI * 45; return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/><circle cx="50" cy="50" r="45" fill="none" stroke="${frac < 0.2 ? '#fff' : 'var(--acc)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}"/></svg>`; }
 function ring(left, total, big) { const m = Math.floor(left / 60), s = left % 60; return `<div class="timer ${big ? 'big' : ''}" id="ring">${ringSvg(left / total)}<div class="v">${total >= 120 ? m + ':' + String(s).padStart(2, '0') : left}</div></div>`; }
@@ -443,7 +544,7 @@ function startTimer(sec, onEnd) {
   }, 200);
 }
 // ---------------------------------------------------------------- events
-const DEF = { spy: { spies: 1, min: 7 }, alias: { sec: 60, goal: 30, pen: 0 }, croc: { sec: 90, goal: 10 }, und: { spies: 1, white: 0 }, maf: { maf: 0, doc: 1, det: 1, show: 1 }, tod: { mode: 0 } };
+const DEF = { spy: { spies: 1, min: 7 }, alias: { teams: 2, sec: 60, goal: 30, pen: 0 }, croc: { sec: 90, goal: 10 }, und: { spies: 1, white: 0 }, maf: { maf: 0, doc: 1, det: 1, show: 1 }, tod: { mode: 0 }, bomb: { mode: 0, lives: 3 }, head: { sec: 60 }, whous: {}, never: { lives: 5 } };
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
@@ -454,7 +555,7 @@ app.addEventListener('click', e => {
   if (d.del) { players.splice(+d.del, 1); save(); return render(); }
   if ('mix' in d) { players = shuffle(players); save(); return render(); }
   if (d.opt) { S.opt[d.opt] = +d.v; S.opts = S.opts || {}; S.opts[S.game] = S.opt; return render(); }
-  if ('start' in d) { ({ spy: startSpy, alias: startAlias, croc: startCroc, und: startUnd, maf: startMaf, tod: startTod })[S.game](); return; }
+  if ('start' in d) { ({ spy: startSpy, alias: startAlias, croc: startCroc, und: startUnd, maf: startMaf, tod: startTod, bomb: startBomb, head: startHead, whous: startWhous, never: startNever })[S.game](); return; }
   if ('next' in d) {
     const D = S.deal; D.i++; D.open = false; D.seen = false;
     if (D.i >= names().length) { S.view = D.after; if (D.after === 'spyRun') startTimer(S.opt.min * 60, () => { S.view = 'spyEnd'; render(); }); }
@@ -492,6 +593,21 @@ app.addEventListener('click', e => {
     if (j >= 0) { app.innerHTML = `${top('Мафия', 'setup')}<div class="stage"><div class="banner" style="width:100%"><p style="font-size:20px">${M.morning}</p></div></div><button class="btn" data-mnight>Наступает ночь</button>`; return; }
     S.view = 'mafNight'; return render(); }
   if ('mnight' in d) { S.view = 'mafNight'; return render(); }
+  // alias teams
+  if (d.move) { const A = S.al, from = +d.move, to = (from + 1) % A.teams.length; A.teams[from].who = A.teams[from].who.filter(w => w !== d.who); A.teams[to].who.push(d.who); return render(); }
+  // bomb
+  if ('bombGo' in d) { bombStart(); return; }
+  if (d.boom) { S.bm.lives[d.boom]--; S.bm.state = 'ready'; return render(); }
+  // head
+  if ('headGo' in d) { const H = S.hd; H.log = []; H.word = H.deck.pop() || (H.deck = shuffle(WHOAMI)).pop(); H.wait = 3; S.view = 'headPlay'; render();
+    const cd = setInterval(() => { H.wait--; beep(H.wait ? 700 : 1100, 0.12); if (H.wait <= 0) { clearInterval(cd); startTimer(S.opt.sec, () => { const n = names(); S.hd.score[n[S.hd.i % n.length]] += S.hd.log.filter(x => x.ok).length; S.hd.i++; S.view = 'headTurn'; render(); }); } render(); }, 1000); return; }
+  if (d.hd) { const H = S.hd; H.log.push({ ok: d.hd === '1' }); H.word = H.deck.pop() || (H.deck = shuffle(WHOAMI)).pop(); beep(d.hd === '1' ? 1200 : 500, 0.08); return render(); }
+  // who of us
+  if ('wuCount' in d) { const W = S.wu; W.phase = 'count'; W.n = 3; render(); beep(700, 0.1); const iv = setInterval(() => { W.n--; beep(W.n ? 700 : 1200, W.n ? 0.1 : 0.3); if (W.n <= 0) { clearInterval(iv); render(); setTimeout(() => { W.phase = 'vote'; render(); }, 1300); } else render(); }, 800); return; }
+  if (d.star !== undefined) { const W = S.wu; if (d.star) W.stars[d.star]++; W.q = W.deck.pop() || (W.deck = shuffle(WHOUS)).pop(); W.phase = 'q'; return render(); }
+  // never
+  if (d.nv) { const V = S.nv; V.sel.has(d.nv) ? V.sel.delete(d.nv) : V.sel.add(d.nv); return render(); }
+  if ('nvNext' in d) { const V = S.nv; V.sel.forEach(k => V.fingers[k] = Math.max(0, V.fingers[k] - 1)); V.sel = new Set(); V.q = V.deck.pop(); return render(); }
   // truth or dare
   if (d.tod) { const T = S.td; const arr = d.tod === 't' ? 't' : 'd'; if (!T[arr].length) T[arr] = shuffle(arr === 't' ? TRUTH : DARE); T.card = { kind: arr, text: T[arr].pop() }; return render(); }
   if ('todnext' in d) { S.td.i++; S.td.card = null; return render(); }
