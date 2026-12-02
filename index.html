@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#ff6a3d">
+<meta name="theme-color" content="#ff6a3d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#41121f" media="(prefers-color-scheme: dark)">
 <title>Тусовка — игры для компании</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -14,16 +15,15 @@
    IDEA: bright cards on a warm coral stage — one surface system, one radius scale, one shadow scale
    TYPE: Rubik 900 for display, 700/800 for UI */
 :root{color-scheme:light dark;
-  --bg1:light-dark(#ff6a3d,#3a0f1c);--bg2:light-dark(#e0284f,#1e0710);
+  --bg1:light-dark(#ff6a3d,#41121f);--bg2:light-dark(#e0284f,#1c060e);--glow:light-dark(rgba(255,214,120,.32),rgba(255,120,90,.10));
   --card:#fffaf3;--ink:#1d1420;--on:#fff;--acc:#ffcf3a;--acc2:#ffad1f;--good:#22c06b;--bad:#e03a3a;
   --surf:rgba(255,255,255,.13);--surf2:rgba(255,255,255,.2);--line:rgba(255,255,255,.24);
   --r1:12px;--r2:18px;--r3:24px;
   --sh1:0 2px 0 rgba(60,0,20,.18);--sh2:0 3px 0 rgba(60,0,20,.16),0 10px 24px rgba(60,0,20,.2);--sh3:0 4px 0 rgba(60,0,20,.16),0 18px 40px rgba(60,0,20,.28)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:linear-gradient(var(--bg1) 50%,var(--bg2) 50%);min-height:100%}
-body{margin:0;color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh;background:transparent}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(90% 50% at 15% 0%,rgba(255,214,120,.35),transparent 60%),radial-gradient(80% 50% at 100% 30%,rgba(255,80,160,.25),transparent 65%),linear-gradient(170deg,var(--bg1),var(--bg2))}
+body{margin:0;color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh;min-height:100dvh;
+  background:radial-gradient(110% 360px at 18% 200px,var(--glow),transparent 70%) no-repeat,linear-gradient(180deg,var(--bg1) 0,var(--bg2) 100%)}
 input{-webkit-user-select:text;user-select:text}
 #app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 18px)}
 #app.enter>*{animation:rise .28s ease-out both;animation-delay:calc(var(--i,0) * 22ms)}
@@ -249,6 +249,11 @@ html[lang=uk] .word.sw::before{content:'ВГАДАВ ✓'}
 .btn.share:active{box-shadow:0 1px 0 #bfae96}
 .ib.on{background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--acc)}
 .peekb{white-space:nowrap;font-size:14px;padding:0 8px}.dtools .row .ib{flex:0 0 44px}
+
+.hctl{display:flex;gap:6px;flex:none}
+.thm{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surf);color:var(--on);font-size:19px;cursor:pointer;display:grid;place-items:center;transition:transform .12s}
+.thm:active{transform:scale(.92)}
+@media (max-width:370px){.logo{font-size:34px}.logo span{display:none}}
 </style>
 </head>
 <body>
@@ -755,6 +760,15 @@ return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, C
 })();
 // ================================================================ UI: русский → українська
 const UKD = {
+'для компании на одном телефоне. Выбери игру — и передавайте телефон по кругу.':'для компанії на одному телефоні. Обери гру — і передавайте телефон по колу.',
+'20 игр':'20 ігор',
+'Тема: как в системе':'Тема: як у системі',
+'Тема: светлая':'Тема: світла',
+'Тема: тёмная':'Тема: темна',
+'светлая':'світла',
+'тёмная':'темна',
+'авто':'авто',
+'Тема:':'Тема:',
 'Игры для компании на одном телефоне: Шпион, Элиас, Крокодил, Мафия и ещё 16 игр!':'Ігри для компанії на одному телефоні: Шпигун, Еліас, Крокодил, Мафія та ще 16 ігор!',
 'Тусовка — игры для компании':'Тусовка — ігри для компанії',
 'Поделиться игрой':'Поділитися грою',
@@ -1449,6 +1463,14 @@ function morph(a, b) {
 }
 const morphInto = (el, html) => { const t = document.createElement(el.tagName === 'svg' ? 'div' : 'div'); _ih.set.call(t, tr(html)); morph(el, t); };
 Object.defineProperty(app, 'innerHTML', { set(v) { morphInto(this, v); }, get() { return _ih.get.call(this); } });
+const THEMES = ['auto', 'light', 'dark'];
+let THEME = store.get('tus_theme', 'auto');
+function applyTheme() {
+  const de = document.documentElement; de.style.colorScheme = THEME === 'auto' ? 'light dark' : THEME;
+  const dark = THEME === 'dark' || (THEME === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { if (THEME === 'auto') m.setAttribute('content', m.media.includes('dark') ? '#41121f' : '#ff6a3d'); else m.setAttribute('content', dark ? '#41121f' : '#ff6a3d'); });
+}
+applyTheme();
 let players = store.get('tus_players', ['', '', '']);
 const save = () => store.set('tus_players', players);
 const names = () => players.map((p, i) => p.trim() || 'Игрок ' + (i + 1));
@@ -1541,7 +1563,7 @@ function render() {
 }
 VIEWS.home = () => {
   const n = names();
-  app.innerHTML = `<header class="hero"><div class="herotop"><div class="logo">Тусовка<span>20 игр</span></div><div class="lang" role="group" aria-label="Язык"><button class="${LANG === 'ru' ? 'on' : ''}" data-lang="ru">RU</button><button class="${LANG === 'uk' ? 'on' : ''}" data-lang="uk">UA</button></div></div><p class="muted">Игры для компании на одном телефоне. Выбери игру — и передавайте телефон по кругу.</p></header>
+  app.innerHTML = `<header class="hero"><div class="herotop"><div class="logo">Тусовка</div><div class="hctl"><div class="lang" role="group" aria-label="Язык"><button class="${LANG === 'ru' ? 'on' : ''}" data-lang="ru">RU</button><button class="${LANG === 'uk' ? 'on' : ''}" data-lang="uk">UA</button></div><button class="thm" data-theme aria-label="Тема: ${['авто', 'светлая', 'тёмная'][THEMES.indexOf(THEME)]}">${{ auto: '🌓', light: '☀️', dark: '🌙' }[THEME]}</button></div></div><p class="muted"><b>20 игр</b> для компании на одном телефоне. Выбери игру — и передавайте телефон по кругу.</p></header>
   <div class="games">${Object.entries(GAMES).map(([k, g], i) => `<button class="g" data-game="${k}" style="--d:${i}"><i>${g.tag}</i>${ICONS[k]}<b>${g.n}</b><span>${g.d}</span></button>`).join('')}</div>
   <button class="btn ghost" data-go="players">👥 Игроки: ${n.length} · изменить</button>
   <button class="btn share" data-share><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Поделиться игрой</button>
@@ -2115,6 +2137,7 @@ app.addEventListener('click', e => {
   if (d.game) { S.game = d.game; const def = DEF()[d.game]; S.opt = Object.assign({}, def, S.opts[d.game]); if (S.opt.cats) { S.opt.cats = S.opt.cats.filter(id => BANK[d.game].some(c => c.id === id)); if (!S.opt.cats.length) S.opt.cats = def.cats; } S.view = 'setup'; return render(); }
   if (d.go) { if (['home', 'setup', 'players'].includes(d.go)) { suspend(); stopTick(); } if (d.go === 'home') S.game = null; S.view = d.go; return render(); }
   if ('resume' in d) { resume(); return; }
+  if ('theme' in d) { THEME = THEMES[(THEMES.indexOf(THEME) + 1) % 3]; store.set('tus_theme', THEME); applyTheme(); toast({ auto: 'Тема: как в системе', light: 'Тема: светлая', dark: 'Тема: тёмная' }[THEME]); return render(); }
   if ('share' in d) { const url = 'https://tarassamchenko.github.io/tusovka/', title = tr('Тусовка — игры для компании'), text = tr('Игры для компании на одном телефоне: Шпион, Элиас, Крокодил, Мафия и ещё 16 игр!');
     if (navigator.share) { navigator.share({ title, text, url }).catch(() => {}); }
     else { const done = () => toast('Ссылка скопирована'); (navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => toast(url)) : toast(url)); }
