@@ -259,6 +259,23 @@ html[lang=uk] .word.sw::before{content:'ВГАДАВ ✓'}
 .tgl.lng .ti.s{left:10px}.tgl.lng .ti.m{right:9px}
 .tgl.lng .knob b{position:absolute;font:900 12px Rubik,system-ui,sans-serif;transition:opacity .25s,transform .4s}
 .tgl.lng .knob .km{opacity:0;transform:scale(.6)}.tgl.lng.dk .knob .km{opacity:1;transform:none}.tgl.lng.dk .knob .ks{opacity:0;transform:scale(.6)}
+
+/* functional colour */
+.keepc .em{filter:none}
+.dcols{gap:6px}.dcol{width:30px;height:30px}
+.spec .bar{background:linear-gradient(90deg,#d6e6ff 50%,#ffdcd6 50%)}
+.spec .ends span:first-child{color:#3a8bff}.spec .ends span:last-child{color:#e5452f}
+.zone.z2{background:#ffe9a8;color:#5a4300}.zone.z3{background:#ffcf3a;color:#3a2a00}.zone.z4{background:#22c06b;color:#fff}
+.word.sw.up{background:#22c06b;color:#fff;border-color:#128a48}
+.word.sw.down{background:#ffe1df;color:#a01d14;border-color:#e03a3a;border-style:solid}
+.li.res.good em{background:#22c06b;border-color:#22c06b;color:#fff}
+.li.res.bad em{background:#e03a3a;border-color:#e03a3a;color:#fff}
+.timer.hurry svg circle:last-child{stroke:#e03a3a!important}.timer.hurry .v{color:#e03a3a}
+.forb span{color:#e03a3a;border-color:#e03a3a}
+.word.gold{background:#ffcf3a;color:#1d1420;border-color:#c99400}
+.btn.ok{background:#22c06b;color:#fff;border-color:var(--line)}
+.btn.tabu{background:#e03a3a;color:#fff;border-style:solid}
+.word.sw.up .forb span,.word.sw.down .forb span{color:inherit;border-color:currentColor}
 </style>
 </head>
 <body>
@@ -1887,7 +1904,7 @@ function bombStep() {
 }
 VIEWS.bomb = () => {
   const B = S.bm, alive = Object.entries(B.lives).filter(([, v]) => v > 0);
-  const lives = `<div class="panel">${Object.entries(B.lives).map(([k, v]) => `<div class="mini"><span style="${v ? '' : 'opacity:.4;text-decoration:line-through'}">${esc(k)}</span><span>${'❤️'.repeat(v) || '💀'}</span></div>`).join('')}</div>`;
+  const lives = `<div class="panel">${Object.entries(B.lives).map(([k, v]) => `<div class="mini"><span style="${v ? '' : 'opacity:.4;text-decoration:line-through'}">${esc(k)}</span><span class="keepc">${'❤️'.repeat(v) || '💀'}</span></div>`).join('')}</div>`;
   if (alive.length <= 1) { app.innerHTML = `${top('Бомба', 'setup')}<div class="banner win"><div class="k">Выжил последним</div><div class="w">${alive.length ? esc(alive[0][0]) : 'Никто'}</div></div>${lives}<div class="dock"><button class="btn" data-start>Ещё раз</button><button class="btn ghost" data-go="home">К играм</button></div>`; confetti(); return; }
   if (B.state === 'ready') { app.innerHTML = `${top('Бомба', 'setup')}<div class="stage">${ICONS.bomb.replace('<svg', '<svg width="140" height="140" class="wobble"')}<h2 style="text-align:center">Кто начинает — берёт телефон</h2><p class="muted" style="text-align:center">Назови слово и передай соседу. Не задерживай бомбу!</p></div>${lives}<button class="btn" data-bomb-go>💣 Запустить бомбу</button>`; return; }
   if (B.state === 'tick') { app.innerHTML = `<div class="top"><button class="ib" data-go="setup" aria-label="Назад">←</button><div class="t">Бомба</div><button class="ib" data-bpause aria-label="Пауза">⏸</button></div>${B.paused ? `<div class="pauseov"><div class="pz">💣</div><h2>Бомба на паузе</h2><p class="muted">Таймер остановлен</p><button class="btn" data-bpause>Продолжить</button><button class="btn ghost" data-go="setup">Выйти из игры</button></div>` : ''}<div class="stage"><div class="word tk" id="bombc"><div class="small" style="opacity:.6">${B.task.k}</div><div class="w">${esc(B.task.w)}</div></div><p class="hint">Слово — и передай дальше! Повторять нельзя.</p></div>`; return; }
@@ -1916,7 +1933,7 @@ VIEWS.whous = () => {
   const W = S.wu;
   if (W.phase === 'count') { app.innerHTML = `<div class="stage">${W.n ? `<div class="count">${W.n}</div>` : '<div class="count" style="font-size:64px">👉</div><h1 style="text-align:center">ПОКАЗЫВАЙТЕ!</h1>'}</div>`; return; }
   app.innerHTML = `${top('Кто из нас?', 'setup')}<div class="word">${cbadge(W.cur.c)}<div class="w q">${esc(W.cur.w)}</div></div>
-  ${W.phase === 'q' ? `<button class="btn" data-wu-count>3… 2… 1… показываем!</button>` : `<div class="lbl">На кого больше всего показали? Дай звезду ⭐</div><div class="chips">${names().map(x => `<button class="chip" data-star="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="btn ghost" data-star="">Ничья — следующий вопрос</button>`}${board(W.stars, v => '⭐'.repeat(v) || '·')}`;
+  ${W.phase === 'q' ? `<button class="btn" data-wu-count>3… 2… 1… показываем!</button>` : `<div class="lbl">На кого больше всего показали? Дай звезду ⭐</div><div class="chips">${names().map(x => `<button class="chip" data-star="${esc(x)}">${esc(x)}</button>`).join('')}</div><button class="btn ghost" data-star="">Ничья — следующий вопрос</button>`}${board(W.stars, v => v ? `<span class="keepc">${'⭐'.repeat(v)}</span>` : '·')}`;
 };
 // ---- never have I ever
 function startNever() { S.nv = { fingers: Object.fromEntries(names().map(x => [x, S.opt.lives])), sel: new Set(), left: deck() }; S.nv.cur = S.nv.left.pop(); S.view = 'never'; render(); }
@@ -2019,7 +2036,7 @@ function guessTurn(G, title, verb, seeTxt, goBtn) {
 }
 const guessChips = (who, attr) => `<div class="lbl">Кто угадал?</div><div class="chips">${names().filter(x => x !== who).map(x => `<button class="chip" ${attr}="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 // ---- draw
-const DCOL = ['#0a0a0a', '#e5452f', '#3a8bff', '#22c06b', '#ffad1f', '#a65bff'];
+const DCOL = ['#0a0a0a', '#e5452f', '#3a8bff', '#22c06b', '#ffad1f', '#a65bff', '#8b5a2b', '#ff6fb5', '#27c4d9', '#9a9a9a'];
 function startDraw() { S.dr = { score: Object.fromEntries(names().map(x => [x, 0])), i: 0, col: DCOL[0] }; S.view = 'drawTurn'; render(); }
 VIEWS.drawTurn = () => { guessTurn(S.dr, 'Рисовалка', 'Рисует', 'Остальные — отвернитесь, пока художник смотрит слово.', 'data-draw-see'); };
 VIEWS.drawSee = () => { app.innerHTML = `${top('Рисовалка', 'setup')}<div class="word">${cbadge(S.dr.cur.c)}<div class="small muted">Нарисуй</div><div class="w" style="${fit(S.dr.cur.w, 50, 320)}">${esc(S.dr.cur.w)}</div></div><div class="row"><button class="btn no" data-draw-new>Другое слово</button><button class="btn" data-draw-go>Запомнил — старт!</button></div>`; };
