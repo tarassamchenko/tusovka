@@ -28,7 +28,8 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);min-height:100%}
 body{margin:0;color:var(--on);background:var(--bg);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh;min-height:100dvh}
-#app>:not(.pauseov),.pauseov,.toast{filter:grayscale(1)}
+svg,.em,.ce,.toast{filter:grayscale(1)}
+.cgrid svg,.timer svg{filter:none}
 input{-webkit-user-select:text;user-select:text}
 #app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 18px)}
 #app.enter>*{animation:rise .26s ease-out both;animation-delay:calc(var(--i,0) * 22ms)}
@@ -218,8 +219,8 @@ html[lang=uk] .word.sw::before{content:'ВГАДАВ ✓'}
 .ct{min-height:56px;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:800 clamp(9px,2.75vw,13px)/1.1 Rubik,system-ui,sans-serif;padding:4px 2px;overflow-wrap:anywhere;hyphens:auto;cursor:pointer;transition:transform .15s,background .25s,color .25s;display:flex;align-items:center;justify-content:center;text-align:center}
 .ct:active{transform:scale(.94)}
 .ct.sel{transform:scale(1.06);box-shadow:var(--sh1);border-width:3px}
-.ct.k-r{background:#0a0a0a;color:#fff;border-color:#0a0a0a}.ct.k-b{background:#fff;color:#0a0a0a;border-color:#0a0a0a;outline:2px solid #fff}.ct.k-n{background:var(--soft);color:var(--ink);border-style:dashed}.ct.k-x{background:var(--mut);color:#fff}
-html .ct.k-r{box-shadow:inset 0 0 0 2px #fff}
+.ct.k-r{background:#ff5a45;color:#fff;border-color:#c22f1d}.ct.k-b{background:#3a8bff;color:#fff;border-color:#1f5fbf}.ct.k-n{background:var(--soft);color:var(--ink);border-style:dashed}.ct.k-x{background:var(--mut);color:#fff}
+
 .ct.ghost{opacity:.45}.ct:disabled{cursor:default}
 .cgrid.key .ct.done{opacity:.35;text-decoration:line-through}
 /* wavelength */
@@ -251,7 +252,7 @@ html .ct.k-r{box-shadow:inset 0 0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ct{background:var(--surf);border-color:var(--soft)}
 .ct.k-r,.ct.k-b{border-width:3px}
-.ct.k-r::before{content:'● ';white-space:pre}.ct.k-b::before{content:'○ ';white-space:pre}
+
 .cgrid.key .ct{border-color:var(--line)}
 
 .tgl.lng .ti{width:auto;height:auto;margin-top:-8px;font:900 12px/16px Rubik,system-ui,sans-serif;opacity:.5}
@@ -463,7 +464,7 @@ const SYL = L('ка|по|ст|ра|ми|ло|то|ма|ри|ко|на|сто|п�
 const BOMB_TOPICS = L('Город|Животное|Еда|Профессия|Страна|Имя|То, что есть в холодильнике|Марка машины|Фильм или мультфильм|Вид спорта|Предмет в школе|Цвет|Овощ или фрукт|Предмет одежды|Музыкальный инструмент|Река или море|Персонаж мультфильма|То, что бывает круглым|Бренд|Блюдо русской кухни|Певец или группа|Игра на телефоне|То, что берут на пляж|Слово на английском|Супергерой');
 const BANK = { spy: SPY_CATS, alias: ALIAS_CATS, croc: CROC_CATS, und: UND_CATS, tod: TOD_CATS, head: HEAD_CATS, whous: WHOUS_CATS, never: NEVER_CATS };
 const TEAM_NAMES = L('Весёлые ёжики|Быстрые ламы|Дикие бобры|Ленивые панды|Танцующие кактусы|Злые утки|Сонные коалы|Хитрые лисы|Летучие пельмени|Космические котики|Бешеные огурцы|Бравые хомяки|Неудержимые тапки|Гордые пингвины|Шальные креветки|Отважные булочки|Пушистые терминаторы|Мятные носороги|Сладкие тигры|Тайные еноты|Громкие улитки|Сочные арбузы|Летающие тапки|Капитаны Очевидность');
-const TEAM_COLORS = ['var(--on)', '#8c8c8c', 'var(--soft)', '#555555', '#b8b8b8', '#2e2e2e'];
+const TEAM_COLORS = ['#ff5a45', '#3a8bff', '#2fd17a', '#ffb31a', '#a65bff', '#ff4fa3'];
 const MAF_ROLES = { maf: ['Мафия', 'Ночью вместе с другими мафиози выбирай жертву. Днём притворяйся мирным.'], doc: ['Доктор', 'Каждую ночь можешь спасти одного игрока (не одного и того же две ночи подряд).'], det: ['Комиссар', 'Каждую ночь проверяй одного игрока — мафия он или нет.'], civ: ['Мирный житель', 'Днём вычисляй мафию и голосуй. Ночью просто нажимай любое имя.'] };
 // ---------------- extra words (v3)
 const more = (arr, s) => arr.push(...L(s));
@@ -545,7 +546,7 @@ const W_MEMES = L('Ждун|Сумний Пепе|Doge|Кіт у шоці|Це �
 const SYL = L('ка|по|ст|ра|ми|ло|то|ма|ри|ко|на|сто|пра|ле|ве|за|де|бо|гу|ти|ор|ан|ск|ол|ар|ін|ус|ок|ен|ат');
 const BOMB_TOPICS = L('Місто|Тварина|Їжа|Професія|Країна|Ім’я|Те, що є в холодильнику|Марка авто|Фільм або мультфільм|Вид спорту|Шкільний предмет|Колір|Овоч або фрукт|Одяг|Музичний інструмент|Річка або море|Персонаж мультфільму|Те, що буває круглим|Бренд|Українська страва|Співак або гурт|Гра на телефоні|Те, що беруть на пляж|Слово англійською|Супергерой');
 const TEAM_NAMES = L('Веселі їжачки|Швидкі лами|Дикі бобри|Ліниві панди|Танцюючі кактуси|Злі качки|Сонні коали|Хитрі лисиці|Літаючі пельмені|Космічні котики|Скажені огірки|Браві хом’яки|Нестримні капці|Горді пінгвіни|Шалені креветки|Відважні булочки|Пухнасті термінатори|М’ятні носороги|Солодкі тигри|Таємні єноти|Гучні равлики|Соковиті кавуни|Літаючі капці|Капітани Очевидність');
-const TEAM_COLORS = ['var(--on)', '#8c8c8c', 'var(--soft)', '#555555', '#b8b8b8', '#2e2e2e'];
+const TEAM_COLORS = ['#ff5a45', '#3a8bff', '#2fd17a', '#ffb31a', '#a65bff', '#ff4fa3'];
 const MAF_ROLES = { maf: ['Мафія', 'Вночі разом з іншими мафіозі обирай жертву. Вдень прикидайся мирним.'], doc: ['Лікар', 'Щоночі можеш врятувати одного гравця (не того самого дві ночі поспіль).'], det: ['Комісар', 'Щоночі перевіряй одного гравця — мафія він чи ні.'], civ: ['Мирний житель', 'Вдень вираховуй мафію і голосуй. Вночі просто тисни будь-яке ім’я.'] };
 // ================================================================ УКРАЇНСЬКА: шпигун, еліас, крокодил, чуже слово
 const SPY_PLACES = {
@@ -1463,7 +1464,16 @@ function morph(a, b) {
   });
   for (let i = ac.length - 1; i >= bc.length; i--) a.removeChild(ac[i]);
 }
-const morphInto = (el, html) => { const t = document.createElement(el.tagName === 'svg' ? 'div' : 'div'); _ih.set.call(t, tr(html)); morph(el, t); };
+const EMO1 = /\p{Extended_Pictographic}/u;
+const EMO = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic})*️?/gu;
+function wrapEmoji(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest('svg,.em') || !EMO1.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }), list = [];
+  while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => { EMO.lastIndex = 0; const f = document.createDocumentFragment(); let last = 0, m; const v = n.nodeValue;
+    while ((m = EMO.exec(v))) { if (m.index > last) f.appendChild(document.createTextNode(v.slice(last, m.index))); const sp = document.createElement('span'); sp.className = 'em'; sp.textContent = m[0]; f.appendChild(sp); last = m.index + m[0].length; }
+    if (last < v.length) f.appendChild(document.createTextNode(v.slice(last))); n.parentNode.replaceChild(f, n); });
+}
+const morphInto = (el, html) => { const t = document.createElement('div'); _ih.set.call(t, tr(html)); wrapEmoji(t); morph(el, t); };
 Object.defineProperty(app, 'innerHTML', { set(v) { morphInto(this, v); }, get() { return _ih.get.call(this); } });
 const THEMES = ['auto', 'light', 'dark'];
 const LOGO = `<svg viewBox="0 0 252 66" role="img" aria-label="Тусовка"><g transform="translate(1 1)"><polygon points="32.0,2.0 37.0,7.0 43.5,4.3 46.2,10.8 53.2,10.8 53.2,17.8 59.7,20.5 57.0,27.0 62.0,32.0 57.0,37.0 59.7,43.5 53.2,46.2 53.2,53.2 46.2,53.2 43.5,59.7 37.0,57.0 32.0,62.0 27.0,57.0 20.5,59.7 17.8,53.2 10.8,53.2 10.8,46.2 4.3,43.5 7.0,37.0 2.0,32.0 7.0,27.0 4.3,20.5 10.8,17.8 10.8,10.8 17.8,10.8 20.5,4.3 27.0,7.0" style="fill:var(--card);stroke:var(--on)" stroke-width="2" stroke-linejoin="round"/><g style="stroke:var(--on)" stroke-width="1.8" stroke-linejoin="round"><rect x="23" y="20" width="18" height="26" rx="3.5" style="fill:var(--on)" transform="rotate(-24 32 52)"/><rect x="23" y="20" width="18" height="26" rx="3.5" style="fill:var(--mut)" transform="rotate(24 32 52)"/><rect x="23" y="18" width="18" height="26" rx="3.5" style="fill:var(--card)"/></g><path style="fill:var(--on)" d="M32 25.5l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z"/><rect x="5" y="9" width="5" height="3" rx="1" style="fill:var(--on)" transform="rotate(30 7 10)"/><rect x="54" y="50" width="5" height="3" rx="1" style="fill:var(--on)" transform="rotate(-20 56 51)"/><circle cx="57" cy="13" r="2.4" style="fill:var(--on)"/><circle cx="7" cy="52" r="2" style="fill:var(--on)"/></g><g transform="rotate(-3 150 36)"><text x="72" y="47" font-family="Rubik,system-ui,sans-serif" font-weight="900" font-size="40" letter-spacing="-1.2" fill="currentColor" opacity=".18" transform="translate(2.5 3)">Тусовка</text><text x="72" y="47" font-family="Rubik,system-ui,sans-serif" font-weight="900" font-size="40" letter-spacing="-1.2" fill="currentColor">Тусовка</text><path d="M76 55q40 -6 92 -2t70 -3" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></svg>`;
@@ -1524,7 +1534,7 @@ const RULES = {
   mission: ['Каждый тайно получает секретное задание — например, «заставь кого-нибудь сказать слово „банан“».', 'Дальше просто общайтесь, ужинайте или играйте во что-то ещё. Выполняйте задания незаметно, пока идёт таймер.', 'Подозреваешь кого-то? Скажи вслух: «Я тебя раскусил — твоё задание…». Угадал суть — его задание провалено, а тебе +1.', 'В конце отметьте каждого: выполнил незаметно (+2), раскусили или не успел (0).', 'Побеждает тот, у кого больше всех очков.'],
   sync: ['Телефон показывает вопрос, например «Назовите фрукт».', 'Каждый молча придумывает ответ. На счёт «три» все одновременно говорят его вслух.', 'Цель — совпасть с большинством! Отметьте игроков, чей ответ совпал с самым популярным, — им по очку.', 'Играйте до нужного счёта. Спорить, считается ли «яблочко» за «яблоко», — обязательно :)'],
   hat: ['<b>Что нужно:</b> 4+ человек, 2 и больше команды. В каждый ход в команде один объясняет, остальные угадывают. Объясняющий меняется по кругу.', 'В «шляпе» лежат слова (30, 40 или 60 — в настройках). Все 3 раунда используются <b>одни и те же слова</b>, поэтому с каждым раундом их легче вспомнить.', '<b>Раунд 1 — словами.</b> Объясняй как в Элиасе: синонимы, описания, ассоциации. Нельзя называть само слово, однокоренные и переводить на другой язык.', '<b>Раунд 2 — одним словом.</b> Можно сказать ровно ОДНО слово-подсказку. Вспоминайте, как это слово объясняли в первом раунде!', '<b>Раунд 3 — жестами.</b> Ни звука: только мимика и жесты, как в Крокодиле.', 'Ход идёт, пока тикает таймер. Угадали — свайп вверх (слово уходит из шляпы), не выходит — свайп вниз (слово вернётся в шляпу). Когда шляпа пустеет, раунд заканчивается, и следующий раунд начинает следующая команда с полной шляпой.', 'После хода можно исправить ошибки: нажми на слово, чтобы поменять ✓ и ✗.', 'Каждое угаданное слово — 1 очко. После 3 раундов побеждает команда с наибольшим счётом.'],
-  codes: ['<b>Что нужно:</b> 4+ человек. Разделитесь на две команды — Чёрные и Белые. В каждой выберите капитана, остальные — агенты.', 'На поле 25 слов. Каждое тайно принадлежит чёрным, белым, никому (нейтральное) или убийце ☠️. Команда, которая ходит первой, ищет 9 слов, вторая — 8.', 'Карту знают только капитаны: кнопка «🔑 Ключ для капитанов» показывает цвета. Агенты в это время не смотрят на экран!', '<b>Ход капитана:</b> он говорит ОДНО слово-подсказку и ЧИСЛО — сколько слов на поле к ней подходит. Например, «Море, 2». Нельзя называть слова с поля или однокоренные и показывать жестами.', '<b>Ход агентов:</b> совещаются, нажимают на слово и «Открыть». Своё — можно угадывать дальше (до числа из подсказки +1). Нейтральное или чужое — ход сразу переходит к соперникам. Остановиться можно в любой момент кнопкой «Закончить ход».', 'Открыли чужое слово — оно засчитывается соперникам.', 'Побеждает команда, которая первой откроет все свои слова. Кто открыл убийцу ☠️ — сразу проиграл.'],
+  codes: ['<b>Что нужно:</b> 4+ человек. Разделитесь на две команды — Красные и Синие. В каждой выберите капитана, остальные — агенты.', 'На поле 25 слов. Каждое тайно принадлежит красным, синим, никому (нейтральное) или убийце ☠️. Команда, которая ходит первой, ищет 9 слов, вторая — 8.', 'Карту знают только капитаны: кнопка «🔑 Ключ для капитанов» показывает цвета. Агенты в это время не смотрят на экран!', '<b>Ход капитана:</b> он говорит ОДНО слово-подсказку и ЧИСЛО — сколько слов на поле к ней подходит. Например, «Море, 2». Нельзя называть слова с поля или однокоренные и показывать жестами.', '<b>Ход агентов:</b> совещаются, нажимают на слово и «Открыть». Своё — можно угадывать дальше (до числа из подсказки +1). Нейтральное или чужое — ход сразу переходит к соперникам. Остановиться можно в любой момент кнопкой «Закончить ход».', 'Открыли чужое слово — оно засчитывается соперникам.', 'Побеждает команда, которая первой откроет все свои слова. Кто открыл убийцу ☠️ — сразу проиграл.'],
   wave: ['<b>Что нужно:</b> 4+ человек, 2 и больше команды. В каждый ход у команды есть ведущий, он меняется по кругу.', 'На экране шкала между двумя крайностями, например «Холодное ◀ ▶ Горячее». Где-то на ней спрятана цель. Её видит только ведущий — кнопка «Ведущий: посмотреть цель».', 'Ведущий придумывает ОДНУ подсказку — слово или фразу, которая указывает на это место. Цель почти у «Горячего» — можно сказать «лава», посередине — «остывший чай». Говорить, где цель, или показывать руками нельзя.', 'Ведущий жмёт «Спрятать и отдать команде». Команда обсуждает подсказку и ставит стрелку туда, где, по её мнению, цель. Ведущий молчит!', '<b>Вскрытие:</b> зелёная зона в центре — 4 очка, жёлтая рядом — 3, светлая по краям — 2, мимо — 0.', 'Команды ходят по очереди. Побеждает команда, первой набравшая нужное число очков (проверка в конце круга).'],
   imp: ['Каждый по очереди тайно читает свой вопрос. У всех он одинаковый, а у самозванца — другой, но с похожим ответом.', 'На счёт «три» все одновременно говорят свой ответ вслух.', 'Потом приложение покажет настоящий вопрос. Чей ответ не подходит? Обсуждайте и голосуйте.', 'Самозванец побеждает, если его не вычислили.'],
   five: ['Игрок жмёт «Старт» — и видит задание: «Назови 3 …».', 'На ответ — всего 5 секунд! Говорить вслух, быстро.', 'Остальные решают, успел ли он. Успел — очко.', 'Играйте до нужного счёта. Паниковать можно :)'],
@@ -1595,7 +1605,7 @@ VIEWS.setup = () => {
   if (S.game === 'alias') body = `${teamsEditor(O)}
     <div class="lbl">Время хода</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[20, '20'], [30, '30'], [50, '50']], O.goal)}<div class="lbl">Пропуск слова</div>${chips('pen', [[0, 'Бесплатно'], [1, '−1 очко']], O.pen)}<div class="lbl">Челленджи на ход 🎲</div>${chips('chal', [[0, 'Выкл'], [1, 'Иногда'], [2, 'Каждый ход']], O.chal)}<div class="lbl">Золотые слова ⭐ (+3 очка)</div>${chips('gold', [[0, 'Выкл'], [1, 'Вкл']], O.gold)}${catPicker()}`;
   if (S.game === 'hat') body = `${teamsEditor(O)}<div class="lbl">Время хода</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Слов в шляпе</div>${chips('words', [[30, '30'], [40, '40'], [60, '60']], O.words)}${catPicker()}`;
-  if (S.game === 'codes') body = `<p class="note">Разделитесь на 2 команды (Чёрные и Белые) по 2+ человека и выберите капитанов.</p>${catPicker()}`;
+  if (S.game === 'codes') body = `<p class="note">Разделитесь на 2 команды (Красные и Синие) по 2+ человека и выберите капитанов.</p>${catPicker()}`;
   if (S.game === 'wave') body = `${teamsEditor(O)}<div class="lbl">Играем до</div>${chips('goal', [[10, '10'], [15, '15'], [20, '20']], O.goal)}`;
   if (S.game === 'draw') body = `<div class="lbl">Время на рисунок</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[5, '5'], [10, '10'], [15, '15']], O.goal)}${catPicker()}`;
   if (S.game === 'taboo') body = `${teamsEditor(O)}<div class="lbl">Время хода</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[20, '20'], [30, '30'], [50, '50']], O.goal)}`;
@@ -1954,12 +1964,12 @@ function startCodes() {
   const first = Math.random() < 0.5 ? 0 : 1, key = shuffle([...Array(first === 0 ? 9 : 8).fill('r'), ...Array(first === 1 ? 9 : 8).fill('b'), ...Array(7).fill('n'), 'x']);
   S.cd = { w: words, key, open: Array(25).fill(false), turn: first, sel: null, peek: false, over: null }; S.view = 'codes'; render();
 }
-const CT = [['r', 'Чёрные', '#0a0a0a'], ['b', 'Белые', '#bdbdbd']];
+const CT = [['r', 'Красные', '#ff5a45'], ['b', 'Синие', '#3a8bff']];
 VIEWS.codes = () => {
   const C = S.cd, left = k => C.key.filter((x, i) => x === k && !C.open[i]).length, cur = CT[C.turn];
   if (C.peek) { app.innerHTML = `${top('Ключ капитанов', 'setup')}<p class="note">🤫 Только капитаны! Остальные — не смотрите.</p><div class="cgrid key">${C.w.map((w, i) => `<div class="ct k-${C.key[i]} ${C.open[i] ? 'done' : ''}">${C.key[i] === 'x' ? '☠️ ' : ''}${esc(w)}</div>`).join('')}</div><button class="btn" data-cpeek>Скрыть ключ</button>`; return; }
   const over = C.over != null;
-  app.innerHTML = `${top('Тайные агенты', 'setup')}<div class="score"><div class="sc ${C.turn === 0 && !over ? 'cur' : ''}" style="--c:#0a0a0a"><span>Чёрные · осталось</span><b>${left('r')}</b></div><div class="sc ${C.turn === 1 && !over ? 'cur' : ''}" style="--c:#bdbdbd"><span>Белые · осталось</span><b>${left('b')}</b></div></div>
+  app.innerHTML = `${top('Тайные агенты', 'setup')}<div class="score"><div class="sc ${C.turn === 0 && !over ? 'cur' : ''}" style="--c:#ff5a45"><span>Красные · осталось</span><b>${left('r')}</b></div><div class="sc ${C.turn === 1 && !over ? 'cur' : ''}" style="--c:#3a8bff"><span>Синие · осталось</span><b>${left('b')}</b></div></div>
   ${over ? `<div class="banner win" style="--c:${CT[C.over][2]}"><div class="k">🏆 Победа</div><div class="w">${CT[C.over][1]}</div>${C.boom ? '<p>Другая команда открыла убийцу ☠️</p>' : ''}</div>` : `<div class="turnbar" style="--c:${cur[2]}">Ходят <b>${cur[1]}</b></div>`}
   <div class="cgrid">${C.w.map((w, i) => `<button class="ct ${C.open[i] || over ? 'op k-' + C.key[i] : ''} ${C.open[i] ? '' : over ? 'ghost' : ''} ${C.sel === i ? 'sel' : ''}" data-ct="${i}" ${C.open[i] || over ? 'disabled' : ''}>${(C.open[i] || over) && C.key[i] === 'x' ? '☠️ ' : ''}${esc(w)}</button>`).join('')}</div>
   ${over ? `<div class="dock"><button class="btn" data-start>Новая игра</button><button class="btn ghost" data-go="home">К играм</button></div>` : C.sel != null ? `<div class="row"><button class="btn no" data-csel="-1">Отмена</button><button class="btn" data-copen>Открыть «${esc(C.w[C.sel])}»</button></div>` : `<div class="row"><button class="btn ghost" data-cpeek>🔑 Ключ для капитанов</button><button class="btn ghost" data-cpass>Закончить ход</button></div>`}`;
@@ -2009,7 +2019,7 @@ function guessTurn(G, title, verb, seeTxt, goBtn) {
 }
 const guessChips = (who, attr) => `<div class="lbl">Кто угадал?</div><div class="chips">${names().filter(x => x !== who).map(x => `<button class="chip" ${attr}="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 // ---- draw
-const DCOL = ['#0a0a0a', '#4d4d4d', '#8c8c8c', '#c4c4c4'];
+const DCOL = ['#0a0a0a', '#e5452f', '#3a8bff', '#22c06b', '#ffad1f', '#a65bff'];
 function startDraw() { S.dr = { score: Object.fromEntries(names().map(x => [x, 0])), i: 0, col: DCOL[0] }; S.view = 'drawTurn'; render(); }
 VIEWS.drawTurn = () => { guessTurn(S.dr, 'Рисовалка', 'Рисует', 'Остальные — отвернитесь, пока художник смотрит слово.', 'data-draw-see'); };
 VIEWS.drawSee = () => { app.innerHTML = `${top('Рисовалка', 'setup')}<div class="word">${cbadge(S.dr.cur.c)}<div class="small muted">Нарисуй</div><div class="w" style="${fit(S.dr.cur.w, 50, 320)}">${esc(S.dr.cur.w)}</div></div><div class="row"><button class="btn no" data-draw-new>Другое слово</button><button class="btn" data-draw-go>Запомнил — старт!</button></div>`; };
