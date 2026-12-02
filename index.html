@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#e8462f">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#ff6a3d">
 <title>Тусовка — игры для компании</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -19,9 +20,10 @@
   --r1:12px;--r2:18px;--r3:24px;
   --sh1:0 2px 0 rgba(60,0,20,.18);--sh2:0 3px 0 rgba(60,0,20,.16),0 10px 24px rgba(60,0,20,.2);--sh3:0 4px 0 rgba(60,0,20,.16),0 18px 40px rgba(60,0,20,.28)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg2)}
-body{margin:0;color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh;
-  background:radial-gradient(90% 50% at 15% 0%,rgba(255,214,120,.35),transparent 60%),radial-gradient(80% 50% at 100% 30%,rgba(255,80,160,.25),transparent 65%),linear-gradient(170deg,var(--bg1),var(--bg2));background-attachment:fixed}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:linear-gradient(var(--bg1) 50%,var(--bg2) 50%);min-height:100%}
+body{margin:0;color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh;background:transparent}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(90% 50% at 15% 0%,rgba(255,214,120,.35),transparent 60%),radial-gradient(80% 50% at 100% 30%,rgba(255,80,160,.25),transparent 65%),linear-gradient(170deg,var(--bg1),var(--bg2))}
 input{-webkit-user-select:text;user-select:text}
 #app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 18px)}
 #app.enter>*{animation:rise .28s ease-out both;animation-delay:calc(var(--i,0) * 22ms)}
@@ -242,6 +244,11 @@ html[lang=uk] .word.sw::before{content:'ВГАДАВ ✓'}
 .btn.tabu{background:linear-gradient(180deg,#ff6b6b,var(--bad));color:#fff;box-shadow:0 4px 0 #8e1d1d,0 10px 22px rgba(60,0,20,.2)}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surf);border-radius:var(--r2);padding:10px 12px}
 .mrow small{display:block;font-size:13px;opacity:.8;margin-top:2px}.mbtns{display:flex;flex-direction:column;gap:6px;flex:none}.mbtns .chip{min-height:36px;font-size:13px;padding:0 10px}
+
+.btn.share{background:#fff;color:var(--ink);box-shadow:0 4px 0 #bfae96,0 10px 22px rgba(60,0,20,.2)}
+.btn.share:active{box-shadow:0 1px 0 #bfae96}
+.ib.on{background:#fff;color:var(--ink);box-shadow:0 0 0 3px var(--acc)}
+.peekb{white-space:nowrap;font-size:14px;padding:0 8px}.dtools .row .ib{flex:0 0 44px}
 </style>
 </head>
 <body>
@@ -748,6 +755,11 @@ return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, C
 })();
 // ================================================================ UI: русский → українська
 const UKD = {
+'Игры для компании на одном телефоне: Шпион, Элиас, Крокодил, Мафия и ещё 16 игр!':'Ігри для компанії на одному телефоні: Шпигун, Еліас, Крокодил, Мафія та ще 16 ігор!',
+'Тусовка — игры для компании':'Тусовка — ігри для компанії',
+'Поделиться игрой':'Поділитися грою',
+'Ссылка скопирована':'Посилання скопійовано',
+'Ластик':'Гумка',
 'Угадали — свайп вверх (+1). Не получается — свайп вниз (0). Сказал запретное — соперники кричат «Табу!», жми «⛔ Табу» (−1).':'Вгадали — свайп угору (+1). Не виходить — свайп униз (0). Сказав заборонене — суперники кричать «Табу!», тисни «⛔ Табу» (−1).',
 'Подозреваешь кого-то? Скажи вслух: «Я тебя раскусил — твоё задание…». Угадал суть — его задание провалено, а тебе +1.':'Підозрюєш когось? Скажи вголос: «Я тебе розкусив — твоє завдання…». Вгадав суть — його завдання провалене, а тобі +1.',
 'Дальше просто общайтесь, ужинайте или играйте во что-то ещё. Выполняйте задания незаметно, пока идёт таймер.':'Далі просто спілкуйтеся, вечеряйте чи грайте в щось інше. Виконуйте завдання непомітно, поки йде таймер.',
@@ -1532,6 +1544,7 @@ VIEWS.home = () => {
   app.innerHTML = `<header class="hero"><div class="herotop"><div class="logo">Тусовка<span>20 игр</span></div><div class="lang" role="group" aria-label="Язык"><button class="${LANG === 'ru' ? 'on' : ''}" data-lang="ru">RU</button><button class="${LANG === 'uk' ? 'on' : ''}" data-lang="uk">UA</button></div></div><p class="muted">Игры для компании на одном телефоне. Выбери игру — и передавайте телефон по кругу.</p></header>
   <div class="games">${Object.entries(GAMES).map(([k, g], i) => `<button class="g" data-game="${k}" style="--d:${i}"><i>${g.tag}</i>${ICONS[k]}<b>${g.n}</b><span>${g.d}</span></button>`).join('')}</div>
   <button class="btn ghost" data-go="players">👥 Игроки: ${n.length} · изменить</button>
+  <button class="btn share" data-share><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> Поделиться игрой</button>
   <p class="foot">Совет: открой в Safari → «Поделиться» → «На экран Домой», чтобы игра открывалась как приложение.</p>`;
 };
 VIEWS.players = () => {
@@ -1976,14 +1989,14 @@ VIEWS.drawTurn = () => { guessTurn(S.dr, 'Рисовалка', 'Рисует', '
 VIEWS.drawSee = () => { app.innerHTML = `${top('Рисовалка', 'setup')}<div class="word">${cbadge(S.dr.cur.c)}<div class="small muted">Нарисуй</div><div class="w" style="${fit(S.dr.cur.w, 50, 320)}">${esc(S.dr.cur.w)}</div></div><div class="row"><button class="btn no" data-draw-new>Другое слово</button><button class="btn" data-draw-go>Запомнил — старт!</button></div>`; };
 VIEWS.drawPlay = () => {
   const D = S.dr, T = S.timer, n = names(), who = n[D.i % n.length], W = Math.min(innerWidth, 520) - 32, H = Math.round(Math.min(W * 1.05, innerHeight * 0.48)), dpr = Math.min(devicePixelRatio || 1, 2);
-  app.innerHTML = `${topP('Рисовалка')}<div class="row" style="align-items:center"><div style="flex:0 0 auto">${ring(T.left, T.total)}</div><div class="dtools"><div class="dcols">${DCOL.map(c => `<button class="dcol ${D.col === c ? 'on' : ''}" style="--c:${c}" data-dcol="${c}" aria-label="Цвет"></button>`).join('')}</div><div class="row"><button class="ib" data-dclear aria-label="Очистить">🗑</button><button class="btn ghost sm peekb" id="peekb">👁 Слово</button></div></div></div>
+  app.innerHTML = `${topP('Рисовалка')}<div class="row" style="align-items:center"><div style="flex:0 0 auto">${ring(T.left, T.total)}</div><div class="dtools"><div class="dcols">${DCOL.map(c => `<button class="dcol ${D.col === c ? 'on' : ''}" style="--c:${c}" data-dcol="${c}" aria-label="Цвет"></button>`).join('')}</div><div class="row"><button class="ib ${D.col === 'erase' ? 'on' : ''}" data-dcol="erase" aria-label="Ластик"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3.5 15.5l9-9a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L12 19H7z" fill="#ff9ab0" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10.5l5 5" stroke="currentColor" stroke-width="1.8"/><path d="M12 19h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="ib" data-dclear aria-label="Очистить">🗑</button><button class="btn ghost sm peekb" id="peekb">👁 Слово</button></div></div></div>
   <div class="cvwrap"><canvas id="cv" data-k="cv${D.i}-${D.ver || 0}" width="${W * dpr}" height="${H * dpr}" style="width:${W}px;height:${H}px"></canvas><div class="peekw" id="peekw">${esc(D.cur.w)}</div></div>
   ${guessChips(who, 'data-dguess')}<button class="btn ghost" data-dnone>Никто не угадал</button>${pauseOv()}`;
   const cv = document.getElementById('cv');
   if (cv && !cv._d) { cv._d = 1; const x = cv.getContext('2d'); x.lineCap = x.lineJoin = 'round'; let last = null;
     const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
-    cv.addEventListener('pointerdown', e => { if (paused()) return; cv.setPointerCapture(e.pointerId); last = pt(e); x.fillStyle = S.dr.col; x.beginPath(); x.arc(last[0], last[1], 3 * dpr, 0, 7); x.fill(); });
-    cv.addEventListener('pointermove', e => { if (!last) return; const p = pt(e); x.strokeStyle = S.dr.col; x.lineWidth = 6 * dpr; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(p[0], p[1]); x.stroke(); last = p; });
+    cv.addEventListener('pointerdown', e => { if (paused()) return; cv.setPointerCapture(e.pointerId); last = pt(e); const er = S.dr.col === 'erase'; x.globalCompositeOperation = er ? 'destination-out' : 'source-over'; x.fillStyle = er ? '#000' : S.dr.col; x.beginPath(); x.arc(last[0], last[1], (er ? 14 : 3) * dpr, 0, 7); x.fill(); });
+    cv.addEventListener('pointermove', e => { if (!last) return; const p = pt(e); const er = S.dr.col === 'erase'; x.globalCompositeOperation = er ? 'destination-out' : 'source-over'; x.strokeStyle = er ? '#000' : S.dr.col; x.lineWidth = (er ? 28 : 6) * dpr; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(p[0], p[1]); x.stroke(); last = p; });
     const up = () => { last = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); }
   const pb = document.getElementById('peekb'), pw = document.getElementById('peekw');
   if (pb && !pb._p) { pb._p = 1; const on = e => { e.preventDefault(); pw.classList.add('show'); }, off = () => pw.classList.remove('show'); pb.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => pb.addEventListener(ev, off)); }
@@ -2102,6 +2115,10 @@ app.addEventListener('click', e => {
   if (d.game) { S.game = d.game; const def = DEF()[d.game]; S.opt = Object.assign({}, def, S.opts[d.game]); if (S.opt.cats) { S.opt.cats = S.opt.cats.filter(id => BANK[d.game].some(c => c.id === id)); if (!S.opt.cats.length) S.opt.cats = def.cats; } S.view = 'setup'; return render(); }
   if (d.go) { if (['home', 'setup', 'players'].includes(d.go)) { suspend(); stopTick(); } if (d.go === 'home') S.game = null; S.view = d.go; return render(); }
   if ('resume' in d) { resume(); return; }
+  if ('share' in d) { const url = 'https://tarassamchenko.github.io/tusovka/', title = tr('Тусовка — игры для компании'), text = tr('Игры для компании на одном телефоне: Шпион, Элиас, Крокодил, Мафия и ещё 16 игр!');
+    if (navigator.share) { navigator.share({ title, text, url }).catch(() => {}); }
+    else { const done = () => toast('Ссылка скопирована'); (navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => toast(url)) : toast(url)); }
+    return; }
   if (d.lang) { if (d.lang === LANG) return; const old = TEAM_NAMES; LANG = d.lang; store.set('tus_lang', LANG); useLang(); Object.values(S.opts).forEach(A => { if (A && A.teams) A.teams = A.teams.map(t => { const i = old.indexOf(t); return i >= 0 ? TEAM_NAMES[i] : t; }); }); saveOpts(); S.saved = {}; return render(); }
   if ('dist' in d) { const k = S.opt.teams.length, n = shuffle(names()); S.opt.members = S.opt.teams.map((_, i) => n.filter((_, j) => j % k === i)); setOpt(); return render(); }
   if ('undist' in d) { delete S.opt.members; setOpt(); return render(); }
