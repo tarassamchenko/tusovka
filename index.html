@@ -192,6 +192,25 @@ button{font-family:inherit}
 .btn.resume{background:linear-gradient(180deg,#5cf0a0,#22b866);box-shadow:0 5px 0 #138046,0 10px 20px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.5);color:#08321b}
 .btn.sm{min-height:48px;font-size:15px}.btn.narrow{flex:0 0 56px}
 .team{flex-wrap:wrap}.team .mem{flex-basis:100%;font:600 13px Rubik,system-ui,sans-serif;opacity:.85;padding:0 4px 6px 22px}
+
+.herotop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.herotop .lang{margin-top:6px;height:44px}
+.chal{background:linear-gradient(135deg,#a65bff,#6b2bd9);color:#fff;border-radius:18px;padding:10px 14px;text-align:center;margin:8px 0;box-shadow:0 5px 0 rgba(0,0,0,.2);animation:pop .4s cubic-bezier(.2,.9,.3,1.4);width:100%}
+.chal small{display:block;font-weight:700;opacity:.85}.chal b{font:900 19px/1.2 Rubik,system-ui,sans-serif}
+.chal.mini2{padding:6px 12px;font:800 14px Rubik,system-ui,sans-serif;margin:4px 0 6px}
+.word.gold{background:linear-gradient(135deg,#fff6c9,#ffd84d 55%,#ffb21a);box-shadow:0 0 0 4px #fff3a0,0 10px 0 rgba(0,0,0,.2),0 0 40px rgba(255,207,58,.8);animation:pop .3s cubic-bezier(.2,.9,.3,1.3),glow 1.2s ease-in-out infinite alternate}
+.word.gold .cb{background:#1d1420;color:#ffcf3a}
+@keyframes glow{to{box-shadow:0 0 0 4px #fff3a0,0 10px 0 rgba(0,0,0,.2),0 0 70px rgba(255,207,58,1)}}
+.li small{opacity:.7;font-weight:600}
+.spin-wrap{position:relative;width:min(88vw,340px);aspect-ratio:1;margin:10px auto 0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(0,0,0,.08) 70%);box-shadow:inset 0 0 0 2px var(--line)}
+.ring-names{position:absolute;inset:0}
+.pn{position:absolute;transform:translate(-50%,-50%);background:#fff;color:var(--ink);font:800 14px Rubik,system-ui,sans-serif;padding:6px 10px;border-radius:99px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .3s,background .3s}
+.pn.hit{background:var(--acc);transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 0 4px #fff,0 6px 16px rgba(0,0,0,.25)}
+.bottle{position:absolute;left:50%;top:50%;transform-origin:50% 50%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.3))}
+.bottle svg{display:block}
+.herotop .logo{font-size:clamp(36px,11vw,60px);flex:1 1 auto;min-width:0}
+.herotop .lang{flex:none}.herotop .lang button{min-width:42px}
+.logo span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -418,10 +437,29 @@ more(W_PLACES, 'Венеция|Флоренция|Милан|Неаполь|Си
 more(W_SPORT, 'водное поло|гандбол|хоккей на траве|кикбоксинг|муай-тай|ММА|сумо|вольная борьба|самбо|тхэквондо|айкидо|кунг-фу|джиу-джитсу|спортивная ходьба|прыжки в длину|прыжки в высоту|прыжки с шестом|метание копья|толкание ядра|бег с препятствиями|триатлон|пятиборье|академическая гребля|каякинг|виндсёрфинг|кайтсёрфинг|вейкборд|парусный спорт|водные лыжи|фристайл|слалом|прыжки с трамплина|бобслей|санный спорт|скелетон|шорт-трек|конькобежный спорт|акробатика|батут|художественная гимнастика|пилон-дэнс|брейк-данс|зумба|пилатес|бодибилдинг|пауэрлифтинг|скейт|BMX|маунтинбайк|мотокросс|ралли|картинг|дрифт|пейнтбол|лазертаг|страйкбол|крикет|лакросс|петанк|сквош|падел|пинг-понг|городки|лапта|чирлидинг|арм-спорт|подводная охота|альпинизм|бейсджампинг|банджи-джампинг|зорбинг');
 more(W_FILMS18, 'Однажды в Америке|Таксист|Бешеные псы|Омерзительная восьмёрка|Достучаться до небес|Сонная лощина|Константин|Город грехов|Хеллбой|Пятница, 13-е|Хэллоуин|Кошмар на улице Вязов|Техасская резня бензопилой|Звонок|Проклятие|Синистер|Реинкарнация|Прочь|Мы|Тихое место|Птичий короб|28 дней спустя|Зомбилэнд|Добро пожаловать в Зомбилэнд|Ночь живых мертвецов|Рассвет мертвецов|Шон живьём|Судная ночь|Голодные игры: Сойка|Солт|Особо опасен|Хардкор|Неудержимые|Рэмбо|Коммандо|Хищник|Чужие|Робокоп|Вспомнить всё|Основной инстинкт|Красотка|Девять с половиной недель|Шоугёлз|Стриптиз|Супер Майк|Сексуальная жизнь студенток|Секс по дружбе|Без обязательств|Друзья с привилегиями|Пятьдесят оттенков темнее|365 дней|После|Порочные игры|Хочу как ты|Очень плохие девчонки|Предложение|Плохая училка|Девичник в Вегасе|Мальчишник: Часть II|Супер-перцы|Ананасовый экспресс|Это конец|Борат|Диктатор|Грязный дедушка|Третий лишний|Соседи. На тропе войны|Мы — Миллеры|Беги без оглядки|Убойные каникулы');
 more(A_PARTY18, 'шот текилы|лайм и соль|бармен-флиртун|пьяный тамада|утренний кофе с похмелья|рассол|аспирин|гидратация|афтепати|бутылка шампанского|мартини|виски с колой|апероль|самбука|бренди|ром|сангрия|пина колада|кровавая Мэри|Лонг-Айленд|пивной понг|игра «Я никогда не»|правда или действие|бутылочка на вечеринке|медляк|танцпол|фейсконтроль|дресс-код|вип-зона|кальянщик|такси в 5 утра|потерянный телефон|чужая куртка|чужая квартира|соседи стучат|полиция на вечеринке|пьяный звонок|пьяное сообщение|признание в любви|поцелуй на спор|краш на вечеринке|флирт с барменом|подкат|номер телефона на салфетке|романтика на одну ночь|горячий парень|горячая девушка|ревность|бывший на вечеринке|медовуха|баня с друзьями|голый пляж|ночное купание|красное бельё|пижама в цветочек|наручники с мехом|ролевые игры|клубничка');
+// ---------------- v4: new themes and challenges
+const W_MUSIC = L('гитара|барабаны|скрипка|пианино|саксофон|труба|арфа|балалайка|баян|аккордеон|укулеле|синтезатор|флейта|виолончель|контрабас|бубен|треугольник|ксилофон|микрофон|колонка|виниловая пластинка|кассета|плейлист|концерт|фестиваль|оркестр|хор|дирижёр|рок|рэп|поп-музыка|джаз|блюз|хеви-метал|техно|кантри|классическая музыка|опера|мюзикл|караоке|клип|альбом|сингл|хит|припев|куплет|бит|диджей|рэпер|рок-звезда|фанатка|автограф|гастроли|сцена|бэк-вокал|фонограмма|Евровидение|Грэмми|The Beatles|Queen|Rammstein|Metallica|ABBA|Nirvana|Linkin Park|Imagine Dragons|Coldplay|BTS|Blackpink|Бейонсе|Леди Гага|Моцарт|Бетховен|Чайковский|Бах|Богемская рапсодия|Despacito|Gangnam Style|Макарена|Jingle Bells|гимн|колыбельная|частушка|серенада|рингтон|трек|ремикс|кавер|медляк|дискотека|рейв|слэм|саундтрек|Shazam|нотный стан|скрипичный ключ|метроном|камертон|орган|губная гармошка|битбокс|акапелла|дуэт|бой-бэнд|гёрл-бэнд|продюсер|звукорежиссёр|студия звукозаписи|золотой диск|первое место в чарте');
+const W_TECH = L('смартфон|ноутбук|планшет|умные часы|зарядка|пауэрбанк|Wi-Fi|Bluetooth|пароль|компьютерный вирус|антивирус|обновление системы|скриншот|дрон|робот-пылесос|умная колонка|нейросеть|искусственный интеллект|блокчейн|биткоин|NFT|метавселенная|VR-очки|3D-принтер|электросамокат|электромобиль|приложение|уведомление|хештег|стрим|подкаст|облачное хранилище|флешка|жёсткий диск|клавиатура|компьютерная мышь|монитор|веб-камера|роутер|сим-карта|QR-код|онлайн-банк|эмодзи|спам|бан|баг|хакер|сайт|браузер|поисковик|игровая приставка|джойстик|видеокарта|процессор|голосовое сообщение|видеозвонок|капча|VPN|авиарежим|экранное время|автопилот|GPS|навигатор|спутник|марсоход|телескоп|умный дом|сенсорный экран|Face ID|отпечаток пальца|автозамена|селфи-палка|кольцевая лампа|фитнес-браслет|электронная книга|беспроводные наушники|зарядная станция|режим «не беспокоить»|чат-бот|автоответчик|лайфхак|юзер|админ|модератор|аватарка|никнейм|пароль от Wi-Fi|синий экран смерти|перезагрузка|разряженный телефон|трещина на экране|чехол для телефона|защитное стекло');
+const W_HOLIDAY = L('Новый год|Рождество|Пасха|Масленица|Хэллоуин|День святого Валентина|8 Марта|день рождения|свадьба|выпускной|корпоратив|ёлка|гирлянда|хлопушка|бенгальский огонь|салют|Дед Мороз|Снегурочка|подарок|открытка|торт со свечами|тост|тамада|колядки|кутья|кулич|крашеные яйца|валентинка|тыква со свечой|маскарад|конфетти|воздушные шары|праздничный стол|оливье|мандарины|бой курантов|загадать желание|вечеринка-сюрприз|медовый месяц|юбилей|годовщина|Ивана Купала|венок из цветов|прыжки через костёр|гадание|Сочельник|рождественская звезда|носок для подарков|Санта-Клаус|олени Санты|эльф|Чёрная пятница|день матери|день отца|день учителя|1 сентября|последний звонок|первое апреля|розыгрыш|девичник|мальчишник|бал|карнавал|костюм супергероя|колпак именинника|пиньята|праздничный фейерверк|рождественский венок|имбирный пряник|глинтвейн|снежная баба|катание на санках|Старый Новый год|зимние каникулы|летние каникулы|отпуск|новогоднее обращение|ёлочная игрушка|мишура|новогодняя ночь|похмелье 1 января');
+const W_NATURE = L('ураган|торнадо|цунами|землетрясение|извержение вулкана|гроза|молния|гром|град|туман|роса|иней|метель|оттепель|засуха|наводнение|северное сияние|солнечное затмение|звездопад|комета|метеорит|полнолуние|рассвет|закат|айсберг|ледник|гейзер|оазис|каньон|ущелье|болото|тундра|тайга|саванна|степь|бархан|коралловый риф|пещера|сталактит|родник|залив|полуостров|архипелаг|лагуна|прилив|отлив|штиль|бриз|листопад|подснежник|сакура|папоротник|мох|мухомор|баобаб|секвойя|бамбук|лиана|кувшинка|лотос|клевер|плющ|каштан|радуга|облако-барашек|сосулька|сугроб|снежинка|лужа|ливень|морось|жара|мороз|ветер|солнечный зайчик|эхо|лесной пожар|лавина|оползень|песчаная буря|смерч|водоворот|муравейник|паутина|пчелиный улей|гнездо|нора|берлога|бобровая плотина|кротовина');
+const W_CLOTH = L('худи|свитшот|джинсы-клёш|кроп-топ|мини-юбка|смокинг|фрак|галстук-бабочка|галстук|жилетка|пиджак|пальто|тренч|пуховик|косуха|шуба|кардиган|водолазка|лосины|шорты|комбинезон|пижама|халат|купальник|бикини|плавки|носки|гольфы|колготки|чулки|кроссовки|кеды|туфли на шпильке|ботфорты|угги|шлёпанцы|тапочки|сандалии|мокасины|берцы|кепка|панама|шапка-ушанка|берет|котелок|ковбойская шляпа|бандана|шарф|перчатки|варежки|ремень|подтяжки|шопер|рюкзак|клатч|поясная сумка|солнечные очки|наручные часы|браслет|серьги|колье|кольцо|пирсинг|татуировка|макияж|маникюр|причёска|дреды|косички|конский хвост|чёлка|оверсайз|винтаж|секонд-хенд|показ мод|подиум|стилист|примерочная|распродажа|модный приговор|дресс-код|спортивный костюм|вечернее платье|свадебное платье|фата|кимоно|сари|килт|тельняшка|форма школьная|униформа|костюм-тройка|носки с сандалиями|рваные джинсы|бабушкин свитер|корона|маска для сна');
+const ALIAS_CH = L('Объясняй шёпотом|Объясняй с любым акцентом|Объясняй как робот|Объясняй голосом мультяшного героя|Сядь на руки — объясняй без жестов|Объясняй, стоя на одной ноге|Нельзя говорить «это» и «такой»|Объясняй в рифму|Объясняй с закрытыми глазами|Объясняй как диктор новостей|Объясняй нараспев, как в опере|Объясняй только через противоположности|Объясняй, не используя глаголы|Объясняй максимум тремя словами на одно слово|Объясняй как очень старый дедушка|Объясняй, как будто ты ребёнок');
+const CROC_CH = L('Показывай одной рукой|Показывай сидя на стуле|Показывай с закрытыми глазами|Только лицом — руки за спиной|Показывай в замедленной съёмке|Показывай, будто тебе 100 лет|Показывай, прыгая на одной ноге|Показывай вдвоём — выбери помощника|Показывай, будто ты под водой|Показывай, будто ты очень замёрз|Показывай, будто ты на шатающемся корабле|Показывай только ногами и телом — руки в карманах');
+const NEWCATS = [
+  { id: 'music', n: 'Музыка', e: '🎸', items: W_MUSIC },
+  { id: 'tech', n: 'Техника и интернет', e: '📱', items: W_TECH },
+  { id: 'holiday', n: 'Праздники', e: '🎉', items: W_HOLIDAY },
+  { id: 'nature', n: 'Природа и погода', e: '🌋', items: W_NATURE },
+  { id: 'cloth', n: 'Одежда и мода', e: '👗', items: W_CLOTH }
+];
+const nc = ids => NEWCATS.filter(c => ids.includes(c.id));
+const ins = (arr, cats) => { const k = arr.findIndex(c => c.adult); arr.splice(k < 0 ? arr.length : k, 0, ...cats); };
+ins(ALIAS_CATS, NEWCATS); ins(SPY_CATS, NEWCATS); ins(CROC_CATS, nc(['music', 'holiday', 'cloth', 'nature'])); ins(HEAD_CATS, nc(['music', 'tech', 'cloth']));
+
 // dedupe all category lists
 Object.values(BANK).forEach(cs => cs.forEach(c => { if (Array.isArray(c.items)) { const seen = new Set(); c.items = c.items.filter(x => { const k = (Array.isArray(x) ? x.join('/') : x).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); } }));
 
-return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES };
+return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, CROC_CH };
 })();
 DATA.uk = (() => {
 const L = s => s.split('|').map(x => x.trim()).filter(Boolean);
@@ -617,14 +655,44 @@ const NEVER_CATS = [
   { id: 'party', n: 'Вечірки 18+', e: '🍾', adult: true, items: N('танцював(ла) на столі|мене виганяли з клубу|напивався(лася) до втрати пам’яті|пив(ла) на роботі|опохмелявся(лася) зранку|губив(ла) взуття на вечірці|засинав(ла) у ванній на тусовці|проводив(ла) ніч у витверезнику|дзвонив(ла) комусь п’яним(ою) і освідчувався(лася)|влаштовував(ла) вписку, поки батьки поїхали|ходив(ла) на роботу без сну після тусовки|витрачав(ла) всю зарплату за одну ніч|пив(ла) з чужої склянки|цілувався(лася) на спір|прокидався(лася) в чужому одязі') }
 ];
 const BANK = { spy: SPY_CATS, alias: ALIAS_CATS, croc: CROC_CATS, und: UND_CATS, tod: TOD_CATS, head: HEAD_CATS, whous: WHOUS_CATS, never: NEVER_CATS };
+// ---------------- v4: нові теми й челенджі
+const W_MUSIC = L('гітара|барабани|скрипка|піаніно|саксофон|труба|арфа|бандура|сопілка|трембіта|баян|акордеон|укулеле|синтезатор|флейта|віолончель|контрабас|бубон|трикутник|ксилофон|мікрофон|колонка|вінілова платівка|касета|плейлист|концерт|фестиваль|оркестр|хор|диригент|рок|реп|поп-музика|джаз|блюз|хеві-метал|техно|кантрі|класична музика|опера|мюзикл|караоке|кліп|альбом|сингл|хіт|приспів|куплет|біт|діджей|репер|рок-зірка|фанатка|автограф|гастролі|сцена|бек-вокал|фонограма|Євробачення|Греммі|The Beatles|Queen|Rammstein|Metallica|ABBA|Nirvana|Linkin Park|Imagine Dragons|Coldplay|BTS|Blackpink|Океан Ельзи|Бумбокс|ДахаБраха|Go_A|Kalush Orchestra|Jerry Heil|Скрябін|Антитіла|The Hardkiss|Вєрка Сердючка|Моцарт|Бетховен|Бах|Щедрик|Червона рута|Ой у лузі червона калина|Stefania|Despacito|Gangnam Style|Макарена|гімн|колискова|коломийка|серенада|рингтон|трек|ремікс|кавер|медляк|дискотека|рейв|саундтрек|Shazam|нотний стан|скрипковий ключ|метроном|камертон|орган|губна гармоніка|бітбокс|акапела|дует|бой-бенд|продюсер|звукорежисер|студія звукозапису|перше місце в чарті');
+const W_TECH = L('смартфон|ноутбук|планшет|розумний годинник|зарядка|павербанк|Wi-Fi|Bluetooth|пароль|комп’ютерний вірус|антивірус|оновлення системи|скриншот|дрон|робот-пилосос|розумна колонка|нейромережа|штучний інтелект|блокчейн|біткоїн|NFT|метавсесвіт|VR-окуляри|3D-принтер|електросамокат|електромобіль|застосунок|сповіщення|хештег|стрім|подкаст|хмарне сховище|флешка|жорсткий диск|клавіатура|комп’ютерна мишка|монітор|вебкамера|роутер|сім-картка|QR-код|онлайн-банк|емодзі|спам|бан|баг|хакер|сайт|браузер|пошуковик|ігрова приставка|джойстик|відеокарта|процесор|голосове повідомлення|відеодзвінок|капча|VPN|режим польоту|екранний час|автопілот|GPS|навігатор|супутник|марсохід|телескоп|розумний будинок|сенсорний екран|Face ID|відбиток пальця|автозаміна|селфі-палиця|кільцева лампа|фітнес-браслет|електронна книжка|бездротові навушники|зарядна станція|генератор|старлінк|повербанк на 50 000|режим «не турбувати»|чат-бот|лайфхак|юзер|адмін|модератор|аватарка|нікнейм|пароль від Wi-Fi|синій екран смерті|перезавантаження|розряджений телефон|тріщина на екрані|чохол для телефона|захисне скло|Дія|графік відключень');
+const W_HOLIDAY = L('Новий рік|Різдво|Великдень|Масляна|Гелловін|День святого Валентина|8 Березня|день народження|весілля|випускний|корпоратив|ялинка|гірлянда|хлопавка|бенгальський вогонь|салют|Святий Миколай|Дід Мороз|подарунок|листівка|торт зі свічками|тост|тамада|колядки|щедрівки|вертеп|кутя|паска|писанка|крашанки|валентинка|гарбуз зі свічкою|маскарад|конфеті|повітряні кульки|святковий стіл|олів’є|мандарини|загадати бажання|вечірка-сюрприз|медовий місяць|ювілей|річниця|Івана Купала|вінок з квітів|стрибки через багаття|ворожіння|Святвечір|дванадцять страв|різдвяна зірка|дідух|шкарпетка для подарунків|Санта-Клаус|олені Санти|ельф|Чорна п’ятниця|День матері|День батька|День вчителя|1 вересня|останній дзвоник|перше квітня|розіграш|дівич-вечір|парубоцька вечірка|бал|карнавал|костюм супергероя|ковпак іменинника|піньята|різдвяний вінок|імбирний пряник|глінтвейн|сніжна баба|катання на санчатах|Старий Новий рік|зимові канікули|літні канікули|відпустка|ялинкова іграшка|мішура|новорічна ніч|День Незалежності|День вишиванки|Маланка');
+const W_NATURE = L('ураган|торнадо|цунамі|землетрус|виверження вулкана|гроза|блискавка|грім|град|туман|роса|іній|хуртовина|відлига|посуха|повінь|північне сяйво|сонячне затемнення|зорепад|комета|метеорит|повний місяць|світанок|захід сонця|айсберг|льодовик|гейзер|оаза|каньйон|ущелина|болото|тундра|тайга|савана|степ|бархан|кораловий риф|печера|сталактит|джерело|затока|півострів|архіпелаг|лагуна|приплив|відплив|штиль|бриз|листопад|пролісок|сакура|папороть|мох|мухомор|баобаб|секвоя|бамбук|ліана|латаття|лотос|конюшина|плющ|каштан|веселка|хмарка-баранчик|бурулька|замет|сніжинка|калюжа|злива|мряка|спека|мороз|вітер|сонячний зайчик|луна|лісова пожежа|лавина|зсув|піщана буря|смерч|вир|мурашник|павутина|вулик|гніздо|нора|барліг|боброва гребля|кротовина|полонина|смерека|калина');
+const W_CLOTH = L('худі|світшот|джинси-кльош|кроп-топ|міні-спідниця|смокінг|фрак|краватка-метелик|краватка|жилетка|піджак|пальто|тренч|пуховик|косуха|шуба|кардиган|водолазка|лосини|шорти|комбінезон|піжама|халат|купальник|бікіні|плавки|шкарпетки|гольфи|колготки|панчохи|кросівки|кеди|туфлі на шпильці|ботфорти|угги|шльопанці|капці|сандалі|мокасини|берці|кепка|панама|шапка-вушанка|берет|котелок|ковбойський капелюх|бандана|шарф|рукавички|рукавиці|ремінь|підтяжки|шопер|рюкзак|клатч|бананка|сонячні окуляри|наручний годинник|браслет|сережки|намисто|каблучка|пірсинг|татуювання|макіяж|манікюр|зачіска|дреди|кіски|кінський хвіст|чубчик|оверсайз|вінтаж|секонд-хенд|показ мод|подіум|стиліст|примірочна|розпродаж|дрес-код|спортивний костюм|вечірня сукня|весільна сукня|фата|вишиванка|кептар|шаровари|кімоно|сарі|кілт|тільняшка|шкільна форма|уніформа|костюм-трійка|шкарпетки з сандалями|рвані джинси|бабусин светр|корона|маска для сну');
+const ALIAS_CH = L('Пояснюй пошепки|Пояснюй з будь-яким акцентом|Пояснюй як робот|Пояснюй голосом мультгероя|Сядь на руки — пояснюй без жестів|Пояснюй, стоячи на одній нозі|Не можна казати «це» і «такий»|Пояснюй у риму|Пояснюй із заплющеними очима|Пояснюй як диктор новин|Пояснюй наспів, як в опері|Пояснюй тільки через протилежності|Пояснюй без дієслів|Максимум три слова на одне слово|Пояснюй як дуже старий дідусь|Пояснюй, ніби ти дитина');
+const CROC_CH = L('Показуй однією рукою|Показуй, сидячи на стільці|Показуй із заплющеними очима|Тільки обличчям — руки за спиною|Показуй у сповільненій зйомці|Показуй, ніби тобі 100 років|Показуй, стрибаючи на одній нозі|Показуй удвох — обери помічника|Показуй, ніби ти під водою|Показуй, ніби ти дуже змерз|Показуй, ніби ти на хиткому кораблі|Тільки ногами й тілом — руки в кишенях');
+const NEWCATS = [
+  { id: 'music', n: 'Музика', e: '🎸', items: W_MUSIC },
+  { id: 'tech', n: 'Техніка та інтернет', e: '📱', items: W_TECH },
+  { id: 'holiday', n: 'Свята', e: '🎉', items: W_HOLIDAY },
+  { id: 'nature', n: 'Природа і погода', e: '🌋', items: W_NATURE },
+  { id: 'cloth', n: 'Одяг і мода', e: '👗', items: W_CLOTH }
+];
+const nc = ids => NEWCATS.filter(c => ids.includes(c.id));
+const ins = (arr, cats) => { const k = arr.findIndex(c => c.adult); arr.splice(k < 0 ? arr.length : k, 0, ...cats); };
+ins(ALIAS_CATS, NEWCATS); ins(SPY_CATS, NEWCATS); ins(CROC_CATS, nc(['music', 'holiday', 'cloth', 'nature'])); ins(HEAD_CATS, nc(['music', 'tech', 'cloth']));
 
 // dedupe all category lists
 Object.values(BANK).forEach(cs => cs.forEach(c => { if (Array.isArray(c.items)) { const seen = new Set(); c.items = c.items.filter(x => { const k = (Array.isArray(x) ? x.join('/') : x).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); } }));
 
-return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES };
+return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, CROC_CH };
 })();
 // ================================================================ UI: русский → українська
 const UKD = {
+'Золотые слова ⭐ (+3 очка)':'Золоті слова ⭐ (+3 очки)',
+'Челленджи на ход 🎲':'Челенджі на хід 🎲',
+'Золотое слово · +3':'Золоте слово · +3',
+'Крутить бутылочку':'Крутити пляшечку',
+'Челлендж хода':'Челендж ходу',
+'Кому выпадет?':'Кому випаде?',
+'Бутылочка 🍾':'Пляшечка 🍾',
+'Челленджи 🎲':'Челенджі 🎲',
+'Каждый ход':'Кожен хід',
+'По кругу':'По колу',
+'Кто ходит':'Хто ходить',
+'Вкл':'Увімк',
 'Ночью телефон идёт по кругу. Каждый открывает свой экран и делает ход: мафия выбирает жертву, доктор — кого спасти, комиссар — кого проверить, мирные просто нажимают любое имя, чтобы никто не догадался по поведению.':'Вночі телефон іде по колу. Кожен відкриває свій екран і робить хід: мафія обирає жертву, лікар — кого врятувати, комісар — кого перевірити, мирні просто тиснуть будь-яке ім’я, щоб ніхто не здогадався з поведінки.',
 'Каждый по очереди смотрит свою карту: там слово (место, фильм, еда — зависит от категории) и, если включено, роль. У шпиона — «Ты шпион» и название категории.':'Кожен по черзі дивиться свою карту: там слово (місце, фільм, їжа — залежить від категорії) і, якщо увімкнено, роль. У шпигуна — «Ти шпигун» і назва категорії.',
 'После хода можно поправить ответы. Побеждает команда, которая первой набрала нужные очки (проверка в конце круга).':'Після ходу можна виправити відповіді. Перемагає команда, яка першою набрала потрібні очки (перевірка в кінці кола).',
@@ -1011,8 +1079,8 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 let LANG = store.get('tus_lang', 'ru');
-let BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES;
-function useLang() { ({ BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES } = DATA[LANG]); document.documentElement.lang = LANG === 'uk' ? 'uk' : 'ru'; document.title = LANG === 'uk' ? 'Тусовка — ігри для компанії' : 'Тусовка — игры для компании'; }
+let BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, CROC_CH;
+function useLang() { ({ BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, CROC_CH } = DATA[LANG]); document.documentElement.lang = LANG === 'uk' ? 'uk' : 'ru'; document.title = LANG === 'uk' ? 'Тусовка — ігри для компанії' : 'Тусовка — игры для компании'; }
 useLang();
 const LETTER = /[А-Яа-яЁёІіЇїЄєҐґA-Za-z0-9]/, NB = '[^А-Яа-яЁёІіЇїЄєҐґ’A-Za-z0-9_]';
 const UKRX = Object.keys(UKD).sort((a, b) => b.length - a.length).map(k => [new RegExp((LETTER.test(k[0]) ? '(^|' + NB + ')' : '()') + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (LETTER.test(k[k.length - 1]) ? '(?=' + NB + '|$)' : ''), 'g'), UKD[k]]);
@@ -1065,7 +1133,7 @@ const RULES = {
 };
 const freshTeams = () => shuffle(TEAM_NAMES).slice(0, 2);
 const safeCats = g => BANK[g].filter(c => !c.adult).map(c => c.id);
-const DEF = () => ({ spy: { spies: 1, min: 7, roles: 1, surprise: 0, cats: ['places'] }, alias: { sec: 60, goal: 30, pen: 0, cats: ['easy', 'films', 'memes'], teams: freshTeams() }, croc: { sec: 90, goal: 10, cats: ['easy', 'act', 'animals'] }, und: { spies: 1, white: 0, cats: safeCats('und') }, maf: { maf: 0, doc: 1, det: 1, show: 1 }, tod: { mode: 0, cats: ['classic', 'fun'] }, bomb: { mode: 0, lives: 3 }, head: { sec: 60, cats: ['cartoon', 'heroes', 'celebs'] }, whous: { cats: ['classic', 'fun'] }, never: { lives: 5, cats: ['classic', 'shame'] } });
+const DEF = () => ({ spy: { spies: 1, min: 7, roles: 1, surprise: 0, cats: ['places'] }, alias: { sec: 60, goal: 30, pen: 0, chal: 0, gold: 1, cats: ['easy', 'films', 'memes'], teams: freshTeams() }, croc: { sec: 90, chal: 0, goal: 10, cats: ['easy', 'act', 'animals'] }, und: { spies: 1, white: 0, cats: safeCats('und') }, maf: { maf: 0, doc: 1, det: 1, show: 1 }, tod: { mode: 0, who: 0, cats: ['classic', 'fun'] }, bomb: { mode: 0, lives: 3 }, head: { sec: 60, cats: ['cartoon', 'heroes', 'celebs'] }, whous: { cats: ['classic', 'fun'] }, never: { lives: 5, cats: ['classic', 'shame'] } });
 
 // ---------------------------------------------------------------- categories
 const catSize = c => Array.isArray(c.items) ? c.items.length : c.items.t ? c.items.t.length + c.items.d.length : Object.keys(c.items).length;
@@ -1091,9 +1159,9 @@ function render() {
 }
 VIEWS.home = () => {
   const n = names();
-  app.innerHTML = `<header class="hero"><div class="logo">Тусовка<span>10 игр</span></div><p class="muted">Игры для компании на одном телефоне. Выбери игру — и передавайте телефон по кругу.</p></header>
+  app.innerHTML = `<header class="hero"><div class="herotop"><div class="logo">Тусовка<span>10 игр</span></div><div class="lang" role="group" aria-label="Язык"><button class="${LANG === 'ru' ? 'on' : ''}" data-lang="ru">RU</button><button class="${LANG === 'uk' ? 'on' : ''}" data-lang="uk">UA</button></div></div><p class="muted">Игры для компании на одном телефоне. Выбери игру — и передавайте телефон по кругу.</p></header>
   <div class="games">${Object.entries(GAMES).map(([k, g], i) => `<button class="g" data-game="${k}" style="--d:${i}"><i>${g.tag}</i>${ICONS[k]}<b>${g.n}</b><span>${g.d}</span></button>`).join('')}</div>
-  <div class="row homebar"><button class="btn ghost" data-go="players">👥 Игроки: ${n.length} · изменить</button><div class="lang" role="group" aria-label="Язык"><button class="${LANG === 'ru' ? 'on' : ''}" data-lang="ru">RU</button><button class="${LANG === 'uk' ? 'on' : ''}" data-lang="uk">UA</button></div></div>
+  <button class="btn ghost" data-go="players">👥 Игроки: ${n.length} · изменить</button>
   <p class="foot">Совет: открой в Safari → «Поделиться» → «На экран Домой», чтобы игра открывалась как приложение.</p>`;
 };
 VIEWS.players = () => {
@@ -1115,11 +1183,11 @@ VIEWS.setup = () => {
   if (S.game === 'alias') body = `<div class="lbl">Команды</div><div class="teams">${O.teams.map((t, i) => `<div class="team" style="--c:${TEAM_COLORS[i]}"><span class="dot"></span><input data-team="${i}" value="${esc(t)}" maxlength="24" placeholder="Название команды" autocomplete="off"><button class="ib sm" data-rnd="${i}" aria-label="Случайное название">🎲</button><button class="ib sm" data-tdel="${i}" aria-label="Удалить команду" ${O.teams.length <= 2 ? 'disabled' : ''}>×</button>${O.members ? `<div class="mem">${(O.members[i] || []).map(esc).join(', ') || '—'}</div>` : ''}</div>`).join('')}</div>
     <div class="row"><button class="btn ghost sm" data-dist>👥 ${O.members ? 'Перемешать игроков ещё раз' : 'Раскидать игроков по командам'}</button>${O.members ? '<button class="btn ghost sm narrow" data-undist aria-label="Убрать игроков">✕</button>' : ''}</div>
     <button class="btn ghost" data-tadd ${O.teams.length >= 6 ? 'disabled' : ''}>+ Добавить команду</button>
-    <div class="lbl">Время хода</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[20, '20'], [30, '30'], [50, '50']], O.goal)}<div class="lbl">Пропуск слова</div>${chips('pen', [[0, 'Бесплатно'], [1, '−1 очко']], O.pen)}${catPicker()}`;
-  if (S.game === 'croc') body = `<div class="lbl">Время на показ</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[5, '5'], [10, '10'], [15, '15']], O.goal)}${catPicker()}`;
+    <div class="lbl">Время хода</div>${chips('sec', [[45, '45 с'], [60, '60 с'], [90, '90 с']], O.sec)}<div class="lbl">Играем до</div>${chips('goal', [[20, '20'], [30, '30'], [50, '50']], O.goal)}<div class="lbl">Пропуск слова</div>${chips('pen', [[0, 'Бесплатно'], [1, '−1 очко']], O.pen)}<div class="lbl">Челленджи на ход 🎲</div>${chips('chal', [[0, 'Выкл'], [1, 'Иногда'], [2, 'Каждый ход']], O.chal)}<div class="lbl">Золотые слова ⭐ (+3 очка)</div>${chips('gold', [[0, 'Выкл'], [1, 'Вкл']], O.gold)}${catPicker()}`;
+  if (S.game === 'croc') body = `<div class="lbl">Время на показ</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}<div class="lbl">Челленджи 🎲</div>${chips('chal', [[0, 'Выкл'], [1, 'Иногда'], [2, 'Каждый ход']], O.chal)}<div class="lbl">Играем до</div>${chips('goal', [[5, '5'], [10, '10'], [15, '15']], O.goal)}${catPicker()}`;
   if (S.game === 'und') body = `<div class="lbl">Чужаков</div>${chips('spies', [[1, '1'], [2, '2']], O.spies)}<div class="lbl">Мистер Белый (без слова)</div>${chips('white', [[0, 'Нет'], [1, 'Да']], O.white)}${catPicker()}`;
   if (S.game === 'maf') body = `<div class="lbl">Мафиози</div>${chips('maf', [[0, 'Авто'], [1, '1'], [2, '2'], [3, '3']], O.maf)}<div class="lbl">Доктор</div>${chips('doc', [[1, 'Есть'], [0, 'Нет']], O.doc)}<div class="lbl">Комиссар</div>${chips('det', [[1, 'Есть'], [0, 'Нет']], O.det)}<div class="lbl">Показывать роль выгнанного днём</div>${chips('show', [[1, 'Да'], [0, 'Нет']], O.show)}`;
-  if (S.game === 'tod') body = `<div class="lbl">Задания</div>${chips('mode', [[0, 'Всё вперемешку'], [1, 'Только правда'], [2, 'Только действия']], O.mode)}${catPicker()}`;
+  if (S.game === 'tod') body = `<div class="lbl">Кто ходит</div>${chips('who', [[0, 'По кругу'], [1, 'Бутылочка 🍾']], O.who)}<div class="lbl">Задания</div>${chips('mode', [[0, 'Всё вперемешку'], [1, 'Только правда'], [2, 'Только действия']], O.mode)}${catPicker()}`;
   if (S.game === 'bomb') body = `<div class="lbl">Задание</div>${chips('mode', [[0, 'Слог'], [1, 'Тема'], [2, 'Вперемешку']], O.mode)}<div class="lbl">Жизней</div>${chips('lives', [[1, '1'], [2, '2'], [3, '3']], O.lives)}`;
   if (S.game === 'head') body = `<div class="lbl">Время на игрока</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}${catPicker()}`;
   if (S.game === 'whous') body = catPicker();
@@ -1214,6 +1282,11 @@ function swipeable(el, onUp, onDown) {
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
 const swipeHint = '<div class="swh"><span>↑ свайп вверх — угадал</span><span>↓ вниз — пропуск</span></div>';
+// ---- modes: challenges & golden words
+function turnCh(store, key, list) { const lv = S.opt.chal; if (!lv) return ''; store.chs = store.chs || {}; if (!(key in store.chs)) store.chs[key] = Math.random() < (lv === 2 ? 1 : 0.4) ? pick(list) : ''; return store.chs[key]; }
+const chBox = c => c ? `<div class="chal"><small>🎲 Челлендж хода</small><b>${esc(c)}</b></div>` : '';
+const wpts = x => x.ok ? (x.g ? 3 : 1) : -S.opt.pen;
+function aliasDraw(A) { const w = draw(A, 'deck'); return S.opt.gold && Math.random() < 0.09 ? Object.assign({}, w, { g: true }) : w; }
 // ---- alias (teams)
 function startAlias() {
   S.al = { teams: S.opt.teams.map((name, i) => ({ name: name.trim() || 'Команда ' + (i + 1), c: TEAM_COLORS[i], score: 0, turns: 0, who: (S.opt.members && S.opt.members[i]) || [] })), t: 0, round: 1, log: [] };
@@ -1225,16 +1298,16 @@ VIEWS.aliasTurn = () => {
   app.innerHTML = `${top('Элиас', 'setup')}${scoreRow(A.teams, A.t)}<div class="stage"><p class="muted">Круг ${A.round} · играем до ${S.opt.goal}</p>
   <div class="teamcall" style="--c:${tm.c}"><small>Ходит команда</small><b>${esc(tm.name)}</b></div>
   ${tm.who.length ? `<p style="text-align:center;font-size:18px">Объясняет: <b>${esc(tm.who[tm.turns % tm.who.length])}</b></p><p class="muted" style="text-align:center">Угадывают: ${tm.who.filter((_, j) => j !== tm.turns % tm.who.length).map(esc).join(', ') || '—'}</p>` : `<p class="muted" style="text-align:center">${tm.turns ? 'Объясняет следующий игрок команды — передайте телефон!' : 'Выберите, кто объясняет первым. Остальные из команды угадывают.'}</p>`}
-  <div class="timer big">${ringSvg(1)}<div class="v">${S.opt.sec}</div></div></div><button class="btn" data-alias-go>Старт</button>`;
+  ${chBox(turnCh(A, A.round + '-' + A.t, ALIAS_CH))}<div class="timer big">${ringSvg(1)}<div class="v">${S.opt.sec}</div></div></div><button class="btn" data-alias-go>Старт</button>`;
 };
 VIEWS.aliasPlay = () => {
   const A = S.al, T = S.timer, tm = A.teams[A.t];
   app.innerHTML = `${topP(esc(tm.name))}<div class="row" style="align-items:center"><div>${ring(T.left, T.total)}</div><div style="text-align:right"><div class="small muted">Угадано</div><b class="big">${A.log.filter(x => x.ok).length}</b></div></div>
-  <div class="swzone"><div class="word sw" id="sw">${cbadge(A.cur.c)}<div class="w" style="${fit(A.cur.w, 50, 320)}">${esc(A.cur.w)}</div></div></div>${swipeHint}
+  ${A.chs && A.chs[A.round + '-' + A.t] ? `<div class="chal mini2">🎲 ${esc(A.chs[A.round + '-' + A.t])}</div>` : ''}<div class="swzone"><div class="word sw ${A.cur.g ? 'gold' : ''}" id="sw">${A.cur.g ? '<div class="cb">⭐ Золотое слово · +3</div>' : cbadge(A.cur.c)}<div class="w" style="${fit(A.cur.w, 50, 320)}">${esc(A.cur.w)}</div></div></div>${swipeHint}
   <div class="row"><button class="btn no" data-al="0">↓ Пропуск</button><button class="btn ok" data-al="1">↑ Угадал</button></div>${pauseOv()}`;
   swipeable(document.getElementById('sw'), () => aliasMark(true), () => aliasMark(false));
 };
-function aliasMark(ok) { const A = S.al; if (S.view !== 'aliasPlay' || paused()) return; A.log.push({ w: A.cur.w, ok }); A.cur = draw(A, 'deck'); beep(ok ? 1200 : 420, 0.07); render(); }
+function aliasMark(ok) { const A = S.al; if (S.view !== 'aliasPlay' || paused()) return; A.log.push({ w: A.cur.w, ok, g: A.cur.g }); if (ok && A.cur.g) { beep(1500, 0.15); confetti(); } A.cur = aliasDraw(A); beep(ok ? 1200 : 420, 0.07); render(); }
 VIEWS.aliasLast = () => {
   const A = S.al;
   app.innerHTML = `${top('Элиас', 'setup')}<div class="banner surprise"><div class="k">⏰ Время вышло!</div><div class="w" style="font-size:26px">Общее слово</div><p>Последнее слово могут угадать <b>все команды</b>. Кто первый — тому очко.</p></div>
@@ -1244,9 +1317,9 @@ VIEWS.aliasLast = () => {
 };
 VIEWS.aliasRes = () => {
   const A = S.al, tm = A.teams[A.t];
-  const pts = A.log.reduce((s, x) => s + (x.ok ? 1 : -S.opt.pen), 0) + (A.last === A.t ? 1 : 0);
+  const pts = A.log.reduce((s, x) => s + wpts(x), 0) + (A.last === A.t ? 1 : 0);
   app.innerHTML = `${top('Элиас', 'setup')}<h2>Итоги хода</h2><p class="muted small">Проверьте ответы: нажми на слово, чтобы поменять ✓ на ✗ и наоборот.</p>
-  <div class="list">${A.log.map((x, i) => `<button class="li res ${x.ok ? 'good' : 'bad'}" data-fix="${i}"><span>${esc(x.w)}</span><em>${x.ok ? '✓' : '✗'}</em></button>`).join('') || '<p class="muted">Ни одного слова.</p>'}</div>
+  <div class="list">${A.log.map((x, i) => `<button class="li res ${x.ok ? 'good' : 'bad'}" data-fix="${i}"><span>${x.g ? '⭐ ' : ''}${esc(x.w)}${x.g ? ' <small>(+3)</small>' : ''}</span><em>${x.ok ? '✓' : '✗'}</em></button>`).join('') || '<p class="muted">Ни одного слова.</p>'}</div>
   <div class="panel"><div class="small muted">Общее слово: <b>${esc(A.lastW)}</b></div><div class="chips">${A.teams.map((t, i) => `<button class="chip ${A.last === i ? 'on' : ''}" style="--c:${t.c}" data-last2="${i}">${esc(t.name)}</button>`).join('')}<button class="chip ${A.last === -1 ? 'on' : ''}" data-last2="-1">Никто</button></div></div>
   <div class="banner" style="--c:${tm.c}"><div class="k">${esc(tm.name)} получает</div><div class="w">${pts > 0 ? '+' : ''}${pts}</div>${A.last >= 0 && A.last !== A.t ? `<p>и +1 команде «${esc(A.teams[A.last].name)}» за общее слово</p>` : ''}</div><button class="btn" data-al-done>Записать очки</button>`;
 };
@@ -1261,11 +1334,11 @@ VIEWS.crocTurn = () => {
   const n = names(), who = n[S.cr.i % n.length];
   const win = Object.entries(S.cr.score).find(([, v]) => v >= S.opt.goal);
   if (win) { app.innerHTML = `${top('Крокодил', 'setup')}<div class="banner win"><div class="k">🏆 Победитель</div><div class="w">${esc(win[0])}</div></div>${board(S.cr.score)}<div class="dock"><button class="btn" data-start>Новая игра</button><button class="btn ghost" data-go="home">К играм</button></div>`; confetti(); return; }
-  app.innerHTML = `${top('Крокодил', 'setup')}<div class="stage" style="flex:0">${ICONS.croc.replace('<svg', '<svg width="96" height="96"')}</div><h2 style="text-align:center">Показывает ${esc(who)}</h2><p class="muted" style="text-align:center">Остальные — отвернитесь, пока ${esc(who)} смотрит слово.</p>${board(S.cr.score)}<button class="btn" data-croc-go>Показать слово и запустить таймер</button>`;
+  app.innerHTML = `${top('Крокодил', 'setup')}<div class="stage" style="flex:0">${ICONS.croc.replace('<svg', '<svg width="96" height="96"')}</div><h2 style="text-align:center">Показывает ${esc(who)}</h2><p class="muted" style="text-align:center">Остальные — отвернитесь, пока ${esc(who)} смотрит слово.</p>${chBox(turnCh(S.cr, S.cr.i, CROC_CH))}${board(S.cr.score)}<button class="btn" data-croc-go>Показать слово и запустить таймер</button>`;
 };
 VIEWS.crocPlay = () => {
   const T = S.timer, n = names(), who = n[S.cr.i % n.length];
-  app.innerHTML = `${topP('Крокодил')}${ring(T.left, T.total)}<div class="word">${cbadge(S.cr.cur.c)}<div class="small muted">Покажи без слов</div><div class="w" style="${fit(S.cr.cur.w, 50, 320)}">${esc(S.cr.cur.w)}</div></div>
+  app.innerHTML = `${topP('Крокодил')}${ring(T.left, T.total)}<div class="word">${cbadge(S.cr.cur.c)}<div class="small muted">${S.cr.chs && S.cr.chs[S.cr.i] ? '🎲 ' + esc(S.cr.chs[S.cr.i]) : 'Покажи без слов'}</div><div class="w" style="${fit(S.cr.cur.w, 50, 320)}">${esc(S.cr.cur.w)}</div></div>
   <div class="lbl">Кто угадал?</div><div class="chips">${n.filter(x => x !== who).map(x => `<button class="chip" data-guess="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <div class="row"><button class="btn no" data-croc-skip>Другое слово</button><button class="btn ghost" data-croc-none>Никто</button></div>${pauseOv()}`;
 };
@@ -1358,8 +1431,16 @@ VIEWS.mafEnd = () => {
 // ---- truth or dare
 function todDeck(kind) { return shuffle(selCats().flatMap(c => c.items[kind].map(w => ({ w, c })))); }
 function startTod() { S.td = { i: 0, card: null, t: todDeck('t'), d: todDeck('d') }; S.view = 'tod'; render(); }
+const BOTTLE = '<svg viewBox="0 0 40 120" width="44" height="132"><defs><linearGradient id="gBot" x1="0" x2="1"><stop offset="0" stop-color="#1f9d5c"/><stop offset=".45" stop-color="#5cf0a0"/><stop offset="1" stop-color="#127a45"/></linearGradient></defs><rect x="15" y="2" width="10" height="8" rx="2" fill="#ffcf3a"/><path d="M15 10h10v22c0 6 10 10 10 22v58a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6V54c0-12 10-16 10-22z" fill="url(#gBot)" stroke="#0c4a2a" stroke-width="2"/><rect x="8" y="62" width="24" height="26" rx="3" fill="#fff7ea"/><path d="M12 70h16M12 76h12M12 82h14" stroke="#e5452f" stroke-width="2.4" stroke-linecap="round"/><path d="M11 50v56" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg>';
 VIEWS.tod = () => {
-  const T = S.td, n = names(), who = n[T.i % n.length], m = S.opt.mode;
+  const T = S.td, n = names(), m = S.opt.mode, bottle = S.opt.who === 1;
+  if (bottle && T.picked == null) {
+    const R = 128;
+    app.innerHTML = `${top('Правда или действие', 'setup')}<h2 style="text-align:center">Кому выпадет?</h2><div class="spin-wrap"><div class="ring-names">${n.map((x, i) => { const a = (i / n.length) * 2 * Math.PI; return `<span class="pn" data-pi="${i}" style="left:calc(50% + ${Math.sin(a) * R}px);top:calc(50% - ${Math.cos(a) * R}px)">${esc(x)}</span>`; }).join('')}</div><div class="bottle" id="bottle" style="transform:translate(-50%,-50%) rotate(${T.ang || 0}deg)">${BOTTLE}</div></div>
+    <button class="btn" data-spin>🍾 Крутить бутылочку</button>`;
+    return;
+  }
+  const who = bottle ? n[T.picked] : n[T.i % n.length];
   app.innerHTML = `${top('Правда или действие', 'setup')}<div class="teamcall"><small>Ход</small><b>${esc(who)}</b></div>
   ${T.card ? `<div class="word ${T.card.kind === 'd' ? 'dark' : ''}">${cbadge(T.card.c)}<div class="small" style="opacity:.7">${T.card.kind === 't' ? 'Правда' : 'Действие'}</div><div class="w q">${esc(T.card.w)}</div></div>
     <div class="row"><button class="btn no" data-tod="${T.card.kind}">Другое</button><button class="btn" data-todnext>Готово, следующий</button></div>`
@@ -1495,14 +1576,14 @@ app.addEventListener('click', e => {
   if (d.loc) { const s = S.spy.crossed; s.has(d.loc) ? s.delete(d.loc) : s.add(d.loc); b.classList.toggle('x'); return; }
   if ('reveal' in d) { S.spy.reveal = true; if (S.spy.twist) confetti(); return render(); }
   // alias
-  if ('aliasGo' in d) { const A = S.al; A.log = []; A.cur = draw(A, 'deck'); beep(990, 0.12); S.view = 'aliasPlay'; startTimer(S.opt.sec, () => { const A = S.al; A.lastW = A.cur.w; A.last = -1; S.view = 'aliasLast'; render(); }); return render(); }
-  if (d.last) { const A = S.al; A.last = +d.last; A.cur = draw(A, 'deck'); S.view = 'aliasRes'; return render(); }
+  if ('aliasGo' in d) { const A = S.al; A.log = []; A.cur = aliasDraw(A); beep(990, 0.12); S.view = 'aliasPlay'; startTimer(S.opt.sec, () => { const A = S.al; A.lastW = A.cur.w; A.last = -1; S.view = 'aliasLast'; render(); }); return render(); }
+  if (d.last) { const A = S.al; A.last = +d.last; A.cur = aliasDraw(A); S.view = 'aliasRes'; return render(); }
   if (d.last2) { S.al.last = +d.last2; return render(); }
   if (d.al) { aliasMark(d.al === '1'); return; }
   if (d.fix) { const x = S.al.log[+d.fix]; x.ok = !x.ok; return render(); }
   if ('alDone' in d) {
     const A = S.al, tm = A.teams[A.t];
-    tm.score += A.log.reduce((s, x) => s + (x.ok ? 1 : -S.opt.pen), 0); tm.turns++; if (A.last >= 0) A.teams[A.last].score++; A.last = -1;
+    tm.score += A.log.reduce((s, x) => s + wpts(x), 0); tm.turns++; if (A.last >= 0) A.teams[A.last].score++; A.last = -1;
     A.t++;
     if (A.t >= A.teams.length) { A.t = 0; A.round++; const top2 = A.teams.map(t => t.score).sort((a, b) => b - a);
       if (top2[0] >= S.opt.goal && top2[0] !== top2[1]) { S.view = 'aliasWin'; render(); confetti(); return; } }
@@ -1539,7 +1620,12 @@ app.addEventListener('click', e => {
   if ('nvNext' in d) { const V = S.nv; V.sel.forEach(k => V.fingers[k] = Math.max(0, V.fingers[k] - 1)); V.sel = new Set(); V.cur = V.left.pop(); return render(); }
   // truth or dare
   if (d.tod) { const T = S.td, k = d.tod; if (!T[k].length) T[k] = todDeck(k); T.card = Object.assign({ kind: k }, T[k].pop()); return render(); }
-  if ('todnext' in d) { S.td.i++; S.td.card = null; return render(); }
+  if ('todnext' in d) { S.td.i++; S.td.card = null; S.td.picked = null; return render(); }
+  if ('spin' in d) { const T = S.td, n = names().length; if (T.spinning) return; T.spinning = true; let k = Math.floor(Math.random() * n); if (n > 1 && k === T.lastPick) k = (k + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    const base = Math.ceil((T.ang || 0) / 360) * 360, ang = base + 360 * (3 + Math.floor(Math.random() * 2)) + (k / n) * 360; T.ang = ang;
+    const el = document.getElementById('bottle'); b.disabled = true; beep(500, 0.08);
+    if (el) { el.style.transition = RM ? 'none' : 'transform 2.6s cubic-bezier(.15,.8,.2,1)'; el.style.transform = `translate(-50%,-50%) rotate(${ang}deg)`; }
+    setTimeout(() => { T.spinning = false; T.picked = k; T.lastPick = k; const p = document.querySelector(`[data-pi="${k}"]`); if (p) p.classList.add('hit'); beep(1200, 0.2); setTimeout(() => { if (S.view === 'tod') render(); }, 900); }, RM ? 50 : 2700); return; }
   // undercover
   if (d.kick) { S.un.out.add(+d.kick); S.un.last = +d.kick; return render(); }
 });
