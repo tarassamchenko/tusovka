@@ -655,6 +655,16 @@ SCENES.push(...SC(`
 Ребёнок в супермаркете лежит на полу и плачет, потому что ему не купили игрушку. || Ребёнок в супермаркете лежит на полу и плачет, потому что ему не купили шоколадку.
 Вечеринка в квартире: трое танцуют, один спит на диване, а сосед стучит в стену. || Вечеринка в квартире: трое танцуют, один спит на диване, а сосед звонит в дверь.
 `));
+Object.assign(MAF_ROLES, {
+  maf: ['Мафия', 'Ночью вместе с сообщниками выбирай жертву. Днём притворяйся мирным.'],
+  don: ['Дон', 'Глава мафии. Если мафия выбрала разных жертв — решает он. Ещё каждую ночь ищет комиссара.'],
+  man: ['Маньяк', 'Играет сам за себя и убивает каждую ночь. Побеждает, если останется один на один с мирным.'],
+  lov: ['Любовница', 'Ночью приходит к игроку: его не убьют, его выстрел не сработает, а днём у него алиби.'],
+  jes: ['Шут', 'Играет сам за себя. Побеждает, если днём выгонят именно его.'],
+  kam: ['Камикадзе', 'Играет за мирных. Если его выгонят днём — заберёт с собой любого игрока.']
+});
+MAF_TXT.lov = L('Мафия пришла за {name}, но дома никого не было — ночь прошла у любовницы.|За {name} пришли ночью, но дверь открыла любовница и сказала, что он(а) занят(а).|{name} всю ночь гулял(а) с любовницей по набережной — убийцы так и не нашли его(её).');
+MAF_TXT.mkill = L('Ночью по городу снова прошёл маньяк. Утром {name} нашли в парке с запиской: «Следующий — ты».|Маньяк не дремлет: {name} больше не придёт на работу. На стене — рисунок улыбающейся рожицы.|Соседи слышали странный смех в подъезде. Утром {name} не открыл(а) дверь… Почерк маньяка.');
 
 // dedupe all category lists
 Object.values(BANK).forEach(cs => cs.forEach(c => { if (Array.isArray(c.items)) { const seen = new Set(); c.items = c.items.filter(x => { const k = (Array.isArray(x) ? x.join('/') : x).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); } }));
@@ -998,6 +1008,16 @@ SCENES.push(...SC(`
 Дитина в супермаркеті лежить на підлозі й плаче, бо їй не купили іграшку. || Дитина в супермаркеті лежить на підлозі й плаче, бо їй не купили шоколадку.
 Вечірка в квартирі: троє танцюють, один спить на дивані, а сусід стукає в стіну. || Вечірка в квартирі: троє танцюють, один спить на дивані, а сусід дзвонить у двері.
 `));
+Object.assign(MAF_ROLES, {
+  maf: ['Мафія', 'Вночі разом зі спільниками обирай жертву. Вдень прикидайся мирним.'],
+  don: ['Дон', 'Голова мафії. Якщо мафія обрала різні жертви — вирішує він. Ще щоночі шукає комісара.'],
+  man: ['Маніяк', 'Грає сам за себе і вбиває щоночі. Перемагає, якщо залишиться сам на сам із мирним.'],
+  lov: ['Коханка', 'Вночі приходить до гравця: його не вб’ють, його постріл не спрацює, а вдень у нього алібі.'],
+  jes: ['Блазень', 'Грає сам за себе. Перемагає, якщо вдень виженуть саме його.'],
+  kam: ['Камікадзе', 'Грає за мирних. Якщо його виженуть вдень — забере з собою будь-якого гравця.']
+});
+MAF_TXT.lov = L('Мафія прийшла по {name}, але вдома нікого не було — ніч минула в коханки.|По {name} прийшли вночі, але двері відчинила коханка й сказала, що він(вона) зайнятий(а).|{name} всю ніч гуляв(ла) з коханкою набережною — вбивці так і не знайшли його(її).');
+MAF_TXT.mkill = L('Вночі містом знову пройшовся маніяк. Вранці {name} знайшли в парку із запискою: «Наступний — ти».|Маніяк не дрімає: {name} більше не прийде на роботу. На стіні — малюнок усміхненої пички.|Сусіди чули дивний сміх у під’їзді. Вранці {name} не відчинив(ла) двері… Почерк маніяка.');
 
 // dedupe all category lists
 Object.values(BANK).forEach(cs => cs.forEach(c => { if (Array.isArray(c.items)) { const seen = new Set(); c.items = c.items.filter(x => { const k = (Array.isArray(x) ? x.join('/') : x).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); } }));
@@ -1006,6 +1026,54 @@ return { BANK, SYL, BOMB_TOPICS, TEAM_NAMES, TEAM_COLORS, MAF_ROLES, ALIAS_CH, C
 })();
 // ================================================================ UI: русский → українська
 const UKD = {
+'Шут добился своего — его выгнали!':'Блазень домігся свого — його вигнали!',
+'Мафиози сразу видят на карте, кто их сообщники.':'Мафіозі одразу бачать на карті, хто їхні спільники.',
+'Телефон раздаёт роли: мафия, доктор, комиссар, мирные и, если хотите, особые роли. Ведущий не нужен.':'Телефон роздає ролі: мафія, лікар, комісар, мирні та, якщо хочете, особливі ролі. Ведучий не потрібен.',
+'Мирные выигрывают, когда вся мафия (и маньяк, если он есть) выбыла. Мафия — когда её столько же, сколько остальных.':'Мирні виграють, коли вся мафія (і маніяк, якщо він є) вибула. Мафія — коли її стільки ж, скільки решти.',
+'Дополнительные роли включаются в настройках: Дон, Маньяк, Любовница, Шут и Камикадзе. Описание каждой роли видно там же и на карте игрока.':'Додаткові ролі вмикаються в налаштуваннях: Дон, Маніяк, Коханка, Блазень і Камікадзе. Опис кожної ролі видно там само і на карті гравця.',
+'Мафия выбирает жертву по очереди (каждый видит, кого отметили сообщники, при разногласии решает Дон) или вместе: после круга все закрывают глаза, а мафия молча договаривается жестами.':'Мафія обирає жертву по черзі (кожен бачить, кого позначили спільники, у разі розбіжності вирішує Дон) або разом: після кола всі заплющують очі, а мафія мовчки домовляється жестами.',
+'После ночного круга все закрывают глаза, мафия открывает их, молча договаривается жестами и выбирает жертву на телефоне.':'Після нічного кола всі заплющують очі, мафія розплющує їх, мовчки домовляється жестами й обирає жертву на телефоні.',
+'Каждый мафиози в свой ход видит, кого уже отметили сообщники, и может присоединиться. Если выбрали разных — решает Дон, а без Дона большинство (при ничьей — жребий).':'Кожен мафіозі у свій хід бачить, кого вже позначили спільники, і може приєднатися. Якщо обрали різних — вирішує Дон, а без Дона більшість (при нічиїй — жереб).',
+'Ролей больше, чем игроков':'Ролей більше, ніж гравців',
+'часть ролей не попадёт в игру.':'частина ролей не потрапить у гру.',
+'Только мафия и мирные.':'Лише мафія та мирні.',
+'Роли в игре':'Ролі в грі',
+'Как мафия выбирает жертву':'Як мафія обирає жертву',
+'По очереди':'По черзі',
+'Вместе':'Разом',
+'Ты выбираешь первым — сообщники увидят твой выбор.':'Ти обираєш першим — спільники побачать твій вибір.',
+'Уже выбрали:':'Вже обрали:',
+'Ты Дон: твой выбор решающий.':'Ти Дон: твій вибір вирішальний.',
+'Если выберете разных — решает Дон.':'Якщо оберете різних — вирішує Дон.',
+'Если выберете разных — решает большинство, при ничьей — жребий.':'Якщо оберете різних — вирішує більшість, при нічиїй — жереб.',
+'Ты Дон: узнаешь, комиссар он или нет.':'Ти Дон: дізнаєшся, комісар він чи ні.',
+'Жертву мафия выберет вместе, когда круг закончится. Сейчас нажми любое имя.':'Жертву мафія обере разом, коли коло закінчиться. Зараз натисни будь-яке ім’я.',
+'Ты маньяк и играешь сам за себя. Убивай всех — и мафию, и мирных.':'Ти маніяк і граєш сам за себе. Вбивай усіх — і мафію, і мирних.',
+'К кому прийти?':'До кого прийти?',
+'Этого игрока не убьют этой ночью, его ночной выстрел не сработает, а днём у него алиби.':'Цього гравця не вб’ють цієї ночі, його нічний постріл не спрацює, а вдень у нього алібі.',
+'Нельзя к одному и тому же две ночи подряд':'Не можна до того самого дві ночі поспіль',
+'Ты шут: твоя цель — чтобы днём выгнали именно тебя. Сейчас нажми любое имя.':'Ти блазень: твоя мета — щоб удень вигнали саме тебе. Зараз натисни будь-яке ім’я.',
+'Если тебя выгонят днём — заберёшь кого-то с собой. Сейчас нажми любое имя.':'Якщо тебе виженуть удень — забереш когось із собою. Зараз натисни будь-яке ім’я.',
+'не комиссар':'не комісар',
+'КОМИССАР':'КОМІСАР',
+'Мафия сделала выбор.':'Мафія зробила вибір.',
+'Мафия, закройте глаза.':'Мафіє, заплющте очі.',
+'Когда все будут готовы — открывайте глаза, наступает утро.':'Коли всі будуть готові — розплющуйте очі, настає ранок.',
+'Наступает утро':'Настає ранок',
+'Все закрывают глаза.':'Усі заплющують очі.',
+'Мафия, проснитесь!':'Мафіє, прокиньтеся!',
+'Положите телефон в центр. Мафия открывает глаза, молча договаривается жестами и выбирает жертву. Остальные не подглядывают!':'Покладіть телефон у центр. Мафія розплющує очі, мовчки домовляється жестами й обирає жертву. Решта не підглядає!',
+'Мы договорились — выбрать':'Ми домовилися — обрати',
+'Кого убивает мафия?':'Кого вбиває мафія?',
+'Нажмите на имя жертвы.':'Натисніть на ім’я жертви.',
+'алиби':'алібі',
+'Камикадзе!':'Камікадзе!',
+'был(а) камикадзе и забирает с собой одного игрока.':'був(ла) камікадзе і забирає з собою одного гравця.',
+'выбирай:':'обирай:',
+'Камикадзе забрал(а) с собой':'Камікадзе забрав(ла) з собою',
+'Маньяк победил!':'Маніяк переміг!',
+'Шут победил!':'Блазень переміг!',
+' (Дон)':' (Дон)',
 'Каждый получает описание ситуации. У чужака что-то отличается: люди, место, обстановка или действие — найди, что именно!':'Кожен отримує опис ситуації. У чужинця щось відрізняється: люди, місце, обстановка чи дія — знайди, що саме!',
 'Шпион пытается по вопросам и ответам понять слово и не выдать себя.':'Шпигун намагається з питань і відповідей зрозуміти слово й не видати себе.',
 'Каждый получает описание ситуации с деталями. У чужака одна деталь отличается — найди её!':'Кожен отримує опис ситуації з деталями. У чужинця одна деталь відрізняється — знайди її!',
@@ -1798,7 +1866,7 @@ const RULES = {
   spy: ['Каждый по очереди смотрит свою карту: там слово (место, фильм, еда — зависит от категории) и, если включено, роль. У шпиона — «Ты шпион» и название категории.', 'Игроки задают друг другу вопросы о слове, не называя его прямо.', 'Шпион пытается по вопросам и ответам понять слово и не выдать себя.', 'Когда время выйдет — голосуйте, кто шпион. Шпион может в любой момент назвать слово и выиграть, если угадал.', 'Режим «Сюрприз» 🎁 — а это сюрприз!'],
   alias: ['Придумайте команды (сколько угодно, минимум 2) — дайте им названия.', 'Команды ходят по очереди. Один из команды объясняет слова, остальные угадывают. Объясняющий меняется каждый ход.', 'Нельзя называть слово и однокоренные. Угадали — «Угадал», не получается — «Пропуск».', 'После хода можно поправить ответы. Побеждает команда, которая первой набрала нужные очки (проверка в конце круга).'],
   croc: ['Показывающий видит слово и изображает его жестами — без звуков и букв.', 'Кто угадал — получает очко, показавший тоже получает очко.', 'Дальше показывает следующий игрок.', 'Играйте до нужного счёта.'],
-  maf: ['Телефон раздаёт роли: мафия, доктор, комиссар и мирные. Ведущий не нужен.', 'Ночью телефон идёт по кругу. Каждый открывает свой экран и делает ход: мафия выбирает жертву, доктор — кого спасти, комиссар — кого проверить, мирные просто нажимают любое имя, чтобы никто не догадался по поведению.', 'Утром телефон объявляет, что случилось ночью. Днём все спорят и голосуют, кого посадить.', 'Мирные выигрывают, когда вся мафия поймана. Мафия — когда её столько же, сколько остальных.'],
+  maf: ['Телефон раздаёт роли: мафия, доктор, комиссар, мирные и, если хотите, особые роли. Ведущий не нужен. Мафиози сразу видят на карте, кто их сообщники.', 'Ночью телефон идёт по кругу. Каждый открывает свой экран и делает ход: мафия выбирает жертву, доктор — кого спасти, комиссар — кого проверить, мирные просто нажимают любое имя, чтобы никто не догадался по поведению.', 'Утром телефон объявляет, что случилось ночью. Днём все спорят и голосуют, кого посадить.', 'Мирные выигрывают, когда вся мафия (и маньяк, если он есть) выбыла. Мафия — когда её столько же, сколько остальных.', 'Дополнительные роли включаются в настройках: Дон, Маньяк, Любовница, Шут и Камикадзе. Описание каждой роли видно там же и на карте игрока.', 'Мафия выбирает жертву по очереди (каждый видит, кого отметили сообщники, при разногласии решает Дон) или вместе: после круга все закрывают глаза, а мафия молча договаривается жестами.'],
   bomb: ['Телефон показывает слог или тему и тикает. Когда бомба взорвётся — неизвестно.', 'Держащий телефон называет слово со слогом (или из темы) и передаёт телефон соседу. Повторять слова нельзя.', 'У кого бомба взорвалась — теряет жизнь. Без жизней — выбывает.', 'Последний выживший побеждает.'],
   head: ['Игрок прикладывает телефон экраном наружу ко лбу — он не видит слово, остальные видят.', 'Он задаёт вопросы «Я человек?», «Я из мультика?», остальные отвечают только «да» или «нет».', 'Угадал — остальные жмут «Угадал», не идёт — «Пропуск».', 'За ход считаются угаданные слова, потом телефон переходит к следующему.'],
   whous: ['Читается вопрос «Кто из нас скорее всего…».', 'На счёт «три» все одновременно показывают пальцем на одного игрока.', 'У кого больше всех пальцев — получает звезду (отметьте его).', 'Можно обсуждать, почему именно он :)'],
@@ -1808,7 +1876,7 @@ const RULES = {
 };
 const freshTeams = () => shuffle(TEAM_NAMES).slice(0, 2);
 const safeCats = g => BANK[g].filter(c => !c.adult).map(c => c.id);
-const DEF = () => ({ draw: { sec: 90, goal: 10, cats: ['easy', 'animals', 'food'] }, taboo: { sec: 60, goal: 30, teams: freshTeams() }, hum: { sec: 45, goal: 10, cats: ['world', 'kids', 'local'] }, mission: { min: 15 }, sync: { goal: 10 }, hat: { sec: 60, words: 40, cats: ['easy', 'films', 'celebs'], teams: freshTeams() }, codes: { cats: ['easy'] }, wave: { goal: 10, teams: freshTeams() }, imp: {}, five: { goal: 10 }, spy: { spies: 1, min: 7, roles: 1, surprise: 0, cats: ['places'] }, alias: { sec: 60, goal: 30, pen: 0, chal: 0, gold: 1, cats: ['easy', 'films', 'memes'], teams: freshTeams() }, croc: { sec: 90, chal: 0, goal: 10, cats: ['easy', 'act', 'animals'] }, und: { spies: 1, white: 0, cats: safeCats('und') }, maf: { maf: 0, doc: 1, det: 1, show: 1 }, tod: { mode: 0, who: 0, cats: ['classic', 'fun'] }, bomb: { mode: 0, lives: 3 }, head: { sec: 60, cats: ['cartoon', 'heroes', 'celebs'] }, whous: { cats: ['classic', 'fun'] }, never: { lives: 5, cats: ['classic', 'shame'] } });
+const DEF = () => ({ draw: { sec: 90, goal: 10, cats: ['easy', 'animals', 'food'] }, taboo: { sec: 60, goal: 30, teams: freshTeams() }, hum: { sec: 45, goal: 10, cats: ['world', 'kids', 'local'] }, mission: { min: 15 }, sync: { goal: 10 }, hat: { sec: 60, words: 40, cats: ['easy', 'films', 'celebs'], teams: freshTeams() }, codes: { cats: ['easy'] }, wave: { goal: 10, teams: freshTeams() }, imp: {}, five: { goal: 10 }, spy: { spies: 1, min: 7, roles: 1, surprise: 0, cats: ['places'] }, alias: { sec: 60, goal: 30, pen: 0, chal: 0, gold: 1, cats: ['easy', 'films', 'memes'], teams: freshTeams() }, croc: { sec: 90, chal: 0, goal: 10, cats: ['easy', 'act', 'animals'] }, und: { spies: 1, white: 0, cats: safeCats('und') }, maf: { maf: 0, doc: 1, det: 1, don: 0, man: 0, lov: 0, jes: 0, kam: 0, mode: 0, show: 1 }, tod: { mode: 0, who: 0, cats: ['classic', 'fun'] }, bomb: { mode: 0, lives: 3 }, head: { sec: 60, cats: ['cartoon', 'heroes', 'celebs'] }, whous: { cats: ['classic', 'fun'] }, never: { lives: 5, cats: ['classic', 'shame'] } });
 
 // ---------------------------------------------------------------- categories
 const catSize = c => Array.isArray(c.items) ? c.items.length : c.items.t ? c.items.t.length + c.items.d.length : Object.keys(c.items).length;
@@ -1829,7 +1897,7 @@ const VIEWS = {};
 let lastKey = '';
 function render() {
   const f = VIEWS[S.view]; if (!f) return; f();
-  const key = S.view + '|' + (S.view === 'deal' ? S.deal.i + (S.deal.seen ? 's' : '') : '') + (S.view === 'mafNight' && S.mf ? S.mf.k + (S.mf.open ? 'o' : '') : '');
+  const key = S.view + '|' + (S.view === 'deal' ? S.deal.i + (S.deal.seen ? 's' : '') : '') + (S.view === 'mafNight' && S.mf ? S.mf.k + (S.mf.open ? 'o' : '') + (S.mf.step || '') : '');
   if (key !== lastKey) { lastKey = key; [...app.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 10))); app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter'); window.scrollTo(0, 0); }
 }
 VIEWS.home = () => {
@@ -1872,7 +1940,14 @@ VIEWS.setup = () => {
   if (S.game === 'five') body = `<div class="lbl">Играем до</div>${chips('goal', [[5, '5'], [10, '10'], [15, '15']], O.goal)}`;
   if (S.game === 'croc') body = `<div class="lbl">Время на показ</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}<div class="lbl">Челленджи 🎲</div>${chips('chal', [[0, 'Выкл'], [1, 'Иногда'], [2, 'Каждый ход']], O.chal)}<div class="lbl">Играем до</div>${chips('goal', [[5, '5'], [10, '10'], [15, '15']], O.goal)}${catPicker()}`;
   if (S.game === 'und') body = `<div class="lbl">Режим</div>${chips('scene', [[0, 'Слова'], [1, 'Ситуации 🎬']], O.scene)}${O.scene ? '<p class="note">Каждый получает описание ситуации. У чужака что-то отличается: люди, место, обстановка или действие — найди, что именно!</p>' : ''}<div class="lbl">Чужаков</div>${chips('spies', [[1, '1'], [2, '2']], O.spies)}<div class="lbl">Мистер Белый (без слова)</div>${chips('white', [[0, 'Нет'], [1, 'Да']], O.white)}${O.scene ? '' : catPicker()}`;
-  if (S.game === 'maf') body = `<div class="lbl">Мафиози</div>${chips('maf', [[0, 'Авто'], [1, '1'], [2, '2'], [3, '3']], O.maf)}<div class="lbl">Доктор</div>${chips('doc', [[1, 'Есть'], [0, 'Нет']], O.doc)}<div class="lbl">Комиссар</div>${chips('det', [[1, 'Есть'], [0, 'Нет']], O.det)}<div class="lbl">Показывать роль выгнанного днём</div>${chips('show', [[1, 'Да'], [0, 'Нет']], O.show)}`;
+  if (S.game === 'maf') { const np = names().length, need = mafRoleList(np).length;
+    body = `<div class="lbl">Мафиози</div>${chips('maf', [[0, 'Авто'], [1, '1'], [2, '2'], [3, '3']], O.maf)}
+    <div class="lbl">Роли в игре</div><div class="chips">${MAF_EXTRA.map(r => `<button class="chip ${O[r] ? 'on' : ''}" data-mrole="${r}">${{ don: '🎩 ', doc: '💉 ', det: '🔍 ', man: '🔪 ', lov: '💋 ', jes: '🃏 ', kam: '💥 ' }[r]}${MAF_ROLES[r][0]}</button>`).join('')}</div>
+    <p class="muted" style="font-size:14px;margin-top:6px">${MAF_EXTRA.filter(r => O[r]).map(r => `<b>${MAF_ROLES[r][0]}</b> — ${MAF_ROLES[r][1]}`).join('<br>') || 'Только мафия и мирные.'}</p>
+    ${need > np ? `<p class="muted" style="color:#e03a3a;font-size:14px">Ролей больше, чем игроков (${need} из ${np}) — часть ролей не попадёт в игру.</p>` : ''}
+    <div class="lbl">Как мафия выбирает жертву</div>${chips('mode', [[0, 'По очереди'], [1, 'Вместе']], O.mode || 0)}
+    <p class="muted" style="font-size:14px;margin-top:6px">${O.mode ? 'После ночного круга все закрывают глаза, мафия открывает их, молча договаривается жестами и выбирает жертву на телефоне.' : 'Каждый мафиози в свой ход видит, кого уже отметили сообщники, и может присоединиться. Если выбрали разных — решает Дон, а без Дона большинство (при ничьей — жребий).'}</p>
+    <div class="lbl">Показывать роль выгнанного днём</div>${chips('show', [[1, 'Да'], [0, 'Нет']], O.show)}`; }
   if (S.game === 'tod') body = `<div class="lbl">Кто ходит</div>${chips('who', [[0, 'По кругу'], [1, 'Бутылочка 🍾']], O.who)}<div class="lbl">Задания</div>${chips('mode', [[0, 'Всё вперемешку'], [1, 'Только правда'], [2, 'Только действия']], O.mode)}${catPicker()}`;
   if (S.game === 'bomb') body = `<div class="lbl">Задание</div>${chips('mode', [[0, 'Слог'], [1, 'Тема'], [2, 'Вперемешку']], O.mode)}<div class="lbl">Жизней</div>${chips('lives', [[1, '1'], [2, '2'], [3, '3']], O.lives)}`;
   if (S.game === 'head') body = `<div class="lbl">Время на игрока</div>${chips('sec', [[60, '60 с'], [90, '90 с'], [120, '2 мин']], O.sec)}${catPicker()}`;
@@ -2051,47 +2126,102 @@ VIEWS.undEnd = () => {
   confetti();
 };
 // ---- mafia (no host)
+const isMaf = r => r === 'maf' || r === 'don';
+const MAF_EXTRA = ['don', 'doc', 'det', 'man', 'lov', 'jes', 'kam'];
 function mafCount(n) { return S.opt.maf || (n >= 9 ? 3 : n >= 6 ? 2 : 1); }
+function mafRoleList(n) {
+  const O = S.opt, m = mafCount(n), roles = [];
+  for (let k = 0; k < m; k++) roles.push(k === 0 && O.don ? 'don' : 'maf');
+  ['doc', 'det', 'man', 'lov', 'jes', 'kam'].forEach(r => { if (O[r]) roles.push(r); });
+  return roles;
+}
 function startMaf() {
-  const n = names(), m = mafCount(n.length);
-  const roles = Array(m).fill('maf'); if (S.opt.doc) roles.push('doc'); if (S.opt.det) roles.push('det');
+  const n = names(), roles = mafRoleList(n.length);
   while (roles.length < n.length) roles.push('civ');
-  const R = shuffle(roles.slice(0, n.length)); if (!R.includes('maf')) R[0] = 'maf';
-  const cards = R.map(r => ({ k: 'Твоя роль', w: MAF_ROLES[r][0], r: MAF_ROLES[r][1], dark: r === 'maf' }));
-  S.mf = { roles: R, alive: new Set(n.keys()), night: 1, lastDoc: null };
+  const R = shuffle(roles.slice(0, n.length)); if (!R.some(isMaf)) R[0] = 'maf';
+  const cards = R.map((r, i) => {
+    const mates = isMaf(r) ? R.map((x, j) => isMaf(x) && j !== i ? n[j] + (x === 'don' ? ' (Дон)' : '') : null).filter(Boolean) : [];
+    return { k: 'Твоя роль', w: MAF_ROLES[r][0], r: MAF_ROLES[r][1] + (mates.length ? ' Твои сообщники: ' + mates.join(', ') + '.' : ''), dark: isMaf(r) || r === 'man' };
+  });
+  S.mf = { roles: R, alive: new Set(n.keys()), night: 1, lastDoc: null, lastLov: null, alibi: null, mode: S.opt.mode || 0 };
   S.deal = { i: 0, cards, open: false, seen: false, after: 'mafNight' };
   S.view = 'deal'; render();
 }
-function mafWin() { const M = S.mf; const a = [...M.alive]; const maf = a.filter(i => M.roles[i] === 'maf').length; return maf === 0 ? 'civ' : maf >= a.length - maf ? 'maf' : null; }
-function mafBeginNight() { const M = S.mf; M.intro = null; M.order = [...M.alive]; M.k = 0; M.open = false; M.done = false; M.votes = {}; M.save = null; M.check = null; S.view = 'mafNight'; render(); }
+function mafWin() {
+  const M = S.mf; if (M.jest) return 'jes';
+  const a = [...M.alive], maf = a.filter(i => isMaf(M.roles[i])).length, man = a.some(i => M.roles[i] === 'man');
+  if (!maf && !man) return 'civ';
+  if (man && !maf && a.length <= 2) return 'man';
+  if (maf && maf >= a.length - maf) return 'maf';
+  return null;
+}
+function mafBeginNight() { const M = S.mf; Object.assign(M, { intro: null, order: [...M.alive], k: 0, open: false, done: false, step: 0, marks: {}, save: null, check: null, dcheck: null, mkill: null, lov: null, tkill: null, tOpen: false, tDone: false }); S.view = 'mafNight'; render(); }
 const MOON = '<svg viewBox="0 0 120 120" width="120" height="120" class="float"><circle cx="60" cy="60" r="44" style="fill:var(--on)"/><circle cx="78" cy="48" r="40" style="fill:var(--bg)"/><circle cx="20" cy="22" r="2" style="fill:var(--on)"/><circle cx="100" cy="90" r="1.6" style="fill:var(--on)"/><circle cx="96" cy="20" r="1.2" style="fill:var(--on)"/></svg>';
+const mafAliveMaf = () => [...S.mf.alive].filter(i => isMaf(S.mf.roles[i]));
 VIEWS.mafNight = () => {
   const M = S.mf, n = names();
   if (M.order === undefined) { mafBeginNight(); return; }
-  if (M.k >= M.order.length) { mafResolve(); return; }
-  const i = M.order[M.k], role = M.roles[i];
-  if (!M.open) { app.innerHTML = `${top('Мафия · ночь ' + M.night, 'setup')}<div class="stage">${MOON}${M.k === 0 ? `<p class="story">${M.intro || (M.intro = pick(MAF_TXT.night))}</p>` : ''}<h2 style="text-align:center">Город спит.<br>Телефон у: ${esc(n[i])}</h2><p class="muted" style="text-align:center">Остальные — закройте глаза или отвернитесь.</p></div><button class="btn" data-mopen>Я ${esc(n[i])}, открыть</button>`; return; }
-  const others = [...M.alive].filter(j => j !== i || role === 'doc');
-  let title, hint, act;
-  if (role === 'maf') { const mates = [...M.alive].filter(j => j !== i && M.roles[j] === 'maf'); title = 'Кого убить?'; hint = mates.length ? `Твои сообщники: ${mates.map(j => esc(n[j])).join(', ')}. Выбирайте одну цель.` : 'Ты единственный мафиози.'; act = 'kill'; }
-  else if (role === 'doc') { title = 'Кого спасти?'; hint = M.lastDoc != null ? `Нельзя лечить одного и того же две ночи подряд (${esc(n[M.lastDoc])}).` : 'Выбери, кого вылечить этой ночью.'; act = 'save'; }
+  if (M.k >= M.order.length) { if (M.mode && mafAliveMaf().length && !M.tDone) { S.view = 'mafTogether'; return render(); } mafResolve(); return; }
+  const i = M.order[M.k], role = M.roles[i], T = 'Мафия · ночь ' + M.night;
+  if (!M.open) { app.innerHTML = `${top(T, 'setup')}<div class="stage">${MOON}${M.k === 0 ? `<p class="story">${M.intro || (M.intro = pick(MAF_TXT.night))}</p>` : ''}<h2 style="text-align:center">Город спит.<br>Телефон у: ${esc(n[i])}</h2><p class="muted" style="text-align:center">Остальные — закройте глаза или отвернитесь.</p></div><button class="btn" data-mopen>Я ${esc(n[i])}, открыть</button>`; return; }
+  if (role === 'don' && M.mode && !M.step) M.step = 1;
+  let others = [...M.alive].filter(j => j !== i || role === 'doc');
+  let title, hint, act, dis = null;
+  const sleep = (h) => { title = 'Ты спишь'; hint = h; act = 'none'; };
+  if (isMaf(role) && !(role === 'don' && M.step === 1) && !M.mode) {
+    const mates = mafAliveMaf().filter(j => j !== i), don = mates.find(j => M.roles[j] === 'don');
+    const marks = Object.entries(M.marks).map(([a, t]) => `${esc(n[a])} → <b>${esc(n[t])}</b>`);
+    title = 'Кого убить?'; act = 'kill';
+    hint = !mates.length ? 'Ты единственный мафиози.' : `Твои сообщники: ${mates.map(j => esc(n[j]) + (M.roles[j] === 'don' ? ' (Дон)' : '')).join(', ')}.<br>${marks.length ? 'Уже выбрали: ' + marks.join(', ') + '.' : 'Ты выбираешь первым — сообщники увидят твой выбор.'}<br>${role === 'don' ? 'Ты Дон: твой выбор решающий.' : don != null ? 'Если выберете разных — решает Дон.' : 'Если выберете разных — решает большинство, при ничьей — жребий.'}`;
+    others = others.filter(j => !isMaf(M.roles[j]));
+  }
+  else if (role === 'don') { title = 'Кого проверить?'; hint = 'Ты Дон: узнаешь, комиссар он или нет.'; act = 'dcheck'; others = others.filter(j => !isMaf(M.roles[j])); }
+  else if (isMaf(role)) sleep('Жертву мафия выберет вместе, когда круг закончится. Сейчас нажми любое имя.');
+  else if (role === 'doc') { title = 'Кого спасти?'; hint = M.lastDoc != null ? `Нельзя лечить одного и того же две ночи подряд (${esc(n[M.lastDoc])}).` : 'Выбери, кого вылечить этой ночью.'; act = 'save'; dis = M.lastDoc; }
   else if (role === 'det') { title = 'Кого проверить?'; hint = 'Узнаешь, мафия он или нет.'; act = 'check'; }
-  else { title = 'Ты спишь'; hint = 'Нажми любое имя — просто чтобы никто не понял, что ты мирный.'; act = 'none'; }
+  else if (role === 'man') { title = 'Кого убить?'; hint = 'Ты маньяк и играешь сам за себя. Убивай всех — и мафию, и мирных.'; act = 'mkill'; }
+  else if (role === 'lov') { title = 'К кому прийти?'; hint = 'Этого игрока не убьют этой ночью, его ночной выстрел не сработает, а днём у него алиби.' + (M.lastLov != null ? ` Нельзя к одному и тому же две ночи подряд (${esc(n[M.lastLov])}).` : ''); act = 'lov'; dis = M.lastLov; }
+  else if (role === 'jes') sleep('Ты шут: твоя цель — чтобы днём выгнали именно тебя. Сейчас нажми любое имя.');
+  else if (role === 'kam') sleep('Если тебя выгонят днём — заберёшь кого-то с собой. Сейчас нажми любое имя.');
+  else sleep('Нажми любое имя — просто чтобы никто не понял, что ты мирный.');
   if (M.done) {
     let res = 'Готово. Закрой экран и передай телефон.';
-    if (role === 'det' && M.check != null) res = `${esc(n[M.check])} — ${M.roles[M.check] === 'maf' ? '<b>МАФИЯ</b>' : 'не мафия'}.`;
-    app.innerHTML = `${top('Мафия · ночь ' + M.night, 'setup')}<div class="stage"><div class="banner" style="width:100%"><div class="k">${esc(MAF_ROLES[role][0])}</div><p style="font-size:20px">${res}</p></div></div><button class="btn" data-mnext>Закрыть и передать</button>`; return;
+    if (role === 'det' && M.check != null) res = `${esc(n[M.check])} — ${isMaf(M.roles[M.check]) ? '<b>МАФИЯ</b>' : 'не мафия'}.`;
+    if (role === 'don' && M.dcheck != null) res = `${esc(n[M.dcheck])} — ${M.roles[M.dcheck] === 'det' ? '<b>КОМИССАР</b>' : 'не комиссар'}.`;
+    app.innerHTML = `${top(T, 'setup')}<div class="stage"><div class="banner" style="width:100%"><div class="k">${esc(MAF_ROLES[role][0])}</div><p style="font-size:20px">${res}</p></div></div><button class="btn" data-mnext>Закрыть и передать</button>`; return;
   }
-  app.innerHTML = `${top('Мафия · ночь ' + M.night, 'setup')}<h2>${title}</h2><p class="muted">${hint}</p>
-  <div class="list">${others.map(j => `<button class="li" data-mt="${j}" data-act="${act}" ${act === 'save' && j === M.lastDoc ? 'disabled style="opacity:.4"' : ''}><span>${esc(n[j])}${j === i ? ' (ты)' : ''}</span>${role === 'maf' && M.votes[j] ? `<em>голосов: ${M.votes[j]}</em>` : ''}</button>`).join('')}</div>`;
+  app.innerHTML = `${top(T, 'setup')}<h2>${title}</h2><p class="muted">${hint}</p>
+  <div class="list">${others.map(j => `<button class="li" data-mt="${j}" data-act="${act}" ${j === dis && act !== 'none' ? 'disabled style="opacity:.4"' : ''}><span>${esc(n[j])}${j === i ? ' (ты)' : ''}</span></button>`).join('')}</div>`;
+};
+VIEWS.mafTogether = () => {
+  const M = S.mf, n = names(), T = 'Мафия · ночь ' + M.night;
+  if (M.tkill != null) { app.innerHTML = `${top(T, 'setup')}<div class="stage">${MOON}<h2 style="text-align:center">Мафия сделала выбор.<br>Мафия, закройте глаза.</h2><p class="muted" style="text-align:center">Когда все будут готовы — открывайте глаза, наступает утро.</p></div><button class="btn" data-mtdone>Наступает утро</button>`; return; }
+  if (!M.tOpen) { app.innerHTML = `${top(T, 'setup')}<div class="stage">${MOON}<h2 style="text-align:center">Все закрывают глаза.<br>Мафия, проснитесь!</h2><p class="muted" style="text-align:center">Положите телефон в центр. Мафия открывает глаза, молча договаривается жестами и выбирает жертву. Остальные не подглядывают!</p></div><button class="btn" data-mtopen>Мы договорились — выбрать</button>`; return; }
+  app.innerHTML = `${top(T, 'setup')}<h2>Кого убивает мафия?</h2><p class="muted">Нажмите на имя жертвы.</p>
+  <div class="list">${[...M.alive].filter(j => !isMaf(M.roles[j])).map(j => `<button class="li" data-mtk="${j}"><span>${esc(n[j])}</span></button>`).join('')}</div>`;
 };
 function mafResolve() {
-  const M = S.mf, n = names(), v = Object.entries(M.votes); let victim = null;
-  if (v.length) { const max = Math.max(...v.map(x => x[1])); victim = +pick(v.filter(x => x[1] === max))[0]; }
-  M.lastDoc = M.save;
+  const M = S.mf, n = names(), lov = M.lov;
+  let mt = null;
+  if (M.mode) { mt = M.tkill; if (lov != null && isMaf(M.roles[lov]) && mafAliveMaf().length === 1) mt = null; }
+  else {
+    const marks = Object.entries(M.marks).filter(([a]) => +a !== lov);
+    const don = marks.find(([a]) => M.roles[+a] === 'don');
+    if (don) mt = +don[1];
+    else if (marks.length) { const c = {}; marks.forEach(([, t]) => c[t] = (c[t] || 0) + 1); const max = Math.max(...Object.values(c)); mt = +pick(Object.keys(c).filter(t => c[t] === max)); }
+  }
+  const kt = M.mkill != null && M.mkill !== undefined && lov !== [...M.alive].find(j => M.roles[j] === 'man') ? M.mkill : null;
   const tell = (k, name) => pick(MAF_TXT[k]).split('{name}').join('<b>' + esc(name || '') + '</b>');
-  M.morning = victim == null ? tell('quiet') : victim === M.save ? tell('save', n[victim]) : tell('kill', n[victim]);
-  if (victim != null && victim !== M.save) M.alive.delete(victim);
+  const out = [], dead = [];
+  [[mt, 'kill'], [kt, 'mkill']].forEach(([t, k]) => {
+    if (t == null || out.some(o => o[0] === t)) return;
+    if (t === lov) out.push([t, tell('lov', n[t])]);
+    else if (t === M.save) out.push([t, tell('save', n[t])]);
+    else { out.push([t, tell(k, n[t])]); dead.push(t); }
+  });
+  dead.forEach(t => M.alive.delete(t));
+  M.morning = out.length ? out.map(o => o[1]).join('<br><br>') : tell('quiet');
+  M.lastDoc = M.save; M.lastLov = lov; M.alibi = lov != null && M.alive.has(lov) ? lov : null;
   M.order = undefined; S.view = mafWin() ? 'mafEnd' : 'mafMorning'; render();
 }
 VIEWS.mafMorning = () => { const M = S.mf; app.innerHTML = `${top('Мафия · утро', 'setup')}<div class="stage"><svg viewBox="0 0 120 120" width="120" height="120" class="spin"><circle cx="60" cy="60" r="30" fill="#ffcf3a"/>${[...Array(8).keys()].map(k => `<rect x="57" y="8" width="6" height="16" rx="3" fill="#ffcf3a" transform="rotate(${k * 45} 60 60)"/>`).join('')}</svg>
@@ -2099,13 +2229,18 @@ VIEWS.mafMorning = () => { const M = S.mf; app.innerHTML = `${top('Мафия ·
 VIEWS.mafDay = () => {
   const M = S.mf, n = names();
   app.innerHTML = `${top('Мафия · день ' + M.night, 'setup')}<h2>Кого выгоняем?</h2><p class="muted">Обсудите и проголосуйте. Нажмите на того, кого выгоняете, или пропустите день.</p>
-  <div class="list">${n.map((x, i) => `<button class="li ${M.alive.has(i) ? '' : 'out'}" data-exec="${i}" ${M.alive.has(i) ? '' : 'disabled'}><span>${esc(x)}</span>${M.alive.has(i) ? '' : '<em>выбыл</em>'}</button>`).join('')}</div>
+  <div class="list">${n.map((x, i) => { const al = M.alive.has(i), ab = al && i === M.alibi; return `<button class="li ${al ? '' : 'out'}" data-exec="${i}" ${al && !ab ? '' : 'disabled'} ${ab ? 'style="opacity:.5"' : ''}><span>${esc(x)}</span>${al ? ab ? '<em>алиби</em>' : '' : '<em>выбыл</em>'}</button>`; }).join('')}</div>
   <button class="btn ghost" data-exec="-1">Никого — наступает ночь</button>`;
+};
+VIEWS.mafKam = () => {
+  const M = S.mf, n = names();
+  app.innerHTML = `${top('Мафия · день ' + M.night, 'setup')}<h2>💥 Камикадзе!</h2><p class="muted"><b>${esc(n[M.kam])}</b> был(а) камикадзе и забирает с собой одного игрока. ${esc(n[M.kam])}, выбирай:</p>
+  <div class="list">${[...M.alive].map(j => `<button class="li" data-kam="${j}"><span>${esc(n[j])}</span></button>`).join('')}</div>`;
 };
 VIEWS.mafExec = () => { app.innerHTML = `${top('Мафия', 'setup')}<div class="stage">${MOON}<div class="banner" style="width:100%"><p style="font-size:20px">${S.mf.morning}</p></div></div><button class="btn" data-mnight>Наступает ночь</button>`; };
 VIEWS.mafEnd = () => {
   const M = S.mf, n = names(), w = mafWin();
-  app.innerHTML = `${top('Мафия', 'setup')}<div class="banner win"><div class="k">Игра окончена</div><div class="w">${w === 'civ' ? 'Мирные победили!' : 'Мафия победила!'}</div><p>${M.morning || ''}</p></div>
+  app.innerHTML = `${top('Мафия', 'setup')}<div class="banner win"><div class="k">Игра окончена</div><div class="w">${{ civ: 'Мирные победили!', maf: 'Мафия победила!', man: 'Маньяк победил!', jes: 'Шут победил!' }[w]}</div><p>${M.morning || ''}</p></div>
   <div class="panel">${n.map((x, i) => `<div class="mini"><span>${esc(x)}${M.alive.has(i) ? '' : ' ✝'}</span><span>${MAF_ROLES[M.roles[i]][0]}</span></div>`).join('')}</div>
   <div class="dock"><button class="btn" data-start>Новая партия</button><button class="btn ghost" data-go="home">К играм</button></div>`;
   confetti();
@@ -2522,14 +2657,26 @@ app.addEventListener('click', e => {
   if ('crocNone' in d) { stopTick(); S.cr.i++; S.view = 'crocTurn'; return render(); }
   // mafia
   if ('mopen' in d) { S.mf.open = true; return render(); }
-  if (d.mt) { const M = S.mf, j = +d.mt; if (d.act === 'kill') M.votes[j] = (M.votes[j] || 0) + 1; if (d.act === 'save') M.save = j; if (d.act === 'check') M.check = j; M.done = true; return render(); }
-  if ('mnext' in d) { const M = S.mf; M.k++; M.open = false; M.done = false; return render(); }
-  if (d.exec) { const M = S.mf, n = names(), j = +d.exec;
-    if (j >= 0) { M.alive.delete(j); M.morning = pick(MAF_TXT.exec).split('{name}').join('<b>' + esc(n[j]) + '</b>') + (S.opt.show ? ` <br>Это был(а) <b>${MAF_ROLES[M.roles[j]][0].toLowerCase()}</b>.` : ''); }
+  if (d.mt) { const M = S.mf, j = +d.mt, i = M.order[M.k];
+    if (d.act === 'kill') { M.marks[i] = j; if (M.roles[i] === 'don') { M.step = 1; return render(); } }
+    if (d.act === 'save') M.save = j; if (d.act === 'check') M.check = j; if (d.act === 'dcheck') M.dcheck = j; if (d.act === 'mkill') M.mkill = j; if (d.act === 'lov') M.lov = j;
+    M.done = true; return render(); }
+  if ('mnext' in d) { const M = S.mf; M.k++; M.open = false; M.done = false; M.step = 0; return render(); }
+  if ('mtopen' in d) { S.mf.tOpen = true; return render(); }
+  if (d.mtk) { S.mf.tkill = +d.mtk; return render(); }
+  if ('mtdone' in d) { S.mf.tDone = true; S.view = 'mafNight'; return render(); }
+  if (d.exec || d.kam) { const M = S.mf, n = names(), j = +(d.exec || d.kam), role = r => S.opt.show ? ` <br>Это был(а) <b>${MAF_ROLES[M.roles[r]][0].toLowerCase()}</b>.` : '';
+    if (d.kam) { M.alive.delete(j); M.morning += `<br><br>💥 Камикадзе забрал(а) с собой <b>${esc(n[j])}</b>.` + role(j); }
+    else if (j >= 0) { M.alive.delete(j); M.morning = pick(MAF_TXT.exec).split('{name}').join('<b>' + esc(n[j]) + '</b>');
+      if (M.roles[j] === 'jes') { M.jest = true; M.morning += ' <br><br>🃏 Шут добился своего — его выгнали!'; S.view = 'mafEnd'; return render(); }
+      M.morning += role(j);
+      if (M.roles[j] === 'kam' && M.alive.size) { M.kam = j; S.view = 'mafKam'; return render(); } }
     else M.morning = pick(MAF_TXT.skip);
+    M.alibi = null;
     if (mafWin()) { S.view = 'mafEnd'; return render(); }
     M.night++; M.order = undefined;
     S.view = 'mafExec'; return render(); }
+  if (d.mrole) { S.opt[d.mrole] = S.opt[d.mrole] ? 0 : 1; setOpt(); return render(); }
   if ('mnight' in d) { S.view = 'mafNight'; return render(); }
   // bomb
   if ('bombGo' in d) { bombStart(); return; }
